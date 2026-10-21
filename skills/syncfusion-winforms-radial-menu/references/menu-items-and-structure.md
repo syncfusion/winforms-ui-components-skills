@@ -651,7 +651,11 @@ this.radialMenu1.Items.Add(parent);
 **Issue: Too many items, some are hidden**
 ```csharp
 // Problem: WedgeCount too small
-this.radialMenu1.Items.Count = 10;
+for (int i = 0; i < 10; i++)
+{
+    RadialMenuItem item = new RadialMenuItem { Text = "Item " + (i + 1) };
+    this.radialMenu1.Items.Add(item);
+}
 this.radialMenu1.WedgeCount = 6;  // Only 6 visible
 
 // Solution: Increase WedgeCount or use submenus

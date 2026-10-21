@@ -51,7 +51,7 @@ GridBagLayout is ideal for layouts where:
 ### Grid Positioning & Layout Structure
 📄 **Read:** [references/grid-positioning.md](references/grid-positioning.md)
 - Understanding virtual grid concept
-- GridPostX and GridPostY properties
+- GridPosX and GridPosY properties
 - Setting grid coordinates for controls
 - Overlapping controls in same cells
 
@@ -98,7 +98,7 @@ this.Controls.Add(button2);
 this.Controls.Add(button3);
 this.Controls.Add(button4);
 
-// Set constraints: (gridPosX, gridPosY, cellSpanX, cellSpanY, weightX, weightY, anchor, fill, insets, iPadX, iPadY)
+// Set constraints: (gridPosX, gridPosY, cellSpanX, cellSpanY, weightX, weightY, anchor, fill, insets, ipadX, ipadY)
 gridBagLayout1.SetConstraints(button1, new GridBagConstraints(0, 0, 1, 1, 1, 1, AnchorTypes.Center, FillType.Both, new Insets(0, 0, 0, 0), 0, 0, false));
 gridBagLayout1.SetConstraints(button2, new GridBagConstraints(1, 0, 1, 1, 1, 1, AnchorTypes.Center, FillType.Both, new Insets(0, 0, 0, 0), 0, 0, false));
 gridBagLayout1.SetConstraints(button3, new GridBagConstraints(0, 1, 1, 1, 1, 1, AnchorTypes.Center, FillType.Both, new Insets(0, 0, 0, 0), 0, 0, false));
@@ -137,8 +137,8 @@ gridBagLayout1.SetConstraints(button1, new GridBagConstraints(0, 0, 1, 1, 1, 1, 
 
 | Property | Purpose | Common Values |
 |----------|---------|----------------|
-| **GridPostX** | Column position | 0, 1, 2, ... |
-| **GridPostY** | Row position | 0, 1, 2, ... |
+| **GridPosX** | Column position | 0, 1, 2, ... |
+| **GridPosY** | Row position | 0, 1, 2, ... |
 | **CellSpanX** | Columns to span | 1, 2, 3, ... |
 | **CellSpanY** | Rows to span | 1, 2, 3, ... |
 | **WeightX** | Horizontal space weight | 0, 1, 2, or custom |

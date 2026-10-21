@@ -80,7 +80,10 @@ chartControl1.PrimaryYAxis.Font = new Font("Arial", 8);
 
 ### Data Label Fonts
 ```csharp
-series.Style.Font = new Font("Arial", 9, FontStyle.Bold);
+series.Style.DisplayText = true;
+series.Style.Font.Facename = "Arial";
+series.Style.Font.Size = 9;
+series.Style.Font.FontStyle = FontStyle.Bold;
 series.Style.TextColor = Color.White;
 ```
 

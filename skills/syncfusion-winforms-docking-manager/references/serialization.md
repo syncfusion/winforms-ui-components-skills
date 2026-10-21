@@ -72,7 +72,6 @@ AppStateSerializer serializer = new AppStateSerializer(
     SerializeMode.XMLFile,
     "DockState"
 );
-serializer.InitializeSingleton();
 
 // Save to XML file
 this.dockingManager1.SaveDockState(serializer);
@@ -88,7 +87,6 @@ this.dockingManager1.LoadDockState(serializer);
 ```vb
 ' XML serialization
 Dim serializer As New AppStateSerializer(SerializeMode.XMLFile, "DockState")
-serializer.InitializeSingleton()
 
 ' Save and load
 Me.dockingManager1.SaveDockState(serializer)
@@ -160,7 +158,6 @@ AppStateSerializer serializer = new AppStateSerializer(
     SerializeMode.XMLFile,
     "ToolboxState"
 );
-serializer.InitializeSingleton();
 
 // Save only panel1's state
 this.dockingManager1.SaveDockState(serializer, panel1);
@@ -179,7 +176,6 @@ AppStateSerializer serializer = new AppStateSerializer(
     SerializeMode.XMLFile,
     "DockState"
 );
-serializer.InitializeSingleton();
 
 Control[] serializedControls = 
     this.dockingManager1.GetSerializedControls(serializer);
@@ -345,8 +341,17 @@ This resets the dock layout to the state defined in the form designer, discardin
 ### Persist Changes Immediately
 
 ```csharp
-// Commit pending changes to persistent storage
-this.dockingManager1.PersistNow();
+// Create the serializer
+AppStateSerializer serializer = new AppStateSerializer(
+    SerializeMode.XMLFile,
+    "DockState"
+);
+
+// Save the current docking state using the serializer
+this.dockingManager1.SaveDockState(serializer);
+
+// Commit the serialized state to persistent storage
+serializer.PersistNow();
 ```
 
 Forces immediate save when `PersistState` is `true`. Useful before critical operations.
@@ -405,29 +410,36 @@ private void SetupDynamicDocking()
         DockingManager1_InitializeControlOnLoad;
 }
 
-private void DockingManager1_InitializeControlOnLoad(object sender, 
+private void DockingManager1_InitializeControlOnLoad(
+    object sender,
     InitializeControlOnLoadEventArgs e)
 {
-    // Recreate controls that were saved but don't exist
-    if (e.Control == null)
+    // Avoid creating a duplicate control
+    Control[] existingControls = this.Controls.Find(e.ControlName, true);
+
+    if (existingControls.Length > 0)
     {
-        Panel newPanel = new Panel { Name = e.ControlName };
-        
-        // Set properties based on name
-        if (e.ControlName == "Panel1")
-        {
-            newPanel.BackColor = Color.LightBlue;
-        }
-        else if (e.ControlName == "Panel2")
-        {
-            newPanel.BackColor = Color.LightGreen;
-        }
-        
-        this.Controls.Add(newPanel);
-        this.dockingManager1.SetEnableDocking(newPanel, true);
-        
-        e.Control = newPanel;
+        return;
     }
+
+    // Recreate the control using the serialized control name
+    Panel newPanel = new Panel
+    {
+        Name = e.ControlName
+    };
+
+    // Restore control-specific properties
+    if (e.ControlName == "Panel1")
+    {
+        newPanel.BackColor = Color.LightBlue;
+    }
+    else if (e.ControlName == "Panel2")
+    {
+        newPanel.BackColor = Color.LightGreen;
+    }
+
+    this.Controls.Add(newPanel);
+    this.dockingManager1.SetEnableDocking(newPanel, true);
 }
 ```
 
@@ -461,7 +473,7 @@ This documentation focuses on usage patterns only.
 
 **Dynamic controls not recreating:**
 - Implement `InitializeControlOnLoad` event handler
-- Set `e.Control` to new control instance
+- Recreate the control using `e.ControlName`, add it to the host form, and enable docking
 - Ensure control `Name` property matches saved name
 
 **State file too large:**

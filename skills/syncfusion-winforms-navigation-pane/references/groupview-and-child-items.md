@@ -149,20 +149,20 @@ private void UpdateFolderCount(GroupViewItem item, int count)
 
 #### 2. ImageIndex (int)
 
-Index of the icon in an associated ImageList (-1 means no icon).
+Index of the icon in an associated SmallImageList or LargeImageList (-1 means no icon).
 
 ```csharp
-// Set up ImageList first
-ImageList folderIcons = new ImageList();
-folderIcons.ImageSize = new Size(16, 16);
-folderIcons.Images.Add("inbox", Properties.Resources.InboxIcon);
-folderIcons.Images.Add("drafts", Properties.Resources.DraftsIcon);
-folderIcons.Images.Add("sent", Properties.Resources.SentIcon);
+// Set up SmallImageList for items
+ImageList smallIcons = new ImageList();
+smallIcons.ImageSize = new Size(16, 16);
+smallIcons.Images.Add("inbox", Properties.Resources.InboxIcon);
+smallIcons.Images.Add("drafts", Properties.Resources.DraftsIcon);
+smallIcons.Images.Add("sent", Properties.Resources.SentIcon);
 
-// Assign ImageList to GroupView
-mailFolders.ImageList = folderIcons;
+// Assign SmallImageList to GroupView
+mailFolders.SmallImageList = smallIcons;
 
-// Create items with image indices
+// Create items with image indices (index into SmallImageList)
 GroupViewItem inbox = new GroupViewItem("Inbox", 0, true, null, "Inbox");
 GroupViewItem drafts = new GroupViewItem("Drafts", 1, true, null, "Drafts");
 GroupViewItem sent = new GroupViewItem("Sent Items", 2, true, null, "Sent");

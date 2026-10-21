@@ -265,5 +265,5 @@ series.Points.Add(emptyPoint);
 series.PrepareStyle += Series_PrepareStyle;
 
 // Point added
-series.Points.CollectionChanged += Points_CollectionChanged;
+customModel.Changed += CustomModel_Changed;
 ```

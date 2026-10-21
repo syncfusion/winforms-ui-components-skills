@@ -570,7 +570,7 @@ namespace PhotoGallery
             photoCarousel.TransitionSpeed = 2.0f;
             photoCarousel.ShowImagePreview = true;
             photoCarousel.ShowImageShadow = true;
-            photoCarousel.ImageHighlightColor = Color.Gold;
+            photoCarousel.HighlightColor = Color.Gold;
             
             // Load images
             string photoPath = Path.Combine(Application.StartupPath, "Photos");

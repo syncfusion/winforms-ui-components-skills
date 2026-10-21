@@ -320,7 +320,7 @@ this.dockingManager1.TabGroupCreated += (s, e) =>
     e.CurrentTabGroup.ActiveTabColor = Color.Purple;
     e.PreviousTabGroup.ActiveTabColor = Color.Green;
     
-    Console.WriteLine($"Tab groups count: {e.TabGroups.Count}");
+    Console.WriteLine($"Tab groups count: {e.TabGroups.Length}");
     Console.WriteLine($"Orientation: {e.Orientation}");
 };
 ```

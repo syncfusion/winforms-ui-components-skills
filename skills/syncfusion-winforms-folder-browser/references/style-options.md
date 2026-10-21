@@ -254,7 +254,7 @@ private void SelectNetworkShare()
                          FolderBrowserStyles.ShowShares | 
                          FolderBrowserStyles.NewDialogStyle;
     
-    folderBrowser.StartLocation = FolderBrowserFolder.MyNetwork;
+    folderBrowser.StartLocation = FolderBrowserFolder.NetworkNeighborhood;
     
     if (folderBrowser.ShowDialog() == DialogResult.OK)
     {

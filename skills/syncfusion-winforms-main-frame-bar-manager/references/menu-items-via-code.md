@@ -52,7 +52,7 @@ ParentBarItem acts as a container for sub-menu items and can have a hierarchical
 // Create parent item
 ParentBarItem fileMenu = new ParentBarItem();
 fileMenu.Text = "&File";
-fileMenu.Category = "Menu";
+fileMenu.CategoryIndex = 0;
 
 // Create child items
 BarItem newItem = new BarItem() { Text = "&New" };
@@ -103,14 +103,14 @@ mainFrameBarManager1.Items.AddRange(new BarItem[]
 
 ## Adding Event Handlers
 
-Respond to menu item clicks by subscribing to the ItemClick event:
+Respond to menu item clicks by subscribing to the Click event:
 
 ```csharp
 // Create menu item
 BarItem saveItem = new BarItem() { Text = "&Save" };
 
 // Add event handler
-saveItem.ItemClick += (sender, args) =>
+saveItem.Click += (sender, args) =>
 {
     MessageBox.Show("Save clicked!");
 };
@@ -164,10 +164,10 @@ menuManager.Bars.Add(fileBar);
 menuManager.Categories.Add("Menu");
 
 // Add event handlers
-newItem.ItemClick += (s, e) => OnFileNew();
-openItem.ItemClick += (s, e) => OnFileOpen();
-saveItem.ItemClick += (s, e) => OnFileSave();
-exitItem.ItemClick += (s, e) => this.Close();
+newItem.Click += (s, e) => OnFileNew();
+openItem.Click += (s, e) => OnFileOpen();
+saveItem.Click += (s, e) => OnFileSave();
+exitItem.Click += (s, e) => this.Close();
 ```
 
 ## Key Properties for Menu Items
@@ -193,7 +193,7 @@ exitItem.ItemClick += (s, e) => this.Close();
 4. **Use Mnemonics:** Add & symbol before frequently-used letters for keyboard access.
 5. **Group Related Items:** Use ParentBarItem to logically group related menu items.
 6. **Separator Items:** Use StaticBarItem with "-" text to create visual separators.
-7. **Event Handlers:** Attach ItemClick handlers to respond to user interactions.
+7. **Event Handlers:** Attach Click handlers to respond to user interactions.
 
 ## Common Patterns
 

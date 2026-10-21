@@ -60,10 +60,10 @@ navigationView1.Bars.Add(computer);
 navigationView1.SelectedBar = users;
 
 // Handle dropdown selections
-navigationView1.BarSelected += (sender, e) =>
+navigationView1.BarSelectionChanged += (sender, e) =>
 {
-    Console.WriteLine($"Navigated to: {navigationView1.SelectedBar.Text}");
-    if (navigationView1.SelectedBar.Tag is string path)
+    Console.WriteLine($"Navigated to: {e.Bar.Text}");
+    if (e.Bar.Tag is string path)
         LoadContent(path);
 };
 ```
@@ -291,9 +291,9 @@ private void CreateFileBrowser()
     };
     
     // Navigate to folder on selection
-    nav.BarSelected += (s, e) =>
+    nav.BarSelectionChanged += (s, e) =>
     {
-        if (nav.SelectedBar.Tag is string path)
+        if (e.Bar.Tag is string path)
         {
             LoadFilesInFolder(path);
         }

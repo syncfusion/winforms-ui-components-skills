@@ -186,7 +186,6 @@ this.dockingManager1.DockControl(panel4, panel1, DockingStyle.Tabbed, 200);
 - `DockingStyle.Top` - Dock to top side
 - `DockingStyle.Bottom` - Dock to bottom side
 - `DockingStyle.Tabbed` - Tab with another control
-- `DockingStyle.Fill` - Fill entire area
 
 ## Adding Icons to Dock Windows
 

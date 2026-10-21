@@ -48,7 +48,7 @@ private void ColorUIControl1_ColorSelected(object sender, EventArgs e)
     // Get color properties
     string name = color.Name;
     string hex = $"#{color.R:X2}{color.G:X2}{color.B:X2}";
-    int rgb = (color.R, color.G, color.B);
+    var rgb = (color.R, color.G, color.B);
 }
 ```
 
@@ -89,7 +89,6 @@ private void ColorUIControl_ColorSelected(object sender, EventArgs e)
     ColorUIControl cuiControl = sender as ColorUIControl;
     PopupControlContainer pcc = cuiControl?.Parent as PopupControlContainer;
     pcc?.HidePopup(PopupCloseType.Done);
-}ettingsChanged();
 }
 ```
 

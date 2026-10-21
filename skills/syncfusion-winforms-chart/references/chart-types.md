@@ -255,7 +255,7 @@ series.Points.Add(2, new double[] { 25, 40 });
 Each chart type may have specific style properties:
 
 ```csharp
-chartControl1.Series[0].ExplodeIndex = 2; // Explode 3rd slice
+chartControl1.Series[0].ExplodedIndex = 2; // Explode 3rd slice
 
 // Pie/Funnel specific
 series.ConfigItems.PieItem.LabelStyle = ChartAccumulationLabelStyle.Outside; 

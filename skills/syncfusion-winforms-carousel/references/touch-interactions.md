@@ -174,7 +174,7 @@ public partial class TouchEnabledForm : Form
         carousel1.ShowImageShadow = true;
         
         // Touch-friendly visual feedback
-        carousel1.ImageHighlightColor = Color.FromArgb(0, 173, 181);
+        carousel1.HighlightColor = Color.FromArgb(0, 173, 181);
         
         carousel1.FilePath = "Gallery";
         this.Controls.Add(carousel1);
@@ -220,7 +220,7 @@ namespace TouchPhotoGallery
             photoCarousel.ShowImagePreview = true;
             photoCarousel.ShowImageShadow = true;
             photoCarousel.BackColor = Color.FromArgb(30, 30, 30);
-            photoCarousel.ImageHighlightColor = Color.Gold;
+            photoCarousel.HighlightColor = Color.Gold;
             
             // Load photos
             photoCarousel.FilePath = Path.Combine(Application.StartupPath, "Photos");
@@ -279,7 +279,7 @@ namespace TouchProductViewer
             productCarousel.TransitionSpeed = 2.0f;
             productCarousel.ShowImagePreview = true;
             productCarousel.ShowImageShadow = true;
-            productCarousel.ImageHighlightColor = Color.FromArgb(41, 128, 185);
+            productCarousel.HighlightColor = Color.FromArgb(41, 128, 185);
             
             // Load product images
             productCarousel.FilePath = "Products";
@@ -352,7 +352,7 @@ namespace TabletCarousel
             tabletCarousel.ShowImagePreview = true;
             tabletCarousel.ShowImageShadow = true;
             tabletCarousel.BackColor = Color.White;
-            tabletCarousel.ImageHighlightColor = Color.FromArgb(0, 122, 204);
+            tabletCarousel.HighlightColor = Color.FromArgb(0, 122, 204);
             
             // Load images
             tabletCarousel.FilePath = "Gallery";

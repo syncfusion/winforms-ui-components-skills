@@ -241,9 +241,9 @@ public void ConfigureImages()
     
     // Add items with image indices
     this.groupView1.GroupViewItems.AddRange(new GroupViewItem[] {
-        new GroupViewItem("Document", 0, true, "Open document", "item1"),
-        new GroupViewItem("Folder", 1, true, "Browse folder", "item2"),
-        new GroupViewItem("Settings", 2, true, "Configure settings", "item3")
+        new GroupViewItem("Document", 0, true, null, "item1"),
+        new GroupViewItem("Folder", 1, true, null, "item2"),
+        new GroupViewItem("Settings", 2, true, null, "item3")
     });
 }
 ```
@@ -310,10 +310,10 @@ public partial class CustomizedGroupView : Form
         
         // Add items
         this.groupView1.GroupViewItems.AddRange(new GroupViewItem[] {
-            new GroupViewItem("My Documents", 0, true, "Access documents", "item1"),
-            new GroupViewItem("Pictures", 1, true, "View pictures", "item2"),
-            new GroupViewItem("Music", 2, true, "Play music", "item3"),
-            new GroupViewItem("Videos", 3, true, "Watch videos", "item4")
+            new GroupViewItem("My Documents", 0, true, null, "item1"),
+            new GroupViewItem("Pictures", 1, true, null, "item2"),
+            new GroupViewItem("Music", 2, true, null, "item3"),
+            new GroupViewItem("Videos", 3, true, null, "item4")
         });
         
         // Enable in-place renaming via double-click

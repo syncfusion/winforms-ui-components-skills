@@ -39,7 +39,7 @@ mainFrameBarManager1.DetachedCommandBars.Add(commandBar1);
 | **Bottom** | Bottom edge | Docks at bottom of form |
 | **Left** | Left edge | Docks at left side of form |
 | **Right** | Right edge | Docks at right side of form |
-| **Floating** | Free-floating | Floats as independent window |
+| **Float** | Free-floating | Floats as independent window |
 
 ### Setting Dock Position
 
@@ -58,12 +58,12 @@ commandBar1.DockState = CommandBarDockState.Bottom;
 commandBar1.DockState = CommandBarDockState.Left;
 
 // Float independently
-commandBar1.DockState = CommandBarDockState.Floating;
+commandBar1.DockState = CommandBarDockState.Float;
 
 // Set floating position
-if (commandBar1.DockState == CommandBarDockState.Floating)
+if (commandBar1.DockState == CommandBarDockState.Float)
 {
-    commandBar1.FloatingPoint = new Point(100, 100);
+    commandBar1.FloatBounds = new Rectangle(100, 100, 200, 40);
 }
 
 mainFrameBarManager1.DetachedCommandBars.Add(commandBar1);
@@ -109,47 +109,25 @@ mainFrameBarManager1.DetachedCommandBars.Add(commandBar1)
 4. Add existing CommandBar instances
 5. Click OK to add collection
 
-## Adding Items to CommandBar
+## Adding Items to a Detached CommandBar
 
-### Adding BarItems to CommandBar
-
-CommandBar can contain the same BarItem types as regular bars:
-
-```csharp
-// Create CommandBar
-CommandBar commandBar1 = new CommandBar();
-commandBar1.Name = "standardToolBar";
-commandBar1.Text = "Standard Toolbar";
-
-// Create toolbar items
-BarItem newItem = new BarItem() { Text = "New" };
-BarItem openItem = new BarItem() { Text = "Open" };
-BarItem saveItem = new BarItem() { Text = "Save" };
-
-// Add items to CommandBar
-commandBar1.Items.AddRange(new BarItem[] { newItem, openItem, saveItem });
-
-// Add CommandBar to manager
-mainFrameBarManager1.DetachedCommandBars.Add(commandBar1);
-```
 
 ### Adding with Event Handlers
 
 ```csharp
 BarItem newItem = new BarItem() { Text = "New" };
-newItem.ItemClick += (sender, args) => CreateNewDocument();
+newItem.Click += (sender, args) => CreateNewDocument();
 
 BarItem saveItem = new BarItem() { Text = "Save" };
-saveItem.ItemClick += (sender, args) => SaveDocument();
+saveItem.Click += (sender, args) => SaveDocument();
 
-CommandBar toolbar = new CommandBar() 
-{ 
-    Name = "toolbar", 
+CommandBar toolbar = new CommandBar()
+{
+    Name = "toolbar",
     Text = "Toolbar",
-    DockState = CommandBarDockState.Top 
+    DockState = CommandBarDockState.Top
 };
 
-toolbar.Items.AddRange(new BarItem[] { newItem, saveItem });
 mainFrameBarManager1.DetachedCommandBars.Add(toolbar);
 ```
 
@@ -157,7 +135,7 @@ mainFrameBarManager1.DetachedCommandBars.Add(toolbar);
 
 ### Creating Multiple Toolbars
 
-Separate toolbars by functionality:
+Separate toolbars by functionality. BarItems belong to a Bar (e.g. `MainFrameBarManager.Categories[i].Items`); CommandBars registered in `DetachedCommandBars` host WinForms controls.
 
 ```csharp
 // Standard toolbar
@@ -166,31 +144,17 @@ standardToolbar.Name = "standardToolbar";
 standardToolbar.Text = "Standard";
 standardToolbar.DockState = CommandBarDockState.Top;
 
-BarItem newItem = new BarItem() { Text = "New" };
-BarItem openItem = new BarItem() { Text = "Open" };
-BarItem saveItem = new BarItem() { Text = "Save" };
-standardToolbar.Items.AddRange(new BarItem[] { newItem, openItem, saveItem });
-
 // Format toolbar
 CommandBar formatToolbar = new CommandBar();
 formatToolbar.Name = "formatToolbar";
 formatToolbar.Text = "Format";
 formatToolbar.DockState = CommandBarDockState.Top;
 
-BarItem boldItem = new BarItem() { Text = "Bold" };
-BarItem italicItem = new BarItem() { Text = "Italic" };
-BarItem underlineItem = new BarItem() { Text = "Underline" };
-formatToolbar.Items.AddRange(new BarItem[] { boldItem, italicItem, underlineItem });
-
 // View toolbar
 CommandBar viewToolbar = new CommandBar();
 viewToolbar.Name = "viewToolbar";
 viewToolbar.Text = "View";
 viewToolbar.DockState = CommandBarDockState.Right;
-
-BarItem zoomInItem = new BarItem() { Text = "Zoom In" };
-BarItem zoomOutItem = new BarItem() { Text = "Zoom Out" };
-viewToolbar.Items.AddRange(new BarItem[] { zoomInItem, zoomOutItem });
 
 // Add all to manager
 mainFrameBarManager1.DetachedCommandBars.Add(standardToolbar);
@@ -206,10 +170,10 @@ mainFrameBarManager1.DetachedCommandBars.Add(viewToolbar);
 CommandBar toolbar = new CommandBar();
 toolbar.Name = "floatingToolbar";
 toolbar.Text = "Floating Toolbar";
-toolbar.DockState = CommandBarDockState.Floating;
+toolbar.DockState = CommandBarDockState.Float;
 
 // Set floating position
-toolbar.FloatingPoint = new Point(200, 100);
+toolbar.FloatBounds = new Rectangle(200, 100, 300, 40);
 
 // Set size
 toolbar.Width = 300;
@@ -231,7 +195,7 @@ This flexibility allows end-users to arrange toolbars as needed.
 
 ### Hosting Controls in CommandBar
 
-CommandBar can host various WinForms controls:
+CommandBar hosts Windows Forms controls via its standard control collection:
 
 ```csharp
 CommandBar toolbar = new CommandBar();
@@ -239,21 +203,19 @@ toolbar.Name = "toolbarWithControls";
 toolbar.Text = "Tools";
 toolbar.DockState = CommandBarDockState.Top;
 
-// Combo box control
-ComboBoxBarItem fontCombo = new ComboBoxBarItem();
-fontCombo.Text = "Font:";
-fontCombo.ChoiceList.AddRange(new string[] { "Arial", "Times", "Courier" });
-toolbar.Items.Add(fontCombo);
+// Regular WinForms ComboBox hosted in the toolbar
+ComboBox fontCombo = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
+fontCombo.Items.AddRange(new string[] { "Arial", "Times", "Courier" });
+toolbar.Controls.Add(fontCombo);
 
-// Text box control
-TextBoxBarItem searchBox = new TextBoxBarItem();
-searchBox.Text = "Search:";
-toolbar.Items.Add(searchBox);
+// Regular WinForms TextBox hosted as the search field
+TextBox searchBox = new TextBox();
+toolbar.Controls.Add(searchBox);
 
-// Regular buttons
-BarItem searchBtn = new BarItem() { Text = "Find" };
-searchBtn.ItemClick += (s, e) => PerformSearch(searchBox.TextBoxValue);
-toolbar.Items.Add(searchBtn);
+// Regular WinForms Button hosted as the search action
+Button searchBtn = new Button { Text = "Find" };
+searchBtn.Click += (s, e) => PerformSearch(searchBox.Text);
+toolbar.Controls.Add(searchBtn);
 
 mainFrameBarManager1.DetachedCommandBars.Add(toolbar);
 ```
@@ -277,12 +239,11 @@ toolbar.Visible = true;
 // Get toolbar
 CommandBar toolbar = mainFrameBarManager1.DetachedCommandBars[0];
 
-// Access items
-foreach (BarItem item in toolbar.Items)
+foreach (Control child in toolbar.Controls)
 {
-    if (item.Text == "Save")
+    if (child.Text == "Save")
     {
-        item.Enabled = false;  // Disable save
+        child.Enabled = false;  // Disable save button
     }
 }
 ```
@@ -331,49 +292,56 @@ public partial class MainForm : Form
         toolbar.Name = "standardToolbar";
         toolbar.Text = "Standard";
         toolbar.DockState = CommandBarDockState.Top;
-        
-        BarItem newItem = new BarItem() { Text = "New" };
-        BarItem openItem = new BarItem() { Text = "Open" };
-        BarItem saveItem = new BarItem() { Text = "Save" };
-        
-        newItem.ItemClick += (s, e) => MessageBox.Show("New Document");
-        openItem.ItemClick += (s, e) => MessageBox.Show("Open Document");
-        saveItem.ItemClick += (s, e) => MessageBox.Show("Save Document");
-        
-        toolbar.Items.AddRange(new BarItem[] { newItem, openItem, saveItem });
+
+        Button newBtn = new Button { Text = "New" };
+        Button openBtn = new Button { Text = "Open" };
+        Button saveBtn = new Button { Text = "Save" };
+
+        newBtn.Click += (s, e) => MessageBox.Show("New Document");
+        openBtn.Click += (s, e) => MessageBox.Show("Open Document");
+        saveBtn.Click += (s, e) => MessageBox.Show("Save Document");
+
+        toolbar.Controls.Add(newBtn);
+        toolbar.Controls.Add(openBtn);
+        toolbar.Controls.Add(saveBtn);
+
         mainFrameBarManager1.DetachedCommandBars.Add(toolbar);
     }
-    
+
     private void CreateFormatToolbar()
     {
         CommandBar toolbar = new CommandBar();
         toolbar.Name = "formatToolbar";
         toolbar.Text = "Format";
         toolbar.DockState = CommandBarDockState.Top;
-        
-        BarItem boldItem = new BarItem() { Text = "Bold", Checked = false };
-        BarItem italicItem = new BarItem() { Text = "Italic", Checked = false };
-        
-        boldItem.ItemClick += (s, e) => 
-            boldItem.Checked = !boldItem.Checked;
-        italicItem.ItemClick += (s, e) => 
-            italicItem.Checked = !italicItem.Checked;
-        
-        toolbar.Items.AddRange(new BarItem[] { boldItem, italicItem });
+
+        // CommandBar hosts WinForms controls; XP Menus BarItems belong in a Bar.
+        CheckBox boldChk = new CheckBox { Text = "Bold" };
+        CheckBox italicChk = new CheckBox { Text = "Italic" };
+
+        boldChk.CheckedChanged += (s, e) => { /* toggle bold styling */ };
+        italicChk.CheckedChanged += (s, e) => { /* toggle italic styling */ };
+
+        toolbar.Controls.Add(boldChk);
+        toolbar.Controls.Add(italicChk);
+
         mainFrameBarManager1.DetachedCommandBars.Add(toolbar);
     }
-    
+
     private void CreateViewToolbar()
     {
         CommandBar toolbar = new CommandBar();
         toolbar.Name = "viewToolbar";
         toolbar.Text = "View";
         toolbar.DockState = CommandBarDockState.Right;
-        
-        BarItem zoomInItem = new BarItem() { Text = "+" };
-        BarItem zoomOutItem = new BarItem() { Text = "-" };
-        
-        toolbar.Items.AddRange(new BarItem[] { zoomInItem, zoomOutItem });
+
+        // CommandBar hosts WinForms controls; XP Menus BarItems belong in a Bar.
+        Button zoomInBtn = new Button { Text = "+" };
+        Button zoomOutBtn = new Button { Text = "-" };
+
+        toolbar.Controls.Add(zoomInBtn);
+        toolbar.Controls.Add(zoomOutBtn);
+
         mainFrameBarManager1.DetachedCommandBars.Add(toolbar);
     }
 }

@@ -19,7 +19,7 @@ ChartControl provides primary X and Y axes by default. Access via:
 
 ```csharp
 // Access primary axes
-ChartAxis xAxis = chartControl1.PrimaryXAxis;
+ChartAxis xAxis = chartControl1.PrimaryXAxis;   
 ChartAxis yAxis = chartControl1.PrimaryYAxis;
 
 // Basic configuration
@@ -72,6 +72,7 @@ chartControl1.PrimaryYAxis.LogBase = 10;  // Log base
 For custom label implementation.
 
 ```csharp
+ChartDataBindAxisLabelModel customLabelModel = new ChartDataBindAxisLabelModel(Data, "test1");
 chartControl1.PrimaryXAxis.ValueType = ChartValueType.Custom;
 chartControl1.PrimaryXAxis.LabelsImpl = customLabelModel;
 ```
@@ -90,10 +91,10 @@ Explicit min/max values.
 
 ```csharp
 yAxis.RangeType = ChartAxisRangeType.Set;
-yAxis.Range = new Range(0, 100);  // Min=0, Max=100
+yAxis.Range = new MinMaxInfo(0, 100, 10);  // Min=0, Max=100
 
 // Alternative
-yAxis.ValueRange = new Range(0, 100);
+yAxis.ValueRange = new MinMaxInfo(0, 100, 10);
 ```
 
 ### Intervals
@@ -104,11 +105,11 @@ Control spacing between axis labels.
 yAxis.RangeType = ChartAxisRangeType.Auto;
 
 // Manual interval
-yAxis.Interval = 10;  // Label every 10 units
+yAxis.Range = new MinMaxInfo(0, 100, 10); // Label every 10 units
 
-// DateTime intervals
-xAxis.DateTimeInterval = ChartDateTimeIntervalType.Days;
-xAxis.DateTimeIntervalValue = 7;  // Every 7 days
+// DateTime interval
+xAxis.IntervalType = ChartDateTimeIntervalType.Days;
+xAxis.DateTimeInterval.Value = 7; // Label every 7 days
 ```
 
 ### Nice Intervals
@@ -123,16 +124,12 @@ yAxis.RoundDesiredIntervals = true;  // Use rounded intervals (10, 20, 50, etc.)
 
 ### Label Formatting
 ```csharp
-// Numeric format
-yAxis.LabelNumberFormat = "N2";  // Two decimal places
-yAxis.LabelPrefix = "$";         // Add prefix
-yAxis.LabelSuffix = " USD";      // Add suffix
 
 // DateTime format
 xAxis.DateTimeFormat = "yyyy-MM-dd";
 
-// Custom format via event
-yAxis.Format += (sender, args) =>
+// Custom FormatLabel via event
+yAxis.FormatLabel += (sender, args) =>
 {
     args.Label = $"${args.Value:F2}";
 };
@@ -159,11 +156,16 @@ xAxis.IsVisible = false;
 
 ### Custom Labels
 ```csharp
-yAxis.Format += (sender, args) =>
+yAxis.FormatLabel += (sender, args) =>
 {
-    if (args.Value == 0) args.Label = "Zero";
-    else if (args.Value < 0) args.Label = "Negative";
-    else args.Label = "Positive";
+    if (args.Value == 0)
+        args.Label = "Zero";
+    else if (args.Value < 0)
+        args.Label = "Negative";
+    else
+        args.Label = "Positive";
+
+    args.Handled = true;
 };
 ```
 
@@ -220,14 +222,15 @@ temperatureSeries.YAxis = tempAxis;
 
 ### Grid Lines
 ```csharp
-// Major grid
-xAxis.GridLineType.MajorGridLines = true;
-xAxis.GridLineType.MajorGridLineStyle.DashStyle = DashStyle.Solid;
-xAxis.GridLineType.MajorGridLineColor = Color.LightGray;
+// Major grid lines
+xAxis.DrawGrid = true;
+xAxis.GridLineType.DashStyle = DashStyle.Solid;
+xAxis.GridLineType.ForeColor = Color.LightGray;
 
-// Minor grid
-xAxis.GridLineType.MinorGridLines = true;
-xAxis.GridLineType.MinorGridLineStyle.DashStyle = DashStyle.Dot;
+// Minor grid lines
+xAxis.DrawMinorGrid = true;
+xAxis.MinorGridLineType.DashStyle = DashStyle.Dot;
+xAxis.MinorGridLineType.ForeColor = Color.LightGray;
 ```
 
 ### Tick Marks
@@ -246,7 +249,7 @@ xAxis.LineType.Visible = true;
 
 ### Hide Axis
 ```csharp
-xAxis.Visible = false;
+xAxis.IsVisible = false;
 ```
 
 ## Advanced Configuration
@@ -262,6 +265,7 @@ yAxis.OpposedPosition = true;
 Start axis at specific value.
 
 ```csharp
+yAxis.CustomOrigin = true;
 yAxis.Origin = 50;  // Axis starts at 50 instead of 0
 ```
 

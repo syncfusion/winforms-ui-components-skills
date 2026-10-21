@@ -68,10 +68,10 @@ groupView1.SmallImageView = true;
 
 // Add items to GroupView
 groupView1.GroupViewItems.AddRange(new GroupViewItem[] {
-    new GroupViewItem("Button", 0, true, "Add button control", "item1"),
-    new GroupViewItem("TextBox", 1, true, "Add textbox control", "item2"),
-    new GroupViewItem("Label", 2, true, "Add label control", "item3"),
-    new GroupViewItem("CheckBox", 3, true, "Add checkbox control", "item4")
+    new GroupViewItem("Button", 0, true, null, "item1"),
+    new GroupViewItem("TextBox", 1, true, null, "item2"),
+    new GroupViewItem("Label", 2, true, null, "item3"),
+    new GroupViewItem("CheckBox", 3, true, null, "item4")
 });
 ```
 
@@ -147,13 +147,13 @@ namespace GroupBarDemo
             
             // Add items
             groupView.GroupViewItems.AddRange(new GroupViewItem[] {
-                new GroupViewItem("Pointer", 0, true, "Selection tool", "pointer"),
-                new GroupViewItem("Button", 1, true, "Add button", "button"),
-                new GroupViewItem("CheckBox", 2, true, "Add checkbox", "checkbox"),
-                new GroupViewItem("RadioButton", 3, true, "Add radio button", "radio"),
-                new GroupViewItem("TextBox", 4, true, "Add textbox", "textbox"),
-                new GroupViewItem("Label", 5, true, "Add label", "label"),
-                new GroupViewItem("Panel", 6, true, "Add panel", "panel")
+                new GroupViewItem("Pointer", 0, true, null, "pointer"),
+                new GroupViewItem("Button", 1, true, null, "button"),
+                new GroupViewItem("CheckBox", 2, true, null, "checkbox"),
+                new GroupViewItem("RadioButton", 3, true, null, "radio"),
+                new GroupViewItem("TextBox", 4, true, null, "textbox"),
+                new GroupViewItem("Label", 5, true, null, "label"),
+                new GroupViewItem("Panel", 6, true, null, "panel")
             });
             
             // Attach to GroupBarItem
@@ -186,10 +186,10 @@ namespace GroupBarDemo
             
             // Add items
             groupView.GroupViewItems.AddRange(new GroupViewItem[] {
-                new GroupViewItem("Timer", 7, true, "Add timer component", "timer"),
-                new GroupViewItem("ImageList", 8, true, "Add image list", "imagelist"),
-                new GroupViewItem("ToolTip", 9, true, "Add tooltip", "tooltip"),
-                new GroupViewItem("ContextMenu", 10, true, "Add context menu", "contextmenu")
+                new GroupViewItem("Timer", 7, true, null, "timer"),
+                new GroupViewItem("ImageList", 8, true, null, "imagelist"),
+                new GroupViewItem("ToolTip", 9, true, null, "tooltip"),
+                new GroupViewItem("ContextMenu", 10, true, null, "contextmenu")
             });
             
             // Attach to GroupBarItem
@@ -211,9 +211,9 @@ namespace GroupBarDemo
             
             // Add items
             groupView.GroupViewItems.AddRange(new GroupViewItem[] {
-                new GroupViewItem("DataSet", 11, true, "Add dataset", "dataset"),
-                new GroupViewItem("DataGridView", 12, true, "Add datagrid", "datagrid"),
-                new GroupViewItem("BindingSource", 13, true, "Add binding source", "binding")
+                new GroupViewItem("DataSet", 11, true, null, "dataset"),
+                new GroupViewItem("DataGridView", 12, true, null, "datagrid"),
+                new GroupViewItem("BindingSource", 13, true, null, "binding")
             });
             
             // Attach to GroupBarItem
@@ -349,9 +349,9 @@ public void ConfigureOutlookStyle()
         SmallImageView = false
     };
     mailView.GroupViewItems.AddRange(new GroupViewItem[] {
-        new GroupViewItem("Inbox", 0, true, "View inbox", "inbox"),
-        new GroupViewItem("Sent Items", 1, true, "View sent", "sent"),
-        new GroupViewItem("Drafts", 2, true, "View drafts", "drafts")
+        new GroupViewItem("Inbox", 0, true, null, "inbox"),
+        new GroupViewItem("Sent Items", 1, true, null, "sent"),
+        new GroupViewItem("Drafts", 2, true, null, "drafts")
     });
     mailGroup.Client = mailView;
     this.groupBar1.GroupBarItems.Add(mailGroup);
@@ -360,7 +360,8 @@ public void ConfigureOutlookStyle()
     GroupBarItem calendarGroup = new GroupBarItem { Text = "Calendar" };
     GroupView calendarView = new GroupView { Dock = DockStyle.Fill };
     calendarView.GroupViewItems.AddRange(new GroupViewItem[] {
-        new GroupViewItem("Today", 0), new GroupViewItem("Week", 1)
+        new GroupViewItem("Today", 0, true, null, "today"),
+        new GroupViewItem("Week", 1, true, null, "week")
     });
     calendarGroup.Client = calendarView;
     this.groupBar1.GroupBarItems.Add(calendarGroup);
@@ -412,7 +413,7 @@ public class CoordinatedGroupBar : Form
         for (int i = 0; i < items.Length; i++)
         {
             groupView.GroupViewItems.Add(
-                new GroupViewItem(items[i], -1, true, $"Add {items[i]}", $"item{i}")
+                new GroupViewItem(items[i], -1, true, null, $"item{i}")
             );
         }
         

@@ -1128,7 +1128,7 @@ TextBox textBox1 = new TextBox();
 flowLayout1.SetConstraints(textBox1, 
     new Syncfusion.Windows.Forms.Tools.FlowLayoutConstraints(
         true, HorzFlowAlign.Left, VertFlowAlign.Center, false, false, false));
-flowLayout1.SetMinSize(textBox1, new Size(50, 20));
+flowLayout1.SetMinimumSize(textBox1, new Size(50, 20));
 this.Controls.Add(textBox1);
 
 // Control 2: Justified (fills available space)

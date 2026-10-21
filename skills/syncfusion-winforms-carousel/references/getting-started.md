@@ -490,7 +490,7 @@ namespace CarouselImageGallery
             carousel1.TransitionSpeed = 2.5f;
             carousel1.ShowImagePreview = true;
             carousel1.ShowImageShadow = true;
-            carousel1.ImageHighlightColor = Color.Gold;
+            carousel1.HighlightColor = Color.Gold;
             
             // Load images
             string[] imagePaths = {

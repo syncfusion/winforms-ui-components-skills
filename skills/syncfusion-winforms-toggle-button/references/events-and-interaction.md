@@ -160,23 +160,51 @@ private void toggleButton1_Leave(object sender, EventArgs e)
 ### Click and Double-Click
 
 ```csharp
-// Single click
-toggleButton1.Click += (sender, e) =>
-{
-    LogToggleAction("Single Click", toggleButton1.ToggleState);
-};
+// Class-level fields used by the timing-based double-click detector
+private DateTime lastClickTime = DateTime.MinValue;
+private ToggleButtonState lastClickToggleState;
+private const int DoubleClickMarginMs = 50; // small buffer beyond SystemInformation.DoubleClickTime
 
-// Double-click detection
-int clickCount = 0;
-private void toggleButton1_Click(object sender, EventArgs e)
+public Form1()
 {
-    clickCount++;
-    
-    if (clickCount == 2)
+    InitializeComponent();
+
+    toggleButton1.Click += ToggleButton1_Click;
+    // Use the control's built-in DoubleClick event for the most reliable detection
+    toggleButton1.DoubleClick += ToggleButton1_DoubleClick;
+}
+
+// Single click (and double-click fallback)
+private void ToggleButton1_Click(object sender, EventArgs e)
+{
+    DateTime now = DateTime.UtcNow;
+    int elapsedMs = (int)(now - lastClickTime).TotalMilliseconds;
+    int doubleClickTime = SystemInformation.DoubleClickTime;
+
+    if (elapsedMs > 0 && elapsedMs <= doubleClickTime + DoubleClickMarginMs)
     {
-        LogToggleAction("Double Click", toggleButton1.ToggleState);
-        clickCount = 0;
+        LogToggleAction("Double Click", lastClickToggleState);
+        lastClickTime = DateTime.MinValue;
+        return;
     }
+
+    lastClickTime = now;
+    lastClickToggleState = toggleButton1.ToggleState;
+
+    // Defer the single-click action so a quick second click can override it
+    BeginInvoke(new Action(() =>
+    {
+        if (lastClickTime == now)
+        {
+            LogToggleAction("Single Click", toggleButton1.ToggleState);
+        }
+    }));
+}
+
+// Native double-click handler (fires for true mouse double-clicks only)
+private void ToggleButton1_DoubleClick(object sender, EventArgs e)
+{
+    LogToggleAction("Double Click (native)", toggleButton1.ToggleState);
 }
 
 private void LogToggleAction(string action, ToggleButtonState state)

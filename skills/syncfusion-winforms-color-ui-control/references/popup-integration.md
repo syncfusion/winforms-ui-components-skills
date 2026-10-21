@@ -396,7 +396,7 @@ private void ColorSelected(object sender, EventArgs e)
     ApplyColor(colorUIControl1.SelectedColor);
     
     // Then close popup
-    (sender as ColorUIControl)?.Parent as PopupControlContainer)
+    ((sender as ColorUIControl)?.Parent as PopupControlContainer)
         ?.HidePopup(PopupCloseType.Done);
 }
 ```

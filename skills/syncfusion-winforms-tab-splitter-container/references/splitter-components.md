@@ -308,7 +308,7 @@ The `Image` property adds an icon to the tab, providing visual identification.
 // Set image from resources
 TabSplitterPage codePage = new TabSplitterPage();
 codePage.Text = "Code";
-codePage.Image = Properties.Resources.CodeIcon;
+codePage.Image = Image.FromFile(@"C:\Icons\code.png");
 
 // Set image from file
 TabSplitterPage designPage = new TabSplitterPage();

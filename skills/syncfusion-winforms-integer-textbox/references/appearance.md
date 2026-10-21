@@ -97,7 +97,7 @@ integerTextBox1.ZeroColor = System.Drawing.Color.Gray;
 // Display profit in green, loss in red
 profitTextBox.PositiveColor = System.Drawing.Color.Green;
 profitTextBox.NegativeColor = System.Drawing.Color.Red;
-profitTextBox.PositiveColor = System.Drawing.Color.Black;  // Break-even
+profitTextBox.ZeroColor = System.Drawing.Color.Black;  // Break-even
 ```
 
 ---

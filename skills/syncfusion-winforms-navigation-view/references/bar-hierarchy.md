@@ -396,9 +396,32 @@ if (foundBar != null)
 
 ### Building Full Path from Selected Bar
 
-Get the complete path to the selected Bar:
+Get the complete path to the selected Bar by tracking parent-child relationships:
 
 ```csharp
+// Dictionary to track parent-child relationships
+private Dictionary<Bar, Bar> barParentMap = new Dictionary<Bar, Bar>();
+
+private void SetupBarHierarchy()
+{
+    // Create hierarchy
+    Bar rootBar = new Bar { Text = "This PC" };
+    Bar driveBar = new Bar { Text = "Local Disk (C:)" };
+    Bar usersBar = new Bar { Text = "Users" };
+    Bar documentsBar = new Bar { Text = "Documents" };
+    
+    // Add to NavigationView
+    navigationView1.Bars.Add(rootBar);
+    rootBar.Bars.Add(driveBar);
+    driveBar.Bars.Add(usersBar);
+    usersBar.Bars.Add(documentsBar);
+    
+    // Track parent relationships
+    barParentMap[driveBar] = rootBar;
+    barParentMap[usersBar] = driveBar;
+    barParentMap[documentsBar] = usersBar;
+}
+
 private string GetFullPath(Bar bar)
 {
     List<string> pathParts = new List<string>();
@@ -407,7 +430,7 @@ private string GetFullPath(Bar bar)
     while (current != null)
     {
         pathParts.Insert(0, current.Text);
-        current = current.Parent as Bar;
+        barParentMap.TryGetValue(current, out current);
     }
     
     return string.Join(" > ", pathParts);

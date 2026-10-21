@@ -57,18 +57,18 @@ private void ConfigureRealTimeValidation()
 
 private void MaskedEditBox_TextChanged(object sender, EventArgs e)
 {
-    // Provide real-time feedback
-    if (string.IsNullOrEmpty(maskedEditBox.Value))
+    // Provide real-time feedback using ClipText
+    if (string.IsNullOrEmpty(maskedEditBox.ClipText))
     {
         statusLabel.Text = "Enter phone number";
         statusLabel.ForeColor = Color.Gray;
     }
-    else if (maskedEditBox.Value.Length < 10)
+    else if (maskedEditBox.ClipText.Length < 10)
     {
-        statusLabel.Text = "Incomplete (" + maskedEditBox.Value.Length + "/10)";
+        statusLabel.Text = "Incomplete (" + maskedEditBox.ClipText.Length + "/10)";
         statusLabel.ForeColor = Color.Orange;
     }
-    else if (maskedEditBox.Value.Length == 10)
+    else if (maskedEditBox.ClipText.Length == 10)
     {
         statusLabel.Text = "✓ Valid";
         statusLabel.ForeColor = Color.Green;
@@ -83,7 +83,7 @@ private void ShowInputProgress()
 {
     maskedEditBox.TextChanged += (sender, e) =>
     {
-        int filled = maskedEditBox.Value.Length;
+        int filled = maskedEditBox.ClipText.Length;
         int total = maskedEditBox.Mask.Count(c => c == '#');
         
         progressBar.Maximum = total;
@@ -105,19 +105,19 @@ private void ValidatePhoneOnLeave()
     maskedEditBox.Mask = "(###) ###-####";
     maskedEditBox.Leave += (sender, e) =>
     {
-        if (string.IsNullOrEmpty(maskedEditBox.Value))
+        if (string.IsNullOrEmpty(maskedEditBox.ClipText))
         {
             errorLabel.Text = "Phone number is required";
             errorLabel.Visible = true;
             maskedEditBox.BackColor = Color.LightPink;
         }
-        else if (maskedEditBox.Value.Length != 10)
+        else if (maskedEditBox.ClipText.Length != 10)
         {
             errorLabel.Text = "Phone must be 10 digits";
             errorLabel.Visible = true;
             maskedEditBox.BackColor = Color.LightPink;
         }
-        else if (!IsValidPhoneNumber(maskedEditBox.Value))
+        else if (!IsValidPhoneNumber(maskedEditBox.ClipText))
         {
             errorLabel.Text = "Invalid phone number";
             errorLabel.Visible = true;
@@ -149,15 +149,15 @@ private void PreventInvalidAreaCodes()
     maskedEditBox.TextChanged += (sender, e) =>
     {
         // After first 3 digits entered
-        if (maskedEditBox.Value.Length >= 3)
+        if (maskedEditBox.ClipText.Length >= 3)
         {
-            int areaCode = int.Parse(maskedEditBox.Value.Substring(0, 3));
+            int areaCode = int.Parse(maskedEditBox.ClipText.Substring(0, 3));
             
             // Reject 000, 001, 555
             if (areaCode == 0 || areaCode == 1 || areaCode == 555)
             {
                 MessageBox.Show("Invalid area code");
-                maskedEditBox.Value = "";
+                maskedEditBox.Clear();
             }
         }
     };
@@ -171,13 +171,13 @@ private void PreventRepeatedDigits()
 {
     maskedEditBox.TextChanged += (sender, e) =>
     {
-        string value = maskedEditBox.Value;
+        string value = maskedEditBox.ClipText;
         
         // Prevent all same digit (e.g., "1111111111")
         if (value.Length > 0 && value.All(c => c == value[0]))
         {
             MessageBox.Show("All digits cannot be the same");
-            maskedEditBox.Value = "";
+            maskedEditBox.Clear();
         }
     };
 }
@@ -231,7 +231,7 @@ private void ValidateWithBusinessLogic()
 {
     maskedEditBox.Leave += async (sender, e) =>
     {
-        string phoneValue = maskedEditBox.Value;
+        string phoneValue = maskedEditBox.ClipText;
         
         if (phoneValue.Length != 10)
             return;
@@ -274,12 +274,12 @@ private void SetupErrorDisplay()
     
     maskedEditBox.TextChanged += (sender, e) =>
     {
-        if (maskedEditBox.Value.Length == 0)
+        if (maskedEditBox.ClipText.Length == 0)
         {
             errorLabel.Visible = false;
             errorIcon.Visible = false;
         }
-        else if (maskedEditBox.Value.Length < 10)
+        else if (maskedEditBox.ClipText.Length < 10)
         {
             errorLabel.Text = "Incomplete";
             errorLabel.ForeColor = Color.Orange;
@@ -338,7 +338,7 @@ private class PhoneInputForm : Form
     private void PhoneField_TextChanged(object sender, EventArgs e)
     {
         // Real-time validation
-        string value = phoneField.Value;
+        string value = phoneField.ClipText;
         
         if (string.IsNullOrEmpty(value))
         {
@@ -368,7 +368,7 @@ private class PhoneInputForm : Form
 
     private bool ValidatePhoneField()
     {
-        string phone = phoneField.Value;
+        string phone = phoneField.ClipText;
         
         // Require complete input
         if (phone.Length != 10)
@@ -397,7 +397,7 @@ private class PhoneInputForm : Form
     {
         if (ValidatePhoneField())
         {
-            MessageBox.Show("Phone saved: " + phoneField.Value);
+            MessageBox.Show("Phone saved: " + phoneField.ClipText);
         }
     }
 }

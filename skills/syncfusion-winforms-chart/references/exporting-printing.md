@@ -133,16 +133,6 @@ using (PrintDocument printDoc = chartControl1.PrintDocument)
         // Draw chart directly using Syncfusion API
         chartControl1.Draw(e.Graphics, e.MarginBounds);
     };
-
-    PrintDialog printDialog = new PrintDialog
-    {
-        Document = printDoc
-    };
-
-    if (printDialog.ShowDialog() == DialogResult.OK)
-    {
-        printDoc.Print();
-    }
 }
 ```
 

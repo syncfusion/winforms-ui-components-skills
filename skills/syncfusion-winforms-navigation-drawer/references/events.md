@@ -320,7 +320,7 @@ private void NavigationDrawer1_Closed(object sender, EventArgs e)
     // Navigate to selected page after drawer closes
     if (selectedItem != null)
     {
-        NavigateToPage(selectedItem.Text);
+        NavigateToPage(selectedItem.ItemText);
         selectedItem = null;
     }
 }

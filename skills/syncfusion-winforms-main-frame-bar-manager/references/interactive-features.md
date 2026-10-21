@@ -98,9 +98,7 @@ This enables users to add/remove items and customize the toolbar layout.
 To prevent end-user customization:
 
 ```csharp
-// Disable context menu entirely (if needed)
-// Note: Property name may vary by framework version
-mainFrameBarManager1.AllowContextMenu = false;
+mainFrameBarManager1.EnableCustomizing = false;
 ```
 
 ### Customization Dialog
@@ -118,7 +116,7 @@ Users can access the same dialog via menu items:
 ```csharp
 // Add Customize menu item
 BarItem customizeItem = new BarItem() { Text = "Customize &Menu..." };
-customizeItem.ItemClick += (sender, args) =>
+customizeItem.Click += (sender, args) =>
 {
     // Open customization dialog programmatically
     mainFrameBarManager1.ShowCustomizeDialog();
@@ -259,10 +257,11 @@ void UpdateSaveTooltip()
 Control when tooltips appear:
 
 ```csharp
-// Set tooltip display delay (milliseconds)
-superToolTip1.ShowDuration = 5000;  // Show for 5 seconds
-superToolTip1.InitialDelay = 1000;  // Wait 1 second before showing
-superToolTip1.ReshowDelay = 500;    // Reshowing delay for multiple items
+// Set tooltip display duration (in seconds)
+superToolTip1.ToolTipDuration = 5;
+
+// Set initial delay before the tooltip first appears (in milliseconds)
+superToolTip1.InitialDelay = 1000;
 ```
 
 ### Styling Tooltips

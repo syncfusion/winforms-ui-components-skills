@@ -110,8 +110,8 @@ Add helpful tooltips to items:
 
 ```csharp
 // Set tooltip for individual items
-box.Items[0].ToolTipText = "Create a new document";
-box.Items[1].ToolTipText = "Open an existing document";
+box.Items[0].ToolTip = "Create a new document";
+box.Items[1].ToolTip = "Open an existing document";
 
 // Enable tooltip display
 box.ShowToolTip = true;

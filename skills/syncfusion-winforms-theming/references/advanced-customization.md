@@ -249,7 +249,7 @@ public partial class Form1 : Form
         // Apply theme
         SkinManager skinManager1 = new SkinManager(this.components);
         skinManager1.Controls = this;
-        this.ThemeName = "Office2019Colorful";
+        skinManager1.VisualTheme = VisualTheme.Office2019Colorful;
     }
 }
 ```
@@ -342,7 +342,7 @@ this.treeViewAdv1.ThemeStyle.TreeNodeAdvStyle.SelectedTextColor = Color.White;
 
 ```csharp
 // Apply high contrast base
-this.ThemeName = "HighContrastBlack";
+treeViewAdv1.ThemeName = "HighContrastBlack";
 
 // Enhance contrast further
 this.treeViewAdv1.ThemeStyle.BackColor = Color.Black;

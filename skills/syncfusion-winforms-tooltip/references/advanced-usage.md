@@ -143,8 +143,7 @@ private ToolTipInfo CreateWarningTooltip(string message)
 {
     ToolTipInfo warningInfo = new ToolTipInfo();
     warningInfo.BorderColor = Color.Red;
-    warningInfo.BorderThickness = 2;
-    
+
     ToolTipItem item = new ToolTipItem();
     item.Text = $"⚠ Warning: {message}";
     item.Style.BackColor = Color.MistyRose;
@@ -255,7 +254,6 @@ private void SfToolTip1_ToolTipShowing(object sender, ToolTipShowingEventArgs e)
             // Highlight style for primary buttons
             e.ToolTipInfo.Items[0].Style.BackColor = Color.LightBlue;
             e.ToolTipInfo.BorderColor = Color.Blue;
-            e.ToolTipInfo.BorderThickness = 2;
         }
     }
 }

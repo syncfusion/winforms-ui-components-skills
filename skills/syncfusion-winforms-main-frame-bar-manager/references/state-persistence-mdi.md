@@ -177,9 +177,9 @@ private void CreateFileMenu(MainFrameBarManager manager)
     manager.Bars.Add(fileBar);
     
     // Event handlers
-    newDocItem.ItemClick += (s, e) => OpenNewChildForm();
-    openDocItem.ItemClick += (s, e) => OpenExistingDocument();
-    exitItem.ItemClick += (s, e) => this.Close();
+    newDocItem.Click += (s, e) => OpenNewChildForm();
+    openDocItem.Click += (s, e) => OpenExistingDocument();
+    exitItem.Click += (s, e) => this.Close();
 }
 ```
 

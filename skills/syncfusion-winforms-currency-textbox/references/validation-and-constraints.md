@@ -55,60 +55,6 @@ currencyTextBox1.DecimalValue = 5m;      // ✗ Below minimum
 currencyTextBox1.DecimalValue = 5001m;   // ✗ Exceeds maximum
 ```
 
-## EnforceMinMaxDuringValidating Property
-
-### When Enforcement Happens
-
-Controls whether min/max limits are enforced during text input validation:
-
-```csharp
-// Enforce during entry (recommended)
-currencyTextBox1.EnforceMinMaxDuringValidating = true;
-// User cannot type values exceeding MaxValue or MinValue
-
-// No enforcement during entry (only programmatic)
-currencyTextBox1.EnforceMinMaxDuringValidating = false;
-// ValidationError may not fire, but DecimalValue respects limits
-```
-
-### Enforcement Examples
-
-```csharp
-// With enforcement enabled
-currencyTextBox1.EnforceMinMaxDuringValidating = true;
-currencyTextBox1.MaxValue = 1000m;
-currencyTextBox1.MinValue = 0m;
-
-// User tries to type: 5000
-// Type 5: Allowed ✓
-// Type 0: Allowed ✓ (now showing 50)
-// Type 0: Allowed ✓ (now showing 500)
-// Type 0: Rejected ✗ (would exceed 1000)
-// Result: User can only enter up to 1000
-```
-
-```csharp
-// Without enforcement
-currencyTextBox1.EnforceMinMaxDuringValidating = false;
-currencyTextBox1.MaxValue = 1000m;
-
-// User can type: 50000
-// Later, accessing DecimalValue may be clamped to MaxValue
-// But during entry, no immediate rejection
-```
-
-### Recommended Configuration
-
-```csharp
-// Standard approach - enforce during validation
-currencyTextBox1.EnforceMinMaxDuringValidating = true;
-currencyTextBox1.MinValue = 0m;
-currencyTextBox1.MaxValue = 100000m;
-
-// User gets immediate feedback on invalid amounts
-// Cannot enter values outside the range
-```
-
 ## Negative Input Behavior
 
 ### NegativeInputPendingOnSelectAll Property
@@ -255,7 +201,6 @@ currencyTextBox1.NullString = "Use default";
 // Complete validation configuration
 currencyTextBox1.MinValue = 0m;                      // No negative
 currencyTextBox1.MaxValue = 999999999.99m;          // Maximum limit
-currencyTextBox1.EnforceMinMaxDuringValidating = true;  // Enforce on entry
 currencyTextBox1.AllowNull = false;                 // Require value
 
 // User can only enter values 0 to 999,999,999.99
@@ -355,7 +300,6 @@ private bool ValidateAllFields()
 // Purchase orders always positive
 purchaseBox.MinValue = 0.01m;      // At least one cent
 purchaseBox.MaxValue = 999999.99m; // Practical maximum
-purchaseBox.EnforceMinMaxDuringValidating = true;
 purchaseBox.AllowNull = false;     // Required field
 
 // User can only enter: 0.01 to 999,999.99
@@ -367,7 +311,6 @@ purchaseBox.AllowNull = false;     // Required field
 // Financial P&L entries can be positive or negative
 profitBox.MinValue = decimal.MinValue;  // Allow any negative
 profitBox.MaxValue = decimal.MaxValue;  // Allow any positive
-profitBox.EnforceMinMaxDuringValidating = true;
 profitBox.AllowNull = false;            // Must have value
 
 // User can enter: Any value positive or negative
@@ -381,8 +324,6 @@ feePercentBox.MinValue = 0m;
 feePercentBox.MaxValue = 100m;
 feePercentBox.CurrencyDecimalDigits = 2;
 feePercentBox.CurrencySymbol = "%";
-feePercentBox.EnforceMinMaxDuringValidating = true;
-
 // User can only enter: 0.00% to 100.00%
 ```
 
@@ -392,7 +333,6 @@ feePercentBox.EnforceMinMaxDuringValidating = true;
 // Checking account with overdraft protection
 balanceBox.MinValue = -500m;    // Allow $500 overdraft
 balanceBox.MaxValue = 999999.99m; // Practical maximum
-balanceBox.EnforceMinMaxDuringValidating = true;
 
 // User can enter: -500.00 to 999,999.99
 // -500 represents maximum allowed overdraft
@@ -406,7 +346,6 @@ budgetBox.AllowNull = true;      // Can be empty
 budgetBox.NullString = "—";      // Display as dash when empty
 budgetBox.MinValue = 0m;         // If entered, must be positive
 budgetBox.MaxValue = 50000m;     // Max per line item
-budgetBox.EnforceMinMaxDuringValidating = true;
 
 // User can: Leave empty (—) or enter 0.01 to 50,000.00
 ```

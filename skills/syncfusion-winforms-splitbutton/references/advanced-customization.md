@@ -70,10 +70,13 @@ using Syncfusion.Windows.Forms.Tools;
 public class CustomRenderer : ISplitButtonRenderer
 {
     private SplitButton splitButton;
-    
+
+    private Color startcolor = Color.LightSkyBlue;
+    private Color endcolor   = Color.SteelBlue;
+
     #region ISplitButtonRenderer Members
-    
-    public void DrawText(PaintEventArgs e, string text, Font font, Color color, 
+
+    public void DrawText(PaintEventArgs e, string text, Font font, Color color,
                          int width, int height, int split)
     {
         // Custom text drawing implementation
@@ -84,26 +87,25 @@ public class CustomRenderer : ISplitButtonRenderer
             LineAlignment = StringAlignment.Center,
             Alignment = StringAlignment.Center
         };
-        
+
         Rectangle textArea = new Rectangle(7, 1, width - split, height);
         e.Graphics.DrawString(text, font, brush, textArea, format);
-        
+
         // Optional: Draw icon
         Rectangle imageRect = new Rectangle(4, 11, 15, height - 24);
         Image img = Image.FromFile(@"../../logo_16.ico");
         e.Graphics.DrawImage(img, imageRect);
-        
+
         brush.Dispose();
     }
-    
-    public void DrawBorder(PaintEventArgs e, int width, int height, int split, 
-                           Color outerColor, Color innerColor, Color arrowOuter, 
+
+    public void DrawBorder(PaintEventArgs e, int width, int height, int split,
+                           Color outerColor, Color innerColor, Color arrowOuter,
                            Color arrowInner, Color buttonInner)
     {
         // Custom border and background drawing
-        Form1 frm = new Form1();
-        Color color1 = frm.startcolor;
-        Color color2 = frm.endcolor;
+        Color color1 = startcolor;
+        Color color2 = endcolor;
         
         // Gradient background
         Brush linearGradientBrush = new LinearGradientBrush(

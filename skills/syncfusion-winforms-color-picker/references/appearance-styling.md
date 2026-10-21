@@ -250,8 +250,7 @@ colorPickerUIAdv1.BorderOffset = 0;
 
 ```csharp
 colorPickerUIAdv1.BorderOffset = 3;  // Default
-colorPickerUIAdv1.BorderOffset = 5;  // Larger border areaze(220, 200);
-}
+colorPickerUIAdv1.BorderOffset = 5;  // Larger border area
 ```
 
 ### Example 2: Classic Office2007 Blue
@@ -307,7 +306,9 @@ private void ApplyMetroStyle()
     colorPickerUIAdv1.Style = ColorPickerUIAdv.visualstyle.Metro;
     colorPickerUIAdv1.BorderStyle = BorderStyle.None;
     colorPickerUIAdv1.BackColor = Color.White;
-}emeSelector_SelectedIndexChanged(object sender, EventArgs e)
+}
+
+private void ThemeSelector_SelectedIndexChanged(object sender, EventArgs e)
 {
     switch (themeSelector.SelectedIndex)
     {
@@ -382,6 +383,7 @@ private void ApplyConsistentTheme()
 ### Accessibility
 - **Style Selection:** Use Office2016 for modern apps, Office2007/2010 for older Office-style apps, Metro for Windows 8/10/11, Default for lightweight applications
 - **Theme Consistency:** Apply the same theme across all Syncfusion controls
-- **Accessibility:** Test with high-contrast themes; use Office2016Black/DarkGray for dark themes, Office2016White for light themes- **Theme not applying:** Ensure `UseOffice2007Style = true` for Office2007Theme, or use `Style` property for other themes
+- **Accessibility:** Test with high-contrast themes; use Office2016Black/DarkGray for dark themes, Office2016White for light themes
+- **Theme not applying:** Ensure `UseOffice2007Style = true` for Office2007Theme, or use `Style` property for other themes
 - **Custom colors not showing:** Verify `Office2007Theme = Managed` is set before calling `ApplyManagedColors`
 - **Border not visible:** Check `BorderStyle` is not `None` and `BorderOffset > 0`

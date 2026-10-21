@@ -25,7 +25,7 @@ The AutoComplete control supports various modes:
 - **AutoAppend**: Automatically appends the best match
 - **Both**: Combines AutoSuggest and AutoAppend
 - **MultiSuggest**: Extended suggestion mode matching from column start
-- **MultiSuggestExtend**: Matches text anywhere in the column
+- **MultiSuggestExtended**: Matches text anywhere in the column
 
 ### Flexible Data Binding
 
@@ -115,7 +115,7 @@ The AutoComplete component follows the Extender Provider pattern:
 
 ## Performance Considerations
 
-1. **Large Datasets**: Use LoadOnDemand property for datasets with thousands of items
+1. **Large Datasets**: Configure appropriate MatchMode and MatchingColumn settings to optimize suggestion matching performance when working with large data sources.
 2. **Remote Data**: Implement caching to reduce network calls
 3. **Filtering**: Use appropriate filter modes for your data type
 4. **Column Count**: Limit multi-column displays to essential columns

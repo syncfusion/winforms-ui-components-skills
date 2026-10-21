@@ -114,16 +114,17 @@ xpTaskBar1.Controls.Add(box3)
 Items are added to a box's Items collection. Each item represents a clickable command:
 
 ```csharp
-// Add items to box1
-xpTaskBar1.Controls[0].Controls.AddRange(new Syncfusion.Windows.Forms.Tools.XPTaskBarItem[] {
+// Access the box and add items
+XPTaskBarBox box1 = xpTaskBar1.Controls[0] as XPTaskBarBox;
+box1.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPTaskBarItem[] {
     new XPTaskBarItem("New Document", System.Drawing.Color.Empty, -1, "NewDoc"),
     new XPTaskBarItem("Open File", System.Drawing.Color.Empty, -1, "OpenFile"),
     new XPTaskBarItem("Save Document", System.Drawing.Color.Empty, -1, "Save")
 });
 
-// Or access the box directly
-XPTaskBarBox box1 = xpTaskBar1.Controls[0] as XPTaskBarBox;
-box1.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPTaskBarItem[] {
+// Or add items one by one
+XPTaskBarBox box2 = xpTaskBar1.Controls[1] as XPTaskBarBox;
+box2.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPTaskBarItem[] {
     new XPTaskBarItem("Cut", System.Drawing.Color.Empty, -1, "Cut"),
     new XPTaskBarItem("Copy", System.Drawing.Color.Empty, -1, "Copy"),
     new XPTaskBarItem("Paste", System.Drawing.Color.Empty, -1, "Paste")

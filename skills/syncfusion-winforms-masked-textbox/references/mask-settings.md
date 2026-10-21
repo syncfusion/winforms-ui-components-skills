@@ -212,9 +212,9 @@ Then validate in a `TextChanged` event:
 ```csharp
 private void MaskedEditBox_TextChanged(object sender, EventArgs e)
 {
-    if (maskedEditBox.Value.Length == 3)
+    if (maskedEditBox.ClipText.Length == 3)
     {
-        int areaCode = int.Parse(maskedEditBox.Value);
+        int areaCode = int.Parse(maskedEditBox.ClipText);
         if (areaCode < 200 || areaCode > 999)
         {
             MessageBox.Show("Area code must be between 200-999");

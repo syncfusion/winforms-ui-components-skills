@@ -4,7 +4,15 @@ This guide covers the event system in the AI AssistView control, focusing on the
 
 ## Overview
 
-The AI AssistView provides events to intercept and customize the chat interaction flow. The primary event is `PromptRequest`, which fires when a user submits a prompt through the text input or clicks a suggestion.
+The AI AssistView provides several events to intercept and customize the chat interaction flow:
+
+| Event | Description |
+|-------|-------------|
+| `PromptRequest` | Fires when a user submits a prompt through the text input or clicks a suggestion |
+| `ResponseToolBarItemClicked` | Fires when a response toolbar action button is clicked |
+| `StopRespondingButtonClicked` | Fires when the stop responding button is clicked |
+| `InputToolbarItemClicked` | Fires when an input toolbar button is clicked |
+| `ActionButtonClicked` | Fires when an action button popup item is clicked |
 
 ## PromptRequest Event
 
@@ -70,8 +78,6 @@ public partial class Form1 : Form
         
         // Access the user's input
         string userInput = message.Text;
-        
-        // Perform custom actions
         Console.WriteLine($"User said: {userInput}");
     }
 }
@@ -538,21 +544,8 @@ If you create resources in the event handler, ensure they're disposed properly.
 
 ## Troubleshooting
 
-**Event not firing:**
-- Verify event subscription: `sfAIAssistView1.PromptRequest += ...`
-- Check that messages are being added through the control's input box
-- Ensure control is properly initialized
-
-**Message still added when e.Handled = true:**
-- Verify you're setting `e.Handled = true` before the event handler returns
-- Check for multiple event handlers that might override
-
-**UI freezing during event:**
-- Use async/await for long operations
-- Move processing off the UI thread
-- Show typing indicator for user feedback
-
-**Cannot access message properties:**
-- Cast `e.Message` to `TextMessage` first
-- Check for null before accessing properties
-- Verify message type matches expected format
+| Issue | Possible Cause | Resolution |
+|-------|----------------|------------|
+| `e.Message` is null at runtime | The bound `Messages` collection contains an item of an unexpected type | Verify that the `Chats` collection is initialized with `TextMessage` (or other supported) items |
+| `Handled = true` does not prevent default behavior | The event is raised after the message has already been added to `Messages` | Subscribe to `PromptRequest` before the user submits a prompt, and set `Handled` inside the handler |
+| Event handler fires multiple times | Event is subscribed multiple times | Use `-=` before `+=` to prevent duplicate subscriptions |

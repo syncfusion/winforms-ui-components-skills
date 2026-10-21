@@ -121,8 +121,8 @@ flowLayout1.LayoutMode = FlowLayoutMode.Horizontal;
 // Set individual alignments
 var constraints1 = new FlowLayoutConstraints(
     active: true,
-    hAlign: HorzFlowAlign.Left,    // Left-aligned
-    vAlign: VertFlowAlign.Center,
+    halign: HorzFlowAlign.Left,    // Left-aligned
+    valign: VertFlowAlign.Center,
     newLine: false,
     proportionalColWidth: false,
     proportionalRowHeight: false
@@ -131,8 +131,8 @@ flowLayout1.SetConstraints(control1, constraints1);
 
 var constraints2 = new FlowLayoutConstraints(
     active: true,
-    hAlign: HorzFlowAlign.Justify,  // Stretch to fill
-    vAlign: VertFlowAlign.Center,
+    halign: HorzFlowAlign.Justify,  // Stretch to fill
+    valign: VertFlowAlign.Center,
     newLine: false,
     proportionalColWidth: false,
     proportionalRowHeight: false
@@ -152,8 +152,8 @@ The `HorzFlowAlign.Justify` option stretches controls to fill available horizont
 ```csharp
 var constraints = new FlowLayoutConstraints(
     active: true,
-    hAlign: HorzFlowAlign.Justify,  // Stretch horizontally
-    vAlign: VertFlowAlign.Center,
+    halign: HorzFlowAlign.Justify,  // Stretch horizontally
+    valign: VertFlowAlign.Center,
     newLine: false,
     proportionalColWidth: false,
     proportionalRowHeight: false

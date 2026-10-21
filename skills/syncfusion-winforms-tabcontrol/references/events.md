@@ -84,7 +84,8 @@ Fired before the selected tab changes. Can be cancelled.
 ```csharp
 tabControlAdv1.SelectedIndexChanging += (sender, e) =>
 {
-    Console.WriteLine($"Changing from tab {e.OldSelectedIndex} to {e.NewSelectedIndex}");
+    int currentIndex = tabControlAdv1.SelectedIndex;
+    Console.WriteLine($"Changing from tab {currentIndex} to {e.NewSelectedIndex}");
     
     // Prevent switching to specific tab
     if (e.NewSelectedIndex == 2)
@@ -95,7 +96,7 @@ tabControlAdv1.SelectedIndexChanging += (sender, e) =>
     }
     
     // Check for unsaved changes
-    if (HasUnsavedChanges(e.OldSelectedIndex))
+    if (HasUnsavedChanges(currentIndex))
     {
         var result = MessageBox.Show(
             "You have unsaved changes. Continue?",
@@ -117,7 +118,6 @@ private bool HasUnsavedChanges(int tabIndex)
 ```
 
 **SelectedIndexChangingEventArgs Properties:**
-- `OldSelectedIndex` - Previously selected tab index
 - `NewSelectedIndex` - Tab index being selected
 - `Cancel` - Set to true to prevent selection change
 
@@ -370,7 +370,7 @@ public class EventsExampleForm : Form
         
         // Selection events
         tabControl.SelectedIndexChanging += (s, e) => 
-            LogEvent($"Changing: {e.OldSelectedIndex} → {e.NewSelectedIndex}");
+            LogEvent($"Changing: {tabControl.SelectedIndex} → {e.NewSelectedIndex}");
         tabControl.SelectedIndexChanged += (s, e) => 
             LogEvent($"Changed: {tabControl.SelectedIndex}");
         

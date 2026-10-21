@@ -69,23 +69,23 @@ Users can create tab groups by dragging:
 
 ```csharp
 // Place tabs at top (default)
-this.dockingManager1.DockTabAlignment = DockTabAlignment.Top;
+this.dockingManager1.DockTabAlignment = DockTabAlignmentStyle.Top;
 
 // Place tabs at bottom
-this.dockingManager1.DockTabAlignment = DockTabAlignment.Bottom;
+this.dockingManager1.DockTabAlignment = DockTabAlignmentStyle.Bottom;
 
 // Place tabs on left (vertical)
-this.dockingManager1.DockTabAlignment = DockTabAlignment.Left;
+this.dockingManager1.DockTabAlignment = DockTabAlignmentStyle.Left;
 
 // Place tabs on right (vertical)
-this.dockingManager1.DockTabAlignment = DockTabAlignment.Right;
+this.dockingManager1.DockTabAlignment = DockTabAlignmentStyle.Right;
 ```
 
 **VB.NET:**
 
 ```vb
 ' Set tab alignment
-Me.dockingManager1.DockTabAlignment = DockTabAlignment.Bottom
+Me.dockingManager1.DockTabAlignment = DockTabAlignmentStyle.Bottom
 ```
 
 This affects ALL tab groups in the DockingManager.
@@ -213,18 +213,30 @@ When `true`, scroll buttons appear to navigate between tabs that don't fit.
 ### Disable Tabbing for Specific Control
 
 ```csharp
-// Prevent panel1 from being tabbed
-this.dockingManager1.SetDockAbility(panel1, 
-    DockAbility.Dockable | DockAbility.Floatable);
-// Note: Omit DockAbility.Tabbed to prevent tabbing
+// Allow panel1 to dock on any side, but prevent tabbing
+this.dockingManager1.SetDockAbility(
+    panel1,
+    DockAbility.Left |
+    DockAbility.Right |
+    DockAbility.Top |
+    DockAbility.Bottom);
+
+// Allow panel1 to float
+this.dockingManager1.SetAllowFloating(panel1, true);
+
+// Note: DockAbility.Tabbed is omitted to prevent tabbing
+
 ```
 
 **VB.NET:**
 
 ```vb
-' Prevent tabbing
+' Prevent panel1 from being tabbed
 Me.dockingManager1.SetDockAbility(panel1, _
-    DockAbility.Dockable Or DockAbility.Floatable)
+    DockAbility.Left Or DockAbility.Right Or _
+    DockAbility.Top Or DockAbility.Bottom)
+
+Me.dockingManager1.SetAllowFloating(panel1, True)
 ```
 
 Control can be docked and floated but not tabbed to other windows.
@@ -318,7 +330,7 @@ public class TabbedWindowExample : Form
     private void ConfigureTabs()
     {
         // Tab alignment
-        this.dockingManager1.DockTabAlignment = DockTabAlignment.Bottom;
+        this.dockingManager1.DockTabAlignment = DockTabAlignmentStyle.Bottom;
         
         // Enable tab reordering
         this.dockingManager1.AllowTabsMoving = true;

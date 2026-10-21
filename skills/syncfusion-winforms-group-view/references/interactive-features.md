@@ -90,8 +90,8 @@ this.groupView1.ShowToolTips = true;
 
 // Or during item creation
 this.groupView1.GroupViewItems.AddRange(new GroupViewItem[] {
-    new GroupViewItem("Documents", 0, true, "Access your documents folder", "item1"),
-    new GroupViewItem("Pictures", 1, true, "View your photo library", "item2")
+    new GroupViewItem("Documents", 0, true, null, "item1"),
+    new GroupViewItem("Pictures", 1, true, null, "item2")
 });
 ```
 
@@ -173,9 +173,7 @@ private void GroupView1_ShowContextMenu(object sender, EventArgs e)
 
 private void AddNewItem_Click(object sender, EventArgs e)
 {
-    this.groupView1.GroupViewItems.Add(new GroupViewItem(
-        "New Item", -1, true, "New item tooltip", $"item{this.groupView1.GroupViewItems.Count}"
-    ));
+    this.groupView1.GroupViewItems.Add(new GroupViewItem("New Item", -1, true, null, $"item{this.groupView1.GroupViewItems.Count}"));
 }
 
 private void RenameItem_Click(object sender, EventArgs e)
@@ -287,9 +285,9 @@ private void SetupInteractiveGroupView()
     
     // Add items
     this.groupView1.GroupViewItems.AddRange(new GroupViewItem[] {
-        new GroupViewItem("My Computer", 0, true, "Browse computer resources", "item1"),
-        new GroupViewItem("Network", 1, true, "Access network locations", "item2"),
-        new GroupViewItem("Recycle Bin", 2, true, "View deleted items", "item3")
+        new GroupViewItem("My Computer", 0, true, null, "item1"),
+        new GroupViewItem("Network", 1, true, null, "item2"),
+        new GroupViewItem("Recycle Bin", 2, true, null, "item3")
     });
     
     this.groupView1.SelectedItem = 0;

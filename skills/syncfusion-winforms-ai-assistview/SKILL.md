@@ -1,6 +1,6 @@
 ---
 name: syncfusion-winforms-ai-assistview
-description: "Guide for implementing Syncfusion Windows Forms AI AssistView (SfAIAssistView) for building conversational AI interfaces in desktop applications. Use this when creating chat interfaces, AI assistants, or chatbots with Windows Forms. Supports OpenAI and Azure OpenAI integration, typing indicators, chat suggestions, message bubbles, and custom views for interactive messaging experiences."
+description: "Guide for implementing Syncfusion Windows Forms AI AssistView (SfAIAssistView) for building conversational AI interfaces in desktop applications. Use this when creating chat interfaces, AI assistants, or chatbots with Windows Forms. Supports OpenAI and Azure OpenAI integration, typing indicators, chat suggestions, message bubbles, custom views, input toolbar with attachments, response toolbar actions, and stop responding for interactive messaging experiences."
 metadata:
   author: "Syncfusion Inc"
   version: "34.1.29"
@@ -8,7 +8,7 @@ metadata:
 
 # Implementing AI AssistView
 
-The Syncfusion Windows Forms AI AssistView (SfAIAssistView) is a sophisticated conversational interface control for building AI-powered chat applications with support for suggestions, typing indicators, custom views, and seamless OpenAI/ChatGPT integration.
+The Syncfusion Windows Forms AI AssistView (SfAIAssistView) is a sophisticated conversational interface control for building AI-powered chat applications with support for suggestions, typing indicators, custom views, input and response toolbars, stop responding, and seamless OpenAI/ChatGPT integration.
 
 ## When to Use This Skill
 
@@ -21,6 +21,9 @@ Use this skill when the user needs to:
 - Customize chat message appearance with custom BotView and UserView
 - Handle user prompts with validation and custom actions
 - Build intelligent assistants with banner customization
+- Add file attachments, image uploads, or custom input toolbar actions
+- Enable copy, regenerate, like/dislike actions on bot responses
+- Allow users to cancel in-flight AI responses
 - Implement real-time chat experiences with data binding
 
 ## Component Overview
@@ -30,9 +33,12 @@ Use this skill when the user needs to:
 - **Typing Indicator**: Show loading animation during AI processing
 - **Banner Customization**: Customizable header with welcome messages and AI service info
 - **Custom Views**: Create custom BotView and UserView for message presentation
+- **Input Toolbar**: Quick-action buttons for file attachments, image uploads, audio recording, and custom actions
+- **Response Toolbar**: Copy, Regenerate, Like, Dislike, and custom action buttons on each bot response
+- **Stop Responding**: Cancel in-flight AI responses with a stop button
 - **Theme Support**: Automatic light/dark theme adaptation
 - **OpenAI Integration**: Seamless connection with OpenAI services via Semantic Kernel
-- **Events**: PromptRequest event for input validation and custom actions
+- **Events**: PromptRequest, ResponseToolBarItemClicked, StopRespondingButtonClicked, InputToolbarItemClicked, and ActionButtonClicked events
 - **Data Binding**: Full support for ObservableCollection and INotifyPropertyChanged
 
 ## Documentation and Navigation Guide
@@ -52,6 +58,7 @@ Use this skill when the user needs to:
 - Binding suggestions to ViewModel
 - Quick response scenarios
 - Dynamic suggestion updates
+- Mutating ObservableCollection for live updates
 
 ### Typing Indicator
 📄 **Read:** [references/typing-indicator.md](references/typing-indicator.md)
@@ -65,6 +72,7 @@ Use this skill when the user needs to:
 - BannerView customization with SetBannerView
 - Creating custom BotView with SetBotView
 - Creating custom UserView with SetUserView
+- AvatarStyle customization (images, initials, glyphs, shapes, sizes)
 - Interactive buttons in bot responses
 - Custom styling and layouts
 
@@ -74,6 +82,31 @@ Use this skill when the user needs to:
 - Input validation
 - Custom action triggers
 - Handled property usage
+
+### Input Toolbar
+📄 **Read:** [references/input-toolbar.md](references/input-toolbar.md)
+- Enabling the input toolbar with IsInputToolbarVisible
+- Configuring InputToolbarItem collection
+- Handling InputToolbarItemClicked event
+- ActionButtons for popup secondary actions
+- Managing file attachments via the Attachments collection
+- Toast notifications via ShowNotification and ToastOptions
+
+### Response Toolbar
+📄 **Read:** [references/response-toolbar.md](references/response-toolbar.md)
+- Enabling the response toolbar with IsResponseToolBarVisible
+- ResponseToolBarItem types: Copy, Regenerate, Like, Dislike, Custom
+- Handling ResponseToolBarItemClicked event
+- Per-message toolbar visibility control
+- Hiding toolbar items on old messages
+
+### Stop Responding
+📄 **Read:** [references/stop-responding.md](references/stop-responding.md)
+- Enabling the stop button with EnableStopResponding
+- Handling StopRespondingButtonClicked event
+- CancellationTokenSource integration
+- Canceling in-flight AI requests
+- Customizing button text and hold duration (StopRespondingHoldSeconds)
 
 ### OpenAI Integration
 📄 **Read:** [references/openai-integration.md](references/openai-integration.md)
@@ -280,6 +313,98 @@ sfAIAssistView1.PromptRequest += (sender, e) =>
 };
 ```
 
+### Pattern 5: Input Toolbar with Attachments
+
+```csharp
+// Enable the input toolbar
+sfAIAssistView1.IsInputToolbarVisible = true;
+
+// Configure toolbar items
+sfAIAssistView1.InputToolbarItems = new ObservableCollection<InputToolbarItem>
+{
+    new InputToolbarItem
+    {
+        Name = "Attach",
+        ToolTip = "Attach File",
+        Text = "\U0001F4CE",
+        IsVisible = true
+    }
+};
+
+// Handle toolbar clicks
+sfAIAssistView1.InputToolbarItemClicked += (sender, args) =>
+{
+    if (args.ToolbarItem.Name == "Attach")
+    {
+        // Open file dialog and add attachment
+        var dialog = new OpenFileDialog();
+        if (dialog.ShowDialog() == DialogResult.OK)
+        {
+            var fileInfo = new FileInfo(dialog.FileName);
+            sfAIAssistView1.Attachments.Add(new AttachmentItem
+            {
+                FileName = fileInfo.Name,
+                FileSize = $"{fileInfo.Length / 1024.0:F2} KB",
+                FilePath = dialog.FileName,
+                FileExtension = fileInfo.Extension
+            });
+        }
+    }
+};
+```
+
+### Pattern 6: Response Toolbar with Custom Actions
+
+```csharp
+// Enable the response toolbar
+sfAIAssistView1.IsResponseToolBarVisible = true;
+
+// Configure toolbar items
+sfAIAssistView1.ResponseToolBarItems = new ObservableCollection<ResponseToolBarItem>
+{
+    new ResponseToolBarItem { ItemType = ResponseToolBarItemType.Copy, Name = "Copy" },
+    new ResponseToolBarItem { ItemType = ResponseToolBarItemType.Regenerate, Name = "Regenerate" },
+    new ResponseToolBarItem { ItemType = ResponseToolBarItemType.Like, Name = "Like" },
+    new ResponseToolBarItem { ItemType = ResponseToolBarItemType.Dislike, Name = "Dislike" }
+};
+
+// Handle toolbar item clicks
+sfAIAssistView1.ResponseToolBarItemClicked += (sender, e) =>
+{
+    if (e.ToolBarItem?.ItemType == ResponseToolBarItemType.Copy)
+    {
+        Clipboard.SetText(e.ChatItem?.Text);
+    }
+    else if (e.ToolBarItem?.ItemType == ResponseToolBarItemType.Regenerate)
+    {
+        // Handle regeneration logic
+    }
+};
+```
+
+### Pattern 7: Stop Responding with Cancellation
+
+```csharp
+// Enable the stop button
+sfAIAssistView1.EnableStopResponding = true;
+
+private CancellationTokenSource cts;
+
+sfAIAssistView1.StopRespondingButtonClicked += (sender, e) =>
+{
+    if (cts != null && !cts.IsCancellationRequested)
+    {
+        cts.Cancel();
+        cts.Dispose();
+        cts = null;
+    }
+};
+
+// In AI request handler
+cts = new CancellationTokenSource();
+string response = await aiService.NonStreamingChatAsync(message, cts.Token);
+```
+
 ## Key Properties and Methods
 
 | Property/Method | Type | Description |
@@ -289,55 +414,35 @@ sfAIAssistView1.PromptRequest += (sender, e) =>
 | `ShowTypingIndicator` | bool | Shows/hides typing indicator |
 | `TypingIndicator` | TypingIndicator | Typing indicator configuration |
 | `User` | Author | Current user information |
+| `IsInputToolbarVisible` | bool | Shows/hides the input toolbar |
+| `InputToolbarItems` | ObservableCollection<InputToolbarItem> | Input toolbar buttons |
+| `ActionButtons` | ObservableCollection<ActionButton> | Popup action buttons on input area |
+| `Attachments` | ObservableCollection<AttachmentItem> | File attachments for the current prompt |
+| `IsResponseToolBarVisible` | bool | Shows/hides the response toolbar |
+| `ResponseToolBarItems` | ObservableCollection<ResponseToolBarItem> | Response toolbar action buttons |
+| `EnableStopResponding` | bool | Enables the stop responding button |
 | `SetBannerView()` | Method | Customize banner appearance |
 | `SetBotView()` | Method | Set custom bot message view |
 | `SetUserView()` | Method | Set custom user message view |
+| `SetToolBarVisibility()` | Method | Control response toolbar visibility per message |
+| `SetToolBarItemVisibility()` | Method | Control individual toolbar item visibility per message |
+| `GetToolBarItem()` | Method | Retrieve a specific toolbar item from a message |
 | `PromptRequest` | Event | Fires when user submits prompt |
+| `ResponseToolBarItemClicked` | Event | Fires when a response toolbar action is clicked |
+| `StopRespondingButtonClicked` | Event | Fires when stop responding button is clicked |
+| `InputToolbarItemClicked` | Event | Fires when an input toolbar button is clicked |
+| `ActionButtonClicked` | Event | Fires when an action button from the popup is clicked |
 
 ## Common Use Cases
 
 ### Use Case 1: Customer Support Chatbot
 Build an AI-powered customer support interface with suggestion chips for common questions and typing indicators during response generation.
 
-### Use Case 2: Virtual Assistant
-Create an intelligent desktop assistant with custom branded banner, personalized bot responses, and OpenAI integration for natural conversations.
+### Use Case 2: AI-Powered Help Desk
+Implement a help desk application where users can attach files, receive AI-generated responses, and provide feedback through like/dislike buttons.
 
-### Use Case 3: Interactive Documentation
-Implement a conversational documentation browser where users ask questions about software features and receive AI-generated explanations.
+### Use Case 3: Desktop AI Assistant
+Create a full-featured desktop AI assistant with banner branding, file attachment support, response actions, and the ability to cancel long-running AI requests.
 
-### Use Case 4: Training Simulator
-Build interactive training applications where AI guides users through procedures with step-by-step conversational instructions.
-
-## Installation
-
-```powershell
-Install-Package Syncfusion.SfAIAssistView.WinForms
-```
-
-For OpenAI integration:
-```powershell
-Install-Package Microsoft.SemanticKernel
-```
-
-## Troubleshooting
-
-**Messages not displaying:**
-- Verify data binding is set correctly
-- Ensure ObservableCollection is used (not List<T>)
-- Check that RaisePropertyChanged is called on collection updates
-
-**Typing indicator not showing:**
-- Set `ShowTypingIndicator = true` before async operation
-- Configure `TypingIndicator.Author` property
-- Ensure binding is established for ShowTypingIndicator
-
-**Suggestions not appearing:**
-- Bind Suggestions property to ViewModel
-- Use IEnumerable<string> type
-- Update suggestions after bot responses
-
-**OpenAI connection issues:**
-- Verify API key is valid and not expired
-- Check API endpoint URL is correct
-- Ensure Microsoft.SemanticKernel NuGet is installed
-- Confirm network connectivity
+### Use Case 4: Conversational Data Entry
+Build guided conversational flows with suggestion chips that lead users through multi-step data entry processes, with custom views for complex response rendering.

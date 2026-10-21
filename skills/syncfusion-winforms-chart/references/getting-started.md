@@ -7,6 +7,8 @@ Basic setup and first chart implementation for Windows Forms ChartControl.
 **Required assemblies:**
 - `Syncfusion.Chart.Windows.dll`
 - `Syncfusion.Shared.Base.dll`
+- `Syncfusion.Chart.Base.dll`
+- `Syncfusion.Grouping.Base`
 
 **NuGet Package:**
 ```

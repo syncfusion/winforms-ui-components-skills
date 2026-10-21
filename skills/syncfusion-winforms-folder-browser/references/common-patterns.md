@@ -139,7 +139,7 @@ private void SelectNetworkFolder()
 {
     FolderBrowser folderBrowser = new FolderBrowser();
     
-    folderBrowser.StartLocation = FolderBrowserFolder.MyNetwork;
+    folderBrowser.StartLocation = FolderBrowserFolder.NetworkNeighborhood;
     
     folderBrowser.Style = FolderBrowserStyles.RestrictToFilesystem | 
                          FolderBrowserStyles.ShowShares | 

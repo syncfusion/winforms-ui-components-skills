@@ -69,9 +69,9 @@ nav.SelectedBar = computer;
 
 ```csharp
 // Validate typed paths
-navigationView1.BarSelected += (sender, e) =>
+navigationView1.BarSelectionChanged += (sender, e) =>
 {
-    Bar selected = navigationView1.SelectedBar;
+    Bar selected = e.Bar;
     if (selected?.Tag is string path && !Directory.Exists(path))
     {
         MessageBox.Show("Invalid path entered.");
@@ -259,9 +259,9 @@ private void CreateAdvancedFileBrowser()
         }
     };
     
-    nav.BarSelected += (s, e) =>
+    nav.BarSelectionChanged += (s, e) =>
     {
-        if (nav.SelectedBar.Tag is string path)
+        if (e.Bar.Tag is string path)
             LoadFilesInLocation(path);
     };
     

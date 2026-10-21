@@ -16,7 +16,7 @@ The `FolderBrowserCallback` event occurs when an event within the folder browser
 ### Event Declaration
 
 ```csharp
-folderBrowser.FolderBrowserCallback += new EventHandler<FolderBrowserCallbackEventArgs>(
+folderBrowser.FolderBrowserCallback += new FolderBrowserCallbackEventHandler(folderBrowser_FolderBrowserCallback)(
     folderBrowser_FolderBrowserCallback);
 
 private void folderBrowser_FolderBrowserCallback(object sender, 
@@ -48,7 +48,7 @@ The event arguments provide detailed information about the callback event.
 | `BrowseCallbackText` | string | Gets/sets contextual string for status display |
 | `FolderBrowserMessage` | FolderBrowserMessage | Type of event that triggered callback |
 | `Path` | string | Folder name (valid or invalid) being browsed |
-| `Window` | IntPtr | Window handle of browser dialog box |
+| `Window` | NativeWindow | NativeWindow associated with the browser dialog box |
 
 ## FolderBrowserMessage Types
 

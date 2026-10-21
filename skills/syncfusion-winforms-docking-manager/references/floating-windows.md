@@ -98,8 +98,9 @@ Configure drag behavior:
 // Set drag provider style
 this.dockingManager1.DragProviderStyle = DragProviderStyle.VS2012;
 
-// Options: Standard, VS2005, VS2008, VS2010, VS2012, 
-//          Office2007, Office2016, Whidbey
+// Options: Standard, VS2005, VS2008, VS2010, VS2012,
+//          Office2016Black, Office2016Colorful,
+//          Office2016DarkGray, Whidbey
 ```
 
 ## Restricting Floating
@@ -119,18 +120,15 @@ Users cannot float windows by dragging or double-clicking.
 // Allow most controls to float
 this.dockingManager1.DisallowFloating = false;
 
-// But prevent panel1 from floating
-this.dockingManager1.SetDockAbility(panel1, 
-    DockAbility.Dockable | DockAbility.Tabbed);
-// Note: Omitting DockAbility.Floatable prevents floating
+// Prevent panel1 from floating
+this.dockingManager1.SetAllowFloating(panel1, false);
 ```
 
 **VB.NET:**
 
 ```vb
 ' Prevent specific control from floating
-Me.dockingManager1.SetDockAbility(panel1, _
-    DockAbility.Dockable Or DockAbility.Tabbed)
+Me.dockingManager1.SetAllowFloating(panel1, False)
 ```
 
 ### Allow Floating Only (Float-Only Mode)
@@ -198,16 +196,15 @@ this.dockingManager1.MetroBorderWidth = 2; // Default is 1
 Get properties of floating windows:
 
 ```csharp
-// Get individual floating control properties
-var floatingProps = this.dockingManager1.GetFloatingControlProperties(panel1);
+bool isFloating = this.dockingManager1.IsFloating(panel1);
 
-if (floatingProps != null)
+if (isFloating)
 {
-    Point location = floatingProps.Location;
-    Size size = floatingProps.Size;
-    string caption = floatingProps.Text;
-    
-    Console.WriteLine($"Floating at: {location}, Size: {size}");
+    Console.WriteLine($"{panel1.Name} is currently floating.");
+}
+else
+{
+    Console.WriteLine($"{panel1.Name} is docked.");
 }
 ```
 
@@ -299,12 +296,12 @@ This documentation focuses on API usage patterns.
 
 **Cannot float window:**
 - Check `DisallowFloating` is `false`
-- Verify `DockAbility` includes `DockAbility.Floatable`
+- Check that `SetAllowFloating(control, false)` was not applied
 - Ensure control is not in `SetFloatOnly` mode with `false` parameter
 
 **Cannot dock floating window back:**
 - Check if `SetFloatOnly(control, true)` was called
-- Verify `DockAbility` includes `DockAbility.Dockable`
+- Set `SetFloatOnly(control, false)` to allow docking again
 - Enable double-click or drag to dock
 
 **Custom buttons not showing when floating:**

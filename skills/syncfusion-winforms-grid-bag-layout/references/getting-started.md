@@ -79,7 +79,7 @@ Imports Syncfusion.Windows.Forms.Tools
 2. Drag any control (Button, TextBox, Label, etc.) onto the form
 3. The control is automatically managed by GridBagLayout
 4. Use the **Properties panel** to set GridBagConstraints:
-   - GridPostX, GridPostY (position in grid)
+   - GridPosX, GridPosY (position in grid)
    - CellSpanX, CellSpanY (spanning)
    - WeightX, WeightY (space distribution)
    - Anchor, Fill (alignment and sizing)

@@ -226,10 +226,10 @@ for (int i = 0; i < 6; i++)
 
 **Syntax:**
 ```csharp
-public Hashtable GetLayoutWeights()
+public double[][] GetLayoutWeights()
 ```
 
-**Returns:** Hashtable with layout weight information
+**Returns:** Jagged 2D array of layout weights — `weights[0]` is column weights, `weights[1]` is row weights
 
 **Usage:**
 ```csharp
@@ -238,8 +238,7 @@ layout.ContainerControl = this;
 
 // Add controls...
 
-Hashtable weights = layout.GetLayoutWeights();
-// Now weights contains row and column weight information
+double[][] weights = layout.GetLayoutWeights();
 ```
 
 This method is useful for debugging layouts or dynamically adjusting constraints based on current weight distribution.

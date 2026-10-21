@@ -18,34 +18,34 @@ Syncfusion Windows Forms supports multiple predefined themes across different Of
 
 No separate assembly required. Included in control assemblies.
 
-```csharp
-VisualTheme.Office2007Blue
-VisualTheme.Office2007Black
-VisualTheme.Office2007Silver
-VisualTheme.Office2007Managed
-```
+The available Office 2007 themes are:
+
+- Blue 
+- Black 
+- Silver 
+- Managed
 
 ### Office2010 Themes (Built-in)
 
 No separate assembly required. Included in control assemblies.
 
-```csharp
-VisualTheme.Office2010Blue
-VisualTheme.Office2010Black
-VisualTheme.Office2010Silver
-VisualTheme.Office2010Managed
-```
+The available Office 2010 themes are:
+
+- Blue 
+- Black 
+- Silver 
+- Managed
 
 ### Office2013 Themes (Built-in)
 
 No separate assembly required. Included in control assemblies.
 
-```csharp
-VisualTheme.Office2013White
-VisualTheme.Office2013DarkGray
-VisualTheme.Office2013Black
-VisualTheme.Office2013LightGray
-```
+The available Office 2013 themes are:
+
+- White 
+- Dark Gray 
+- Light Gray 
+- Managed
 
 ### Office2016 Themes (Separate Assembly)
 
@@ -77,10 +77,6 @@ VisualTheme.Office2019Colorful
 ### Metro Theme (Built-in)
 
 No separate assembly required.
-
-```csharp
-VisualTheme.Metro
-```
 
 ### HighContrast Theme (Separate Assembly)
 

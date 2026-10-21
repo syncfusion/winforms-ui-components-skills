@@ -283,19 +283,19 @@ colorPickerUIAdv1.AutomaticColor = Color.White;
 colorPickerUIAdv1.AutomaticColor = Color.FromArgb(240, 240, 240);
 ```
 
-### ButtonHeight Property
+### ButtonsHeight Property
 
 Controls the height of the automatic color button.
 
 ```csharp
 // Default button height
-colorPickerUIAdv1.ButtonHeight = 23;
+colorPickerUIAdv1.ButtonsHeight = 23;
 
 // Larger button
-colorPickerUIAdv1.ButtonHeight = 30;
+colorPickerUIAdv1.ButtonsHeight = 30;
 
 // Smaller button
-colorPickerUIAdv1.ButtonHeight = 20;
+colorPickerUIAdv1.ButtonsHeight = 20;
 ```
 
 ### More Colors Dialog
@@ -318,7 +318,7 @@ private void SetupRuntimeSelection()
 {
     // Configure automatic color
     colorPickerUIAdv1.AutomaticColor = Color.White;
-    colorPickerUIAdv1.ButtonHeight = 28;
+    colorPickerUIAdv1.ButtonsHeight = 28;
     
     // Handle selections (from both palette and dialog)
     colorPickerUIAdv1.Picked += (sender, e) =>

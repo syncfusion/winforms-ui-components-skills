@@ -189,7 +189,6 @@ ToolTipInfo warningInfo = new ToolTipInfo();
 warningInfo.ToolTipStyle = ToolTipStyle.Balloon;
 warningInfo.BeakBackColor = Color.MistyRose;
 warningInfo.BorderColor = Color.DarkRed;
-warningInfo.BorderThickness = 2;
 
 ToolTipItem warningItem = new ToolTipItem();
 warningItem.Text = "⚠ Warning: This action is irreversible";
@@ -224,7 +223,6 @@ ToolTipInfo profileCard = new ToolTipInfo();
 profileCard.ToolTipStyle = ToolTipStyle.Balloon;
 profileCard.BeakBackColor = Color.White;
 profileCard.BorderColor = Color.LightGray;
-profileCard.BorderThickness = 1;
 
 ToolTipItem profileItem = new ToolTipItem();
 profileItem.Text = "Emily Rodriguez\nSenior Developer\nOnline";

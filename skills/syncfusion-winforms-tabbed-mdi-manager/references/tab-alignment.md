@@ -136,18 +136,11 @@ private void SetRightAlignment()
 ### Change Alignment at Runtime
 
 ```csharp
+private TabAlignment currentAlignment = TabAlignment.Top;
+
 private void ChangeAlignmentDynamically()
 {
-    // Get current tab control in first tab group
-    if (tabbedMDIManager.Groups.Count > 0)
-    {
-        TabControlAdv tabControl = tabbedMDIManager.Groups[0] as TabControlAdv;
-        if (tabControl != null)
-        {
-            // Change to bottom alignment
-            tabControl.Alignment = TabAlignment.Bottom;
-        }
-    }
+    currentAlignment = TabAlignment.Bottom;
 }
 ```
 
@@ -166,50 +159,50 @@ private void CreateAlignmentMenu()
     viewMenu.DropDownItems.Add("Tabs on Right", null, (s, e) => SetAlignment(TabAlignment.Right));
 }
 
+private TabAlignment currentAlignment = TabAlignment.Top;
+
 private void SetAlignment(TabAlignment alignment)
 {
-    foreach (var group in tabbedMDIManager.Groups)
-    {
-        TabControlAdv tabControl = group as TabControlAdv;
-        if (tabControl != null)
-        {
-            tabControl.Alignment = alignment;
-        }
-    }
+    currentAlignment = alignment;
 }
 ```
 
 ## Alignment with Multiple Tab Groups
 
-When using multiple tab groups, each group can have its own alignment:
+Use the TabControlAdded event to apply different alignments to tab controls based on their creation order:
 
 ```csharp
+private int tabControlCount;
+
 private void SetupMultiGroupAlignment()
 {
     tabbedMDIManager.TabControlAdded += (sender, args) =>
     {
-        // Check which group it is
-        if (tabbedMDIManager.Groups.Count == 1)
+        tabControlCount++;
+
+        // Set the first tab control alignment to Top
+        if (tabControlCount == 1)
         {
             args.TabControl.Alignment = TabAlignment.Top;
         }
-        else if (tabbedMDIManager.Groups.Count == 2)
+        // Set the second tab control alignment to Bottom
+        else if (tabControlCount == 2)
         {
             args.TabControl.Alignment = TabAlignment.Bottom;
         }
     };
 }
 
-// Result: First group has tabs at top, second group at bottom
+//Result: The first created tab control uses Top alignment, and the second uses Bottom alignment.
 //
 // ┌──────────────────────┐
-// │ Doc1 │ Doc2 │ Doc3   │  ← Group 1 at top
+// │ Doc1 │ Doc2 │ Doc3   │  ← First tab control: Top
 // ├──────────────────────┤
 // │                      │
 // │                      │  ← Content area
 // │                      │
 // ├──────────────────────┤
-// │ Doc4 │ Doc5 │ Doc6   │  ← Group 2 at bottom
+// │ Doc4 │ Doc5 │ Doc6   │  ← Second tab control: Bottom  
 // └──────────────────────┘
 ```
 
@@ -219,6 +212,7 @@ private void SetupMultiGroupAlignment()
 public partial class MainForm : Form
 {
     private TabbedMDIManager tabbedMDIManager;
+    private TabAlignment currentAlignment = TabAlignment.Bottom;
 
     public MainForm()
     {
@@ -232,14 +226,13 @@ public partial class MainForm : Form
         this.Text = "Tabbed MDI with Alignment Control";
 
         tabbedMDIManager = new TabbedMDIManager();
-        this.Controls.Add(tabbedMDIManager);
         tabbedMDIManager.AttachToMdiContainer(this);
         tabbedMDIManager.ThemesEnabled = true;
 
-        // Set initial alignment to bottom
+        // Apply the current alignment to newly created tab controls
         tabbedMDIManager.TabControlAdded += (sender, args) =>
         {
-            args.TabControl.Alignment = TabAlignment.Bottom;
+            args.TabControl.Alignment = currentAlignment;
         };
 
         CreateMenu();
@@ -267,15 +260,8 @@ public partial class MainForm : Form
 
     private void SetAlignment(TabAlignment alignment)
     {
-        foreach (var group in tabbedMDIManager.Groups)
-        {
-            TabControlAdv tabControl = group as TabControlAdv;
-            if (tabControl != null)
-            {
-                tabControl.Alignment = alignment;
-                Console.WriteLine($"Alignment changed to: {alignment}");
-            }
-        }
+        currentAlignment = alignment;
+        Console.WriteLine($"Default alignment changed to: {alignment}");
     }
 
     private void CreateNewDocument()
@@ -310,16 +296,12 @@ tabbedMDIManager.TabControlAdded += (s, e) => e.TabControl.Alignment = TabAlignm
 ```
 
 ### Issue: Only First Group Alignment Works
-**Solution:** Multiple groups need to be set individually:
+**Solution:** Subscribe to the TabControlAdded event before creating the MDI child forms so that every newly created tab control receives the required alignment:
 
 ```csharp
-// Set alignment for ALL groups
-foreach (var group in tabbedMDIManager.Groups)
+// Apply alignment to every tab control when it is created
+tabbedMDIManager.TabControlAdded += (sender, args) =>
 {
-    TabControlAdv tabControl = group as TabControlAdv;
-    if (tabControl != null)
-    {
-        tabControl.Alignment = TabAlignment.Bottom;
-    }
-}
+    args.TabControl.Alignment = TabAlignment.Bottom;
+};
 ```

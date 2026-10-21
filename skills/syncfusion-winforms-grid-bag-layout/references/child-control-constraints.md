@@ -11,11 +11,11 @@
 ## Overview
 
 Every child control in a GridBagLayout is governed by constraints that determine:
-- Position in the virtual grid (GridPostX, GridPostY)
+- Position in the virtual grid (GridPosX, GridPosY)
 - How many cells it spans (CellSpanX, CellSpanY)
 - How it fills its allocated space (Fill, Anchor)
 - How extra space is distributed (WeightX, WeightY)
-- How much padding it has (Insets, IPadX, IPadY)
+- How much padding it has (insets, ipadX, ipadY)
 
 Constraints are encapsulated in the **GridBagConstraints** object and managed through layout methods.
 
@@ -25,9 +25,9 @@ Constraints are encapsulated in the **GridBagConstraints** object and managed th
 
 **Purpose:** Specifies the **number of columns** a control spans.
 
-**Default Value:** Null or 1
+**Default Value:** 1
 
-**Valid Range:** 1 or greater (positive integer)
+**Valid Range:** 1 or greater; a value of `GridBagConstraints.Remainder` (0) means the control occupies the remainder of the row
 
 **Effect:** 
 - CellSpanX = 1: Control occupies a single column
@@ -38,9 +38,9 @@ Constraints are encapsulated in the **GridBagConstraints** object and managed th
 
 **Purpose:** Specifies the **number of rows** a control spans.
 
-**Default Value:** Null or 1
+**Default Value:** 1
 
-**Valid Range:** 1 or greater (positive integer)
+**Valid Range:** 1 or greater; a value of `GridBagConstraints.Remainder` (0) means the control occupies the remainder of the column
 
 **Effect:**
 - CellSpanY = 1: Control occupies a single row
@@ -131,8 +131,8 @@ public GridBagConstraints(
     AnchorTypes anchor,
     FillType fill,
     Insets insets,
-    int IPadX,
-    int IPadY,
+    int ipadX,
+    int ipadY,
     bool isEmpty
 )
 ```
@@ -150,8 +150,8 @@ public GridBagConstraints(
 | **anchor** | AnchorTypes | Position/alignment (Center, North, East, etc.) |
 | **fill** | FillType | Resizing behavior (None, Both, Horizontal, Vertical) |
 | **insets** | Insets | Padding around control |
-| **IPadX** | int | Extra width padding (pixels) |
-| **IPadY** | int | Extra height padding (pixels) |
+| **ipadX** | int | Extra width padding (pixels) |
+| **ipadY** | int | Extra height padding (pixels) |
 | **isEmpty** | bool | Usually false for normal controls |
 
 ### Creating Constraints
@@ -168,8 +168,8 @@ GridBagConstraints constraints = new GridBagConstraints(
     anchor: AnchorTypes.Center,
     fill: FillType.Both,
     insets: new Insets(5, 5, 5, 5),
-    iPadX: 0,
-    iPadY: 0,
+    ipadX: 0,
+    ipadY: 0,
     isEmpty: false
 );
 ```
@@ -214,8 +214,8 @@ public GridBagConstraints GetConstraints(Control control)
 **Usage:**
 ```csharp
 GridBagConstraints constraints = layout.GetConstraints(btn);
-Console.WriteLine($"GridPostX: {constraints.GridPostX}");
-Console.WriteLine($"GridPostY: {constraints.GridPostY}");
+Console.WriteLine($"GridPosX: {constraints.GridPosX}");
+Console.WriteLine($"GridPosY: {constraints.GridPosY}");
 ```
 
 ### GetConstraintsRef Method
@@ -231,7 +231,7 @@ public GridBagConstraints GetConstraintsRef(Control control)
 ```csharp
 // Get reference to modify directly
 GridBagConstraints constraints = layout.GetConstraintsRef(btn);
-constraints.GridPostX = 2;  // Modify directly
+constraints.GridPosX = 2;  // Modify directly
 constraints.WeightX = 2;
 // Changes are reflected immediately
 ```
@@ -250,12 +250,12 @@ constraints.WeightX = 2;
 3. Select a control on the form
 4. In Properties panel, expand GridBagLayout section
 5. Set properties:
-   - GridPostX, GridPostY (position)
+   - GridPosX, GridPosY (position)
    - CellSpanX, CellSpanY (spanning)
    - WeightX, WeightY (space distribution)
    - Anchor (alignment)
    - Fill (sizing)
-   - IPaddingX, IPaddingY (padding)
+   - ipadX, ipadY (internal padding)
    - Insets (padding around control)
 
 **Advantages:**

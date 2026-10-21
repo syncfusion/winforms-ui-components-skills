@@ -48,11 +48,11 @@ Customize button border appearance using BorderStyleAdv:
 
 ```csharp
 ButtonEditChildButton btn1 = new ButtonEditChildButton();
-btn1.ButtonType = ButtonType.Calculator;
+btn1.ButtonType = ButtonTypes.Calculator;
 btn1.BorderStyleAdv = ButtonAdvBorderStyle.Bump;
 
 ButtonEditChildButton btn2 = new ButtonEditChildButton();
-btn2.ButtonType = ButtonType.ComboXPDown;
+btn2.ButtonType = ButtonTypes.ComboXPDown;
 btn2.BorderStyleAdv = ButtonAdvBorderStyle.Etched;
 
 buttonEdit.Buttons.Add(btn1);

@@ -101,13 +101,13 @@ The control can still be auto-hidden programmatically.
 
 ```csharp
 // Set animation step (pixels per frame)
-this.dockingManager1.AnimationStep = 20; // Default is 20
+DockingManager.AnimationStep = 25; // Default is 25
 
 // Faster animation
-this.dockingManager1.AnimationStep = 40;
+DockingManager.AnimationStep = 40;
 
 // Slower animation
-this.dockingManager1.AnimationStep = 10;
+DockingManager.AnimationStep = 10;
 ```
 
 Higher values = faster animation.
@@ -259,11 +259,11 @@ this.dockingManager1.AutoHideAnimationStop += (s, e) =>
 // Handle dock state changes
 this.dockingManager1.DockStateChanged += (s, e) =>
 {
-    if (e.NewState == DockState.AutoHide)
+    if (e.NewState == DockState.AutoHidden)
     {
         Console.WriteLine($"Control entered auto-hide mode");
     }
-    else if (e.OldState == DockState.AutoHide)
+    else if (e.OldState == DockState.AutoHidden)
     {
         Console.WriteLine($"Control left auto-hide mode");
     }

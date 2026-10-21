@@ -409,7 +409,7 @@ private Panel CreateStyledCard(string title, string description)
     descLabel.Dock = DockStyle.Top;
     descLabel.Height = 60;
     descLabel.AutoSize = false;
-    descLabel.WordWrap = true;
+    descLabel.Size = new Size(300, 60);
     card.Controls.Add(descLabel);
 
     return card;

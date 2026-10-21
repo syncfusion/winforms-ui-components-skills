@@ -136,20 +136,20 @@ Add items to the GroupViewItems collection:
 ```csharp
 // Method 1: Add items one by one
 GroupViewItem item1 = new GroupViewItem(
-    text: "My Computer",
-    imageIndex: 0,
-    visible: true,
-    toolTipText: null,
-    name: "itemMyComputer"
+    "My Computer",      // text
+    0,                  // imageIndex
+    true,               // visible
+    null,               // tag (custom data)
+    "itemMyComputer"    // key (unique identifier)
 );
 this.groupView1.GroupViewItems.Add(item1);
 
 GroupViewItem item2 = new GroupViewItem(
-    text: "Network",
-    imageIndex: 1,
-    visible: true,
-    toolTipText: null,
-    name: "itemNetwork"
+    "Network",          // text
+    1,                  // imageIndex
+    true,               // visible
+    null,               // tag (custom data)
+    "itemNetwork"       // key (unique identifier)
 );
 this.groupView1.GroupViewItems.Add(item2);
 ```
@@ -173,11 +173,11 @@ The GroupViewItem constructor accepts the following parameters:
 
 ```csharp
 public GroupViewItem(
-    string text,          // Display text
-    int imageIndex,       // Index in ImageList (-1 for no image)
-    bool visible,         // Item visibility
-    string toolTipText,   // Tooltip text (null for none)
-    string name           // Unique identifier
+    string text,      // Display text
+    int imageIndex,   // Index in ImageList (-1 for no image)
+    bool visible,     // Item visibility
+    object tag,       // Custom data object (optional)
+    string key        // Unique identifier
 )
 ```
 
@@ -404,9 +404,9 @@ namespace GroupViewDemo
             
             // Add items
             this.groupView1.GroupViewItems.AddRange(new GroupViewItem[] {
-                new GroupViewItem("My Documents", 0, true, "Access your documents", "item1"),
-                new GroupViewItem("Recent Files", 1, true, "View recently opened files", "item2"),
-                new GroupViewItem("Settings", 2, true, "Application settings", "item3")
+                new GroupViewItem("My Documents", 0, true, null, "item1"),
+                new GroupViewItem("Recent Files", 1, true, null, "item2"),
+                new GroupViewItem("Settings", 2, true, null, "item3")
             });
             
             // Set initial selection

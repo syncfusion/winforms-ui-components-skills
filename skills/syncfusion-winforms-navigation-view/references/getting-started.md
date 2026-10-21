@@ -270,16 +270,16 @@ namespace NavigationViewGettingStarted
             navigationView1.SelectedBar = rootBar;
             
             // Handle selection changes
-            navigationView1.BarSelected += NavigationView1_BarSelected;
+            navigationView1.BarSelectionChanged += NavigationView1_BarSelectionChanged;
             
             // Add to form
             this.Controls.Add(navigationView1);
         }
         
-        private void NavigationView1_BarSelected(object sender, EventArgs e)
+        private void NavigationView1_BarSelectionChanged(object sender, BarSelectionChangedEventArgs e)
         {
-            // Get the selected Bar
-            Bar selectedBar = navigationView1.SelectedBar;
+            // Get the selected Bar from event arguments
+            Bar selectedBar = e.Bar;
             
             // Show selection in title or status bar
             this.Text = $"Current Location: {selectedBar.Text}";

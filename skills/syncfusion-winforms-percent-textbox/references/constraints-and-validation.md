@@ -48,54 +48,6 @@ percentTextBox1.ResetMaxValue();
 
 // After reset, MinValue and MaxValue become their default values
 ```
-
-## Enforcing Constraints During Validation
-
-### EnforceMinMaxDuringValidating Property
-
-When enabled, the control enforces min/max bounds during validation.
-
-```csharp
-// Enable enforcement
-percentTextBox1.EnforceMinMaxDuringValidating = true;
-percentTextBox1.MinValue = 0;
-percentTextBox1.MaxValue = 100;
-
-// Now:
-// - Input below 0 → rejected or clamped
-// - Input above 100 → rejected or clamped
-```
-
-### Behavior with EnforceMinMaxDuringValidating
-
-When `EnforceMinMaxDuringValidating = true`:
-- User tries to enter 150% (above max 100)
-- Validation rejects the input
-- ValidationError event fires
-- Control retains previous valid value
-
-```csharp
-percentTextBox1.EnforceMinMaxDuringValidating = true;
-percentTextBox1.MaxValue = 100;
-
-// User attempts to type 150
-percentTextBox1.ValidationError += (sender, e) =>
-{
-    Console.WriteLine($"Invalid: {e.ErrorMessage}");
-    Console.WriteLine($"Invalid text: {e.InvalidText}");
-};
-```
-
-### Disabling Enforcement
-
-```csharp
-// Allow any value, but keep bounds defined
-percentTextBox1.EnforceMinMaxDuringValidating = false;
-
-// Now users can enter values outside min/max
-// Useful for display-only or read-only scenarios
-```
-
 ## Null Value Handling
 
 ### Allowing Null/Empty Values
@@ -231,7 +183,6 @@ private void SetupPercentageField(PercentTextBox control)
 {
     control.MinValue = 0;
     control.MaxValue = 100;
-    control.EnforceMinMaxDuringValidating = true;
     control.PercentDecimalDigits = 2;
     control.AllowNull = false;
     control.DefaultValue = 0;
@@ -250,7 +201,6 @@ private void SetupOptionalPercent(PercentTextBox control)
     control.NullString = "Not specified";
     control.MinValue = 0;
     control.MaxValue = 100;
-    control.EnforceMinMaxDuringValidating = true;
 }
 
 // Usage
@@ -264,7 +214,6 @@ private void SetupSignedPercent(PercentTextBox control)
 {
     control.MinValue = -100;
     control.MaxValue = 100;
-    control.EnforceMinMaxDuringValidating = true;
     control.NegativeInputPendingOnSelectAll = true;
 }
 
@@ -279,7 +228,6 @@ private void SetupPrecisionPercent(PercentTextBox control)
 {
     control.MinValue = 0;
     control.MaxValue = 1000;  // Allow up to 1000%
-    control.EnforceMinMaxDuringValidating = true;
     control.PercentDecimalDigits = 3;  // Three decimal places
 }
 
@@ -294,7 +242,6 @@ private void SetupWithErrorHandling(PercentTextBox control, Label errorLabel)
 {
     control.MinValue = 0;
     control.MaxValue = 100;
-    control.EnforceMinMaxDuringValidating = true;
 
     control.ValidationError += (sender, e) =>
     {

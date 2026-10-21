@@ -143,19 +143,26 @@ Dynamically add or remove a control from the layout:
 
 ```csharp
 // Exclude button from layout
-flowLayout1.SetParticipateInLayout(button1, false);
+FlowLayoutConstraints constraints = flowLayout1.GetConstraints(button1);
+constraints.Active = false;
+flowLayout1.SetConstraints(button1, constraints);
 
 // Include button in layout
-flowLayout1.SetParticipateInLayout(button1, true);
+constraints.Active = true;
+flowLayout1.SetConstraints(button1, constraints);
 ```
 
 **VB.NET:**
 ```vb
+Dim constraints As FlowLayoutConstraints = flowLayout1.GetConstraints(button1)
+
 ' Exclude button from layout
-flowLayout1.SetParticipateInLayout(button1, False)
+constraints.Active = False
+flowLayout1.SetConstraints(button1, constraints)
 
 ' Include button in layout
-flowLayout1.SetParticipateInLayout(button1, True)
+constraints.Active = True
+flowLayout1.SetConstraints(button1, constraints)
 ```
 
 ### GetParticipateInLayout Method
@@ -163,11 +170,13 @@ flowLayout1.SetParticipateInLayout(button1, True)
 Check if a control participates in the layout:
 
 ```csharp
-bool participates = flowLayout1.GetParticipateInLayout(button1);
+bool participates = flowLayout1.GetConstraintsRef(button1).Active;
 
 if (!participates)
 {
-    flowLayout1.SetParticipateInLayout(button1, true);
+    FlowLayoutConstraints constraints = flowLayout1.GetConstraints(button1);
+    constraints.Active = true;
+    flowLayout1.SetConstraints(button1, constraints);
 }
 ```
 

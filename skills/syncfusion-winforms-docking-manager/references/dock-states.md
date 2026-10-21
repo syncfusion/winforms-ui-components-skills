@@ -15,15 +15,16 @@ The DockingManager supports multiple dock states that determine how and where co
 
 ## Dock State Overview
 
-DockingManager provides five primary dock states:
+DockingManager provides five primary DockState values:
 
 | Dock State | Description | User Interaction |
 |------------|-------------|------------------|
-| **Docked** | Attached to form edge (Left, Right, Top, Bottom) | Drag to edge |
-| **Floating** | Independent window that can be moved anywhere | Drag away from form |
-| **Auto-Hide** | Collapsed to tab, expands on hover | Click pin button |
-| **Tabbed** | Grouped with other controls in tabs | Drag onto another control |
-| **Fill** | Occupies entire client area | DockToFill property |
+| **Dock** | Attached to form edge (Left, Right, Top, Bottom) | Drag to edge |
+| **Float** | Independent window that can be moved anywhere | Drag away from form |
+| **AutoHidden** | Collapsed to tab, expands on hover | Click pin button |
+| **Document** | Displayed as a document window in document mode | Open as document |
+| **Hidden** | Not visible in the layout | Hide window |
+
 
 ## Docked State
 
@@ -183,8 +184,8 @@ Fill state makes a control occupy the entire client area of the parent form.
 // Enable DockToFill mode
 this.dockingManager1.DockToFill = true;
 
-// Dock control with Fill style
-this.dockingManager1.DockControl(panel1, this, DockingStyle.Fill, 0);
+// Dock using a supported docking style
+this.dockingManager1.DockControl(panel1, this, DockingStyle.Left, 200);
 ```
 
 ## Changing Dock States
@@ -209,7 +210,7 @@ this.dockingManager1.DockControl(panel3, panel1, DockingStyle.Tabbed, 0);
 **Parameters:**
 - `control` - The control to dock
 - `targetControl` - The target (form or another control)
-- `dockingStyle` - Left, Right, Top, Bottom, Tabbed, Fill
+- `dockingStyle` - Left, Right, Top, Bottom, Tabbed
 - `size` - Width (for Left/Right) or Height (for Top/Bottom)
 
 ### Using Context Menu
@@ -243,9 +244,6 @@ switch (style)
         break;
     case DockingStyle.Tabbed:
         Console.WriteLine("Tabbed with another control");
-        break;
-    case DockingStyle.Fill:
-        Console.WriteLine("Filling client area");
         break;
 }
 ```

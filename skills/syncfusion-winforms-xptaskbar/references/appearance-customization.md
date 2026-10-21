@@ -379,17 +379,17 @@ box.ShowToolTip = True
 
 ```csharp
 // Set tooltip for individual items
-box.Items[0].ToolTipText = "Create a new document";
-box.Items[1].ToolTipText = "Open an existing document";
-box.Items[2].ToolTipText = "Save the current document";
+box.Items[0].ToolTip = "Create a new document";
+box.Items[1].ToolTip = "Open an existing document";
+box.Items[2].ToolTip = "Save the current document";
 ```
 
 **VB.NET:**
 
 ```vb
-box.Items(0).ToolTipText = "Create a new document"
-box.Items(1).ToolTipText = "Open an existing document"
-box.Items(2).ToolTipText = "Save the current document"
+box.Items(0).ToolTip = "Create a new document"
+box.Items(1).ToolTip = "Open an existing document"
+box.Items(2).ToolTip = "Save the current document"
 ```
 
 ### Tooltip Example with Items
@@ -406,8 +406,7 @@ private void AddItemsWithTooltips(XPTaskBarBox box) {
     };
     
     foreach (var (text, tag, tooltip) in itemsData) {
-        var item = new XPTaskBarItem(text, System.Drawing.Color.Empty, -1, tag);
-        item.ToolTipText = tooltip;
+        var item = new XPTaskBarItem(text, System.Drawing.Color.Empty, -1, tag, tooltip);
         box.Items.Add(item);
     }
 }
@@ -450,8 +449,7 @@ private void CreateCustomizedBox() {
     };
     
     foreach (var (text, tag, imgIdx, tooltip) in items) {
-        var item = new XPTaskBarItem(text, System.Drawing.Color.Empty, imgIdx, tag);
-        item.ToolTipText = tooltip;
+        var item = new XPTaskBarItem(text, System.Drawing.Color.Empty, imgIdx, tag, tooltip);
         box.Items.Add(item);
     }
 }

@@ -103,8 +103,12 @@ for (int i = 0; i < 10; i++)
     newPoints.Add(new ChartPoint(i, GetValue()));
 }
 
-// Add in batch
-series.Points.AddRange(newPoints);
+// Add collected points
+foreach (ChartPoint point in newPoints)
+{
+    series.Points.Add(point);
+}
+
 chartControl1.Refresh();
 ```
 

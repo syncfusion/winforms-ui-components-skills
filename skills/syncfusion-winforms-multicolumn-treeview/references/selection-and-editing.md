@@ -57,7 +57,7 @@ Gets all selected nodes (useful for multi-selection):
 
 ```csharp
 // Get all selected nodes
-TreeNodeAdvCollection selectedNodes = multiColumnTreeView1.SelectedNodes;
+SelectedNodesCollection selectedNodes = multiColumnTreeView1.SelectedNodes;
 
 foreach (TreeNodeAdv node in selectedNodes)
 {

@@ -91,12 +91,13 @@ chartControl1.Legend.FilterItems += (sender, args) =>
 
 ```csharp
 ChartLegend secondLegend = new ChartLegend();
+secondLegend.Name = "SecondLegend";
 secondLegend.Position = ChartDock.Right;
+
 chartControl1.Legends.Add(secondLegend);
 
-// Assign series to specific legend
-series.Legend = secondLegend;
-```
+// Assign the series to the additional legend
+series.LegendName = "SecondLegend";
 
 ## Hide Specific Series from Legend
 

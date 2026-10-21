@@ -31,12 +31,11 @@ toolTipInfo1.Items.AddRange(new ToolTipItem[] { toolTipItem1 });
 sfToolTip1.SetToolTipInfo(this.button1, toolTipInfo1);
 ```
 
-#### BorderThickness Property
+#### Border Color
 
 ```csharp
 ToolTipInfo toolTipInfo1 = new ToolTipInfo();
 toolTipInfo1.BorderColor = Color.Gray;
-toolTipInfo1.BorderThickness = 5;
 
 ToolTipItem toolTipItem1 = new ToolTipItem();
 toolTipItem1.Text = "The ToolTip information of the Button control.";
@@ -45,18 +44,14 @@ toolTipInfo1.Items.AddRange(new ToolTipItem[] { toolTipItem1 });
 sfToolTip1.SetToolTipInfo(this.button1, toolTipInfo1);
 ```
 
-**Range:** Typically 1-5 pixels; higher values create bold borders.
-
 **Example - Subtle Border:**
 ```csharp
 toolTipInfo1.BorderColor = Color.LightGray;
-toolTipInfo1.BorderThickness = 1;
 ```
 
 **Example - Prominent Border:**
 ```csharp
 toolTipInfo1.BorderColor = Color.DarkBlue;
-toolTipInfo1.BorderThickness = 3;
 ```
 
 ## ToolTipItem Styling
@@ -344,7 +339,6 @@ sfToolTip1.ShadowVisible = true;
 
 ToolTipInfo toolTipInfo = new ToolTipInfo();
 toolTipInfo.BorderColor = Color.DarkGray;
-toolTipInfo.BorderThickness = 1;
 
 ToolTipItem item = new ToolTipItem();
 item.Text = "Tooltip with shadow effect";
@@ -440,7 +434,7 @@ private void SfToolTip1_ToolTipShowing(object sender, ToolTipShowingEventArgs e)
 ## Summary
 
 This guide covered:
-- **Border customization:** BorderColor and BorderThickness
+- **Border customization:** BorderColor
 - **Item styling:** BackColor, ForeColor, Font, TextAlignment
 - **Gradients:** EnableGradientBackground and GradientBrush
 - **Separators:** EnableSeparator, SeparatorColor, SeparatorStyle

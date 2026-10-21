@@ -6,8 +6,8 @@
 - [TransitionSpeed Property](#transitionspeed-property)
 - [ShowImageShadow Property](#showimageshadow-property)
 - [ShowImagePreview Property](#showimagepreview-property)
-- [ImageHighlightColor Property](#imagehighlightcolor-property)
-- [ImageShadeColor Property](#imageshadecolor-property)
+- [HighlightColor Property](#highlightcolor-property)
+- [ImageshadeColor Property](#imageshadcolor-property)
 - [Combining Visual Effects](#combining-visual-effects)
 - [Performance Considerations](#performance-considerations)
 
@@ -233,7 +233,7 @@ productCarousel.ImageSlides = true;
 productCarousel.Dock = DockStyle.Fill;
 productCarousel.ShowImagePreview = true; // Highlight selected item
 productCarousel.ShowImageShadow = true;
-productCarousel.ImageHighlightColor = Color.FromArgb(255, 215, 0); // Gold border
+productCarousel.HighlightColor = Color.FromArgb(255, 215, 0); // Gold border
 
 // Load product images
 productCarousel.FilePath = Path.Combine(Application.StartupPath, "Products");
@@ -250,7 +250,7 @@ private void chkShowPreview_CheckedChanged(object sender, EventArgs e)
 }
 ```
 
-## ImageHighlightColor Property
+## HighlightColor Property
 
 Applies a color for highlighting the selected/centered image.
 
@@ -265,26 +265,26 @@ Applies a color for highlighting the selected/centered image.
 Carousel carousel1 = new Carousel();
 carousel1.ImageSlides = true;
 carousel1.ShowImagePreview = true;
-carousel1.ImageHighlightColor = Color.Gold;
+carousel1.HighlightColor = Color.Gold;
 ```
 
 ### Highlight Color Examples
 
 ```csharp
 // Gold highlight
-carousel1.ImageHighlightColor = Color.FromArgb(255, 215, 0);
+carousel1.HighlightColor = Color.FromArgb(255, 215, 0);
 
 // Blue highlight
-carousel1.ImageHighlightColor = Color.FromArgb(30, 144, 255);
+carousel1.HighlightColor = Color.FromArgb(30, 144, 255);
 
 // Green highlight
-carousel1.ImageHighlightColor = Color.FromArgb(50, 205, 50);
+carousel1.HighlightColor = Color.FromArgb(50, 205, 50);
 
 // Red highlight
-carousel1.ImageHighlightColor = Color.FromArgb(220, 20, 60);
+carousel1.HighlightColor = Color.FromArgb(220, 20, 60);
 
 // Custom RGB
-carousel1.ImageHighlightColor = Color.FromArgb(255, 100, 150, 200);
+carousel1.HighlightColor = Color.FromArgb(255, 100, 150, 200);
 ```
 
 ### Dynamic Color Selection
@@ -296,7 +296,7 @@ private void btnSelectHighlightColor_Click(object sender, EventArgs e)
     {
         if (colorDialog.ShowDialog() == DialogResult.OK)
         {
-            carousel1.ImageHighlightColor = colorDialog.Color;
+            carousel1.HighlightColor = colorDialog.Color;
         }
     }
 }
@@ -315,26 +315,26 @@ private void ApplyTheme(string themeName)
     {
         case "Gold":
             carousel1.BackColor = Color.FromArgb(40, 40, 40);
-            carousel1.ImageHighlightColor = Color.Gold;
-            carousel1.ImageShadeColor = Color.FromArgb(80, 80, 80);
+            carousel1.HighlightColor = Color.Gold;
+            carousel1.ImageshadeColor = Color.FromArgb(80, 80, 80);
             break;
         
         case "Blue":
             carousel1.BackColor = Color.FromArgb(25, 25, 40);
-            carousel1.ImageHighlightColor = Color.DodgerBlue;
-            carousel1.ImageShadeColor = Color.FromArgb(60, 60, 80);
+            carousel1.HighlightColor = Color.DodgerBlue;
+            carousel1.ImageshadeColor = Color.FromArgb(60, 60, 80);
             break;
         
         case "Green":
             carousel1.BackColor = Color.FromArgb(25, 40, 25);
-            carousel1.ImageHighlightColor = Color.LimeGreen;
-            carousel1.ImageShadeColor = Color.FromArgb(60, 80, 60);
+            carousel1.HighlightColor = Color.LimeGreen;
+            carousel1.ImageshadeColor = Color.FromArgb(60, 80, 60);
             break;
     }
 }
 ```
 
-## ImageShadeColor Property
+## ImageshadeColor Property
 
 Applies a color for shading images at the back of the carousel.
 
@@ -348,23 +348,23 @@ Applies a color for shading images at the back of the carousel.
 ```csharp
 Carousel carousel1 = new Carousel();
 carousel1.ImageSlides = true;
-carousel1.ImageShadeColor = Color.FromArgb(100, 100, 100); // Gray shade
+carousel1.ImageshadeColor = Color.FromArgb(100, 100, 100); // Gray shade
 ```
 
 ### Shade Color Examples
 
 ```csharp
 // Dark gray shade
-carousel1.ImageShadeColor = Color.FromArgb(80, 80, 80);
+carousel1.ImageshadeColor = Color.FromArgb(80, 80, 80);
 
 // Light gray shade
-carousel1.ImageShadeColor = Color.FromArgb(150, 150, 150);
+carousel1.ImageshadeColor = Color.FromArgb(150, 150, 150);
 
 // Blue tint shade
-carousel1.ImageShadeColor = Color.FromArgb(80, 80, 120);
+carousel1.ImageshadeColor = Color.FromArgb(80, 80, 120);
 
 // Brown tint shade
-carousel1.ImageShadeColor = Color.FromArgb(120, 100, 80);
+carousel1.ImageshadeColor = Color.FromArgb(120, 100, 80);
 ```
 
 ### Coordinated Highlight and Shade
@@ -376,10 +376,10 @@ carousel1.ShowImagePreview = true;
 carousel1.ShowImageShadow = true;
 
 // Bright highlight for selected image
-carousel1.ImageHighlightColor = Color.FromArgb(255, 215, 0); // Gold
+carousel1.HighlightColor = Color.FromArgb(255, 215, 0); // Gold
 
 // Darker shade for background images
-carousel1.ImageShadeColor = Color.FromArgb(60, 60, 60); // Dark gray
+carousel1.ImageshadeColor = Color.FromArgb(60, 60, 60); // Dark gray
 
 // Dark background for contrast
 carousel1.BackColor = Color.FromArgb(30, 30, 30);
@@ -405,8 +405,8 @@ premiumGallery.ShowImagePreview = true;
 
 // Colors
 premiumGallery.BackColor = Color.FromArgb(20, 20, 20);
-premiumGallery.ImageHighlightColor = Color.FromArgb(255, 215, 0); // Gold
-premiumGallery.ImageShadeColor = Color.FromArgb(70, 70, 70); // Gray
+premiumGallery.HighlightColor = Color.FromArgb(255, 215, 0); // Gold
+premiumGallery.ImageshadeColor = Color.FromArgb(70, 70, 70); // Gray
 
 // Load images
 premiumGallery.FilePath = "Gallery";
@@ -432,8 +432,8 @@ productShowcase.RotateAlways = false;
 productShowcase.ShowImageShadow = true;
 productShowcase.ShowImagePreview = true;
 productShowcase.BackColor = Color.White;
-productShowcase.ImageHighlightColor = Color.FromArgb(41, 128, 185); // Blue
-productShowcase.ImageShadeColor = Color.FromArgb(180, 180, 180); // Light gray
+productShowcase.HighlightColor = Color.FromArgb(41, 128, 185); // Blue
+productShowcase.ImageshadeColor = Color.FromArgb(180, 180, 180); // Light gray
 
 // Load products
 foreach (var product in products)
@@ -462,8 +462,8 @@ darkCarousel.TransitionSpeed = 1.8f;
 // Dark theme effects
 darkCarousel.ShowImageShadow = true;
 darkCarousel.ShowImagePreview = true;
-darkCarousel.ImageHighlightColor = Color.FromArgb(0, 173, 181); // Cyan
-darkCarousel.ImageShadeColor = Color.FromArgb(40, 40, 40);
+darkCarousel.HighlightColor = Color.FromArgb(0, 173, 181); // Cyan
+darkCarousel.ImageshadeColor = Color.FromArgb(40, 40, 40);
 
 darkCarousel.FilePath = "Photos";
 this.Controls.Add(darkCarousel);
@@ -519,7 +519,7 @@ public partial class CarouselCustomizer : Form
             {
                 if (dlg.ShowDialog() == DialogResult.OK)
                 {
-                    carousel1.ImageHighlightColor = dlg.Color;
+                    carousel1.HighlightColor = dlg.Color;
                     panelHighlightColor.BackColor = dlg.Color;
                 }
             }
@@ -531,7 +531,7 @@ public partial class CarouselCustomizer : Form
             {
                 if (dlg.ShowDialog() == DialogResult.OK)
                 {
-                    carousel1.ImageShadeColor = dlg.Color;
+                    carousel1.ImageshadeColor = dlg.Color;
                     panelShadeColor.BackColor = dlg.Color;
                 }
             }
@@ -576,8 +576,8 @@ void ConfigureForQuality(Carousel carousel)
     carousel.Perspective = 5.0f; // Higher perspective
     carousel.TransitionSpeed = 1.5f; // Slower, smoother
     carousel.ShowImagePreview = true;
-    carousel.ImageHighlightColor = Color.Gold;
-    carousel.ImageShadeColor = Color.FromArgb(80, 80, 80);
+    carousel.HighlightColor = Color.Gold;
+    carousel.ImageshadeColor = Color.FromArgb(80, 80, 80);
 }
 ```
 

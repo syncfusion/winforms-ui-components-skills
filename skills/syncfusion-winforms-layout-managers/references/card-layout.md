@@ -47,7 +47,7 @@ This layout is perfect for wizards, property pages, multi-step forms, or any sce
 ## Key Features
 
 - **Card Naming:** Each card has a unique string identifier
-- **Navigation:** First, Last, Next, Previous, ActivateCard(name)
+- **Navigation:** First, Last, Next, Previous, Show(name)
 - **Layout Modes:** Default (centered) or Fill (full container)
 - **Card Index:** Get previous/next card indices
 - **Aspect Ratio:** Maintain aspect ratio when resizing
@@ -365,13 +365,13 @@ cardLayout1.Previous();
 
 **Behavior:** If already on the first card, this method has no effect.
 
-### ActivateCard(string name) - Jump to Specific Card
+### Show(string name) - Jump to Specific Card
 
 Jumps directly to a named card:
 
 ```csharp
 // Jump to "Configure" card
-cardLayout1.ActivateCard("Configure");
+cardLayout1.Show("Configure");
 ```
 
 **Use case:** Skip wizard steps, jump to error pages, or implement non-linear navigation.
@@ -557,7 +557,7 @@ public class PropertyPagesForm : Form
     private void PageList_SelectedIndexChanged(object sender, EventArgs e)
     {
         string selectedPage = pageList.SelectedItem.ToString();
-        cardLayout1.ActivateCard(selectedPage);
+        cardLayout1.Show(selectedPage);
     }
 
     private Panel CreateGeneralPage()
@@ -603,7 +603,7 @@ containerPanel.Controls.Add(newCard);
 cardLayout1.SetCardName(newCard, "NewCard");
 
 // Activate the new card
-cardLayout1.ActivateCard("NewCard");
+cardLayout1.Show("NewCard");
 ```
 
 ### Removing Cards
@@ -650,7 +650,7 @@ containerPanel.Controls.Add(card1); // Card1 now second
 **Scenario:** Settings dialog with category selection
 - Use ListBox or TreeView for navigation
 - Use CardLayout to show selected category
-- ActivateCard() when selection changes
+- Use `Show(string)` when selection changes
 - See example in "Property Pages Implementation" section
 
 ### Multi-Step Data Entry Form
@@ -663,7 +663,7 @@ containerPanel.Controls.Add(card1); // Card1 now second
 **Scenario:** Application tutorial with multiple slides
 - One card per tutorial step
 - Previous/Next navigation
-- Skip button to ActivateCard("End")
+- Skip button to Show("End")
 
 ### Slideshow Presentation
 **Scenario:** Image slideshow or presentation
@@ -713,7 +713,7 @@ btnNext.Click += (s, e) =>
    - Disable Next button on last card
    - Enable Finish button only on last card
 
-7. **Consider ActivateCard for Non-Linear Navigation**
+7. **Consider Show for Non-Linear Navigation**
    - Allow skipping steps
    - Jump to error pages
    - Implement "Back to Start" button

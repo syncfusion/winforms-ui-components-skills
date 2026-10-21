@@ -272,10 +272,10 @@ fileBar.Items.Add(fileMenu);
 menuMgr.Bars.Add(fileBar);
 
 // Add event handlers
-newItem.ItemClick += (s, e) => CreateNewDocument();
-openItem.ItemClick += (s, e) => OpenDocument();
-saveItem.ItemClick += (s, e) => SaveDocument();
-exitItem.ItemClick += (s, e) => this.Close();
+newItem.Click += (s, e) => CreateNewDocument();
+openItem.Click += (s, e) => OpenDocument();
+saveItem.Click += (s, e) => SaveDocument();
+exitItem.Click += (s, e) => this.Close();
 ```
 
 ### Result

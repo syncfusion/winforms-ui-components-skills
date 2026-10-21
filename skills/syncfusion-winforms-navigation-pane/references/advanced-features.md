@@ -668,14 +668,17 @@ public class LocalizedGroupBarForm : Form
 
 Configure how items are selected in GroupView controls.
 
-### Single vs Multiple Selection
+### Single Selection
 
 ```csharp
-// Single selection (default)
+// GroupView provides single-item selection through SelectedItem
 // Only one item can be selected at a time
 
-// Multiple selection
-groupView.MultiSelect = true; // If supported by version
+// Select item by index
+groupView.SelectedItem = 0;
+
+// Clear selection
+groupView.SelectedItem = -1;
 ```
 
 ### Programmatic Selection

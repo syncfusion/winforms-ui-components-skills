@@ -14,24 +14,15 @@ LocalizationProvider.Provider = new MyLocalizer(); // register provider
 ```
 
 ```csharp
-// MyLocalizer.cs
+// Form1.cs
 using System.Globalization;
 using Syncfusion.Windows.Forms.Localization;
-using Syncfusion.Windows.Forms.ResourceIdentifiers;
 
-public sealed class MyLocalizer : ILocalizationProvider
+public Form1()
 {
-    public string GetLocalizedString(CultureInfo culture, string name, object obj)
-    {
-        // Map Syncfusion string IDs → localized text (add only what you need)
-        return name switch
-        {
-            ResourceIdentifiers.OK     => "OK",
-            ResourceIdentifiers.Cancel => "Abbrechen",
-            ResourceIdentifiers.Apply  => "Übernehmen",
-            _ => string.Empty // return empty to fall back to Syncfusion defaults
-        };
-    }
+    InitializeComponent();
+
+    this.chartControl1.Localize = "de-DE";
 }
 ```
 

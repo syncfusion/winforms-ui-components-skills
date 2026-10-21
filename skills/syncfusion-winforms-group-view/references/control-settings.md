@@ -443,11 +443,11 @@ public partial class ConfiguredGroupView : Form
         
         // Add items
         this.groupView1.GroupViewItems.AddRange(new GroupViewItem[] {
-            new GroupViewItem("Pointer", 0, true, "Selection tool", "item1"),
-            new GroupViewItem("Button", 1, true, "Add button control", "item2"),
-            new GroupViewItem("TextBox", 2, true, "Add textbox control", "item3"),
-            new GroupViewItem("Label", 3, true, "Add label control", "item4"),
-            new GroupViewItem("Panel", 4, true, "Add panel container", "item5")
+            new GroupViewItem("Pointer", 0, true, null, "item1"),
+            new GroupViewItem("Button", 1, true, null, "item2"),
+            new GroupViewItem("TextBox", 2, true, null, "item3"),
+            new GroupViewItem("Label", 3, true, null, "item4"),
+            new GroupViewItem("Panel", 4, true, null, "item5")
         });
         
         // Add to form

@@ -91,42 +91,41 @@ this.dockingManager1.SetDockAbility(panel1,
 ```
 
 **DockAbility Flags:**
+- `DockAbility.All` - Allows all supported docking positions
+- `DockAbility.None` - Disables docking
 - `DockAbility.Left` - Can dock to left side
 - `DockAbility.Right` - Can dock to right side
 - `DockAbility.Top` - Can dock to top side
 - `DockAbility.Bottom` - Can dock to bottom side
 - `DockAbility.Tabbed` - Can be tabbed with other windows
-- `DockAbility.Floatable` - Can float
-- `DockAbility.Fill` - Can fill center area
-- `DockAbility.Dockable` - Shortcut for Left | Right | Top | Bottom
+- `DockAbility.Horizontal` - Allows horizontal docking positions
+- `DockAbility.Vertical` - Allows vertical docking positions
 
 
 ### Common Dock Ability Combinations
 
 ```csharp
-// Allow all docking (default)
-this.dockingManager1.SetDockAbility(panel1, 
-    DockAbility.Dockable | DockAbility.Floatable | DockAbility.Tabbed);
+// Allow all docking positions
+this.dockingManager1.SetDockAbility(panel1,
+    DockAbility.All);
 
-// Dock only, no floating or tabbing
-this.dockingManager1.SetDockAbility(panel2, 
-    DockAbility.Dockable);
+// Dock only to left or right
+this.dockingManager1.SetDockAbility(panel2,
+    DockAbility.Left | DockAbility.Right);
 
-// Float only (cannot be docked)
-this.dockingManager1.SetDockAbility(panel3, 
-    DockAbility.Floatable);
+// Float only
+this.dockingManager1.SetFloatOnly(panel3, true);
 
 // Vertical docking only (left or right)
-this.dockingManager1.SetDockAbility(panel4, 
-    DockAbility.Left | DockAbility.Right | DockAbility.Floatable);
+this.dockingManager1.SetDockAbility(panel4,
+    DockAbility.Left | DockAbility.Right);
 
 // Horizontal docking only (top or bottom)
-this.dockingManager1.SetDockAbility(panel5, 
-    DockAbility.Top | DockAbility.Bottom | DockAbility.Floatable);
+this.dockingManager1.SetDockAbility(panel5,
+    DockAbility.Top | DockAbility.Bottom);
 
-// Cannot float
-this.dockingManager1.SetDockAbility(panel6, 
-    DockAbility.Dockable | DockAbility.Tabbed);
+// Prevent floating
+this.dockingManager1.SetAllowFloating(panel6, false);
 ```
 
 ### Get Current Dock Ability
@@ -135,7 +134,8 @@ this.dockingManager1.SetDockAbility(panel6,
 // Get current dock ability settings
 DockAbility ability = this.dockingManager1.GetDockAbility(panel1);
 
-if ((ability & DockAbility.Floatable) == DockAbility.Floatable)
+bool canFloat = this.dockingManager1.GetAllowFloating(panel1);
+if (canFloat)
 {
     Console.WriteLine("Panel1 can float");
 }
@@ -204,9 +204,9 @@ Size currentSize = this.dockingManager1.GetControlSize(panel1);
 // Enable fill mode for DockingManager
 this.dockingManager1.DockToFill = true;
 
-// Dock control to fill center area
+// Dock control using a supported docking style while DockToFill is enabled
 this.dockingManager1.SetEnableDocking(centerPanel, true);
-this.dockingManager1.DockControl(centerPanel, this, DockingStyle.Fill, 200);
+this.dockingManager1.DockControl(centerPanel, this, DockingStyle.Left, 200);
 ```
 
 The control fills the remaining center space after other windows are docked.
@@ -236,9 +236,12 @@ this.dockingManager1.SetCaptionVisibility(panel1, true);
 
 ```csharp
 // Set caption label alignment
-this.dockingManager1.DockLabelAlignment = DockLabelAlignment.Center;
+this.dockingManager1.DockLabelAlignment = DockLabelAlignmentStyle.Center;
 
-// Options: Left (default), Center, Right
+// Other options:
+// DockLabelAlignmentStyle.Default
+// DockLabelAlignmentStyle.Left
+// DockLabelAlignmentStyle.Right
 ```
 
 ## Context Menu Management
@@ -436,5 +439,6 @@ This documentation focuses on individual API usage.
 
 **Float-only control can be docked:**
 - Call `SetFloatOnly(control, true)` AFTER docking
-- Or set `DockAbility.Floatable` only (no Dockable)
+- Use `SetFloatOnly(control, true)` to enforce float-only behavior
+- Use `SetAllowFloating(control, false)` only when you want to prevent floating entirely
 - Verify control is actually floating after setup

@@ -81,7 +81,6 @@ public partial class MainForm : Form
 
         // Create grouped MDI manager
         tabbedMDIManager = new TabbedGroupedMDIManager();
-        this.Controls.Add(tabbedMDIManager);
         tabbedMDIManager.AttachToMdiContainer(this);
 
         // Enable themes
@@ -148,19 +147,23 @@ private void SetupOrientation()
 ```csharp
 private void ListAllGroups()
 {
-    for (int i = 0; i < tabbedMDIManager.Groups.Count; i++)
-    {
-        TabControlAdv tabGroup = tabbedMDIManager.Groups[i] as TabControlAdv;
-        if (tabGroup != null)
-        {
-            Console.WriteLine($"Group {i + 1}: {tabGroup.TabPages.Count} tabs");
+    TabHost[] tabHosts = tabbedMDIManager.TabGroupHosts;
 
-            // List tabs in this group
-            foreach (TabPage page in tabGroup.TabPages)
+    for (int i = 0; i < tabHosts.Length; i++)
+    {
+        TabHost tabHost = tabHosts[i];
+        int documentCount = 0;
+
+        foreach (Form document in tabbedMDIManager.MdiChildren)
+        {
+            if (tabbedMDIManager.GetTabHostFromForm(document) == tabHost)
             {
-                Console.WriteLine($"  - {page.Text}");
+                Console.WriteLine($"  - {document.Text}");
+                documentCount++;
             }
         }
+        Console.WriteLine(
+            $"Group {i + 1}: {documentCount} documents");
     }
 }
 ```
@@ -189,15 +192,28 @@ private void AssignFormToGroup(Form childForm, int groupIndex)
 ```csharp
 private void GetActiveGroup()
 {
-    // Get the currently active tab group
-    foreach (TabControlAdv group in tabbedMDIManager.Groups)
+    Form activeDocument = tabbedMDIManager.MdiParent.ActiveMdiChild;
+    if (activeDocument == null)
     {
-        if (group.SelectedTab != null)
+        Console.WriteLine("No active document");
+        return;
+    }
+    TabHost activeGroup = tabbedMDIManager.GetTabHostFromForm(activeDocument);
+    if (activeGroup == null)
+    {
+        Console.WriteLine("No active tab group");
+        return;
+    }
+    int documentCount = 0;
+    foreach (Form document in tabbedMDIManager.MdiChildren)
+    {
+        if (tabbedMDIManager.GetTabHostFromForm(document) == activeGroup)
         {
-            Console.WriteLine($"Active group has {group.TabPages.Count} tabs");
-            Console.WriteLine($"Active tab: {group.SelectedTab.Text}");
+            documentCount++;
         }
     }
+    Console.WriteLine($"Active group has {documentCount} documents");
+    Console.WriteLine($"Active document: {activeDocument.Text}");
 }
 ```
 
@@ -223,7 +239,6 @@ public partial class TwoPanelForm : Form
         this.Size = new Size(1200, 600);
 
         tabbedMDI = new TabbedGroupedMDIManager();
-        this.Controls.Add(tabbedMDI);
         tabbedMDI.AttachToMdiContainer(this);
 
         // Side-by-side arrangement
@@ -263,7 +278,6 @@ public partial class ThreeWayForm : Form
         this.Text = "Three-Way Split Document View";
 
         tabbedMDI = new TabbedGroupedMDIManager();
-        this.Controls.Add(tabbedMDI);
         tabbedMDI.AttachToMdiContainer(this);
         tabbedMDI.ThemesEnabled = true;
 
@@ -307,7 +321,6 @@ public partial class DynamicGroupForm : Form
         this.Text = "Dynamic Group Management";
 
         tabbedMDI = new TabbedGroupedMDIManager();
-        this.Controls.Add(tabbedMDI);
         tabbedMDI.AttachToMdiContainer(this);
 
         // Create menu for group management
@@ -340,36 +353,58 @@ public partial class DynamicGroupForm : Form
         Form doc = new Form();
         doc.Text = $"Document {DateTime.Now:HH:mm:ss}";
         doc.MdiParent = this;
-        doc.Show();
+        doc.Show(); 
     }
 
     private void CloseActiveGroup()
     {
-        if (tabbedMDI.Groups.Count > 1)
+        // Keep at least one tab group open
+        if (tabbedMDI.TabGroupHosts.Length <= 1)
         {
-            // Get last group and remove it
-            var lastGroup = tabbedMDI.Groups[tabbedMDI.Groups.Count - 1] as TabControlAdv;
-            if (lastGroup != null)
+            return;
+        }
+        // Get the active MDI document
+        Form activeDocument = tabbedMDI.MdiParent.ActiveMdiChild;
+        if (activeDocument == null)
+        {
+            return;
+        }
+        // Get the tab group containing the active document
+        TabHost activeGroup = tabbedMDI.GetTabHostFromForm(activeDocument);
+        if (activeGroup == null)
+        {
+            return;
+        }
+        // Close all documents in the active tab group
+        Form[] documents = tabbedMDI.MdiChildren;
+        foreach (Form document in documents)
+        {
+            if (document != null &&
+                tabbedMDI.GetTabHostFromForm(document) == activeGroup)
             {
-                // Close all documents in this group
-                for (int i = lastGroup.TabPages.Count - 1; i >= 0; i--)
-                {
-                    lastGroup.TabPages.RemoveAt(i);
-                }
+                document.Close();
             }
         }
     }
 
     private void ShowGroupInfo()
     {
-        string info = $"Total Groups: {tabbedMDI.Groups.Count}\n";
-        for (int i = 0; i < tabbedMDI.Groups.Count; i++)
+        // Get the tab groups and MDI documents
+        TabHost[] tabHosts = tabbedMDI.TabGroupHosts;
+        Form[] documents = tabbedMDI.MdiChildren;
+        string info = $"Total Groups: {tabHosts.Length}\n";
+
+        for (int i = 0; i < tabHosts.Length; i++)
         {
-            TabControlAdv group = tabbedMDI.Groups[i] as TabControlAdv;
-            if (group != null)
+            int documentCount = 0;
+            foreach (Form document in documents)
             {
-                info += $"Group {i + 1}: {group.TabPages.Count} tabs\n";
+                if (tabbedMDI.GetTabHostFromForm(document) == tabHosts[i])
+                {
+                    documentCount++;
+                }
             }
+            info += $"Group {i + 1}: {documentCount} documents\n";
         }
         MessageBox.Show(info, "Group Information");
     }

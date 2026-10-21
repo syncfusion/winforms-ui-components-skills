@@ -80,7 +80,7 @@ Fires before a dock state changes. Can be cancelled.
 this.dockingManager1.DockStateChanging += (s, e) =>
 {
     // Prevent floating for specific control
-    if (e.Controls.Length > 0 && e.NewState == DockState.Floating)
+    if (e.Controls.Length > 0 && e.NewState == DockState.Float)
     {
         if (e.Controls[0].Name == "panel1")
         {
@@ -148,7 +148,7 @@ Fires before visibility changes. Can be cancelled.
 this.dockingManager1.DockVisibilityChanging += (s, e) =>
 {
     // Prevent hiding specific control
-    if (!e.Visible && e.Control.Name == "outputPanel")
+    if (e.Action.ToString() == "Hide" && e.Control.Name == "outputPanel")
     {
         e.Cancel = true;
         MessageBox.Show("Output window cannot be closed!");
@@ -158,7 +158,7 @@ this.dockingManager1.DockVisibilityChanging += (s, e) =>
 
 **DockVisibilityChangingEventArgs Properties:**
 - `Control` - The control whose visibility is changing
-- `Visible` - The new visibility state
+- `Action` - The visibility operation being performed
 - `Cancel` - Set to true to cancel the change
 
 ### ControlMaximizing
@@ -218,7 +218,7 @@ Fires when user starts dragging. Can prevent dragging.
 this.dockingManager1.DragAllow += (s, e) =>
 {
     // Prevent dragging specific control
-    if (e.TargetControl != null && e.TargetControl.Name == "lockedPanel")
+    if (e.Control != null && e.Control.Name == "lockedPanel")
     {
         e.Cancel = true;
     }
@@ -226,7 +226,7 @@ this.dockingManager1.DragAllow += (s, e) =>
 ```
 
 **DragAllowEventArgs Properties:**
-- `TargetControl` - The control being dragged
+- `Control` - The control being dragged
 - `Cancel` - Set to true to prevent dragging
 
 
@@ -372,21 +372,22 @@ Fires when loading state for a control that doesn't exist. Recreate the control 
 ```csharp
 this.dockingManager1.InitializeControlOnLoad += (s, e) =>
 {
-    if (e.Control == null)
+    // ControlName identifies the control being requested during layout load
+    Console.WriteLine($"Initializing control: {e.ControlName}");
+
+    // Recreate or locate the control based on ControlName
+    Panel panel = new Panel
     {
-        // Control doesn't exist, create it
-        Panel panel = new Panel { Name = e.ControlName };
-        this.Controls.Add(panel);
-        this.dockingManager1.SetEnableDocking(panel, true);
-        e.Control = panel;
-    }
+        Name = e.ControlName
+    };
+
+    this.Controls.Add(panel);
+    this.dockingManager1.SetEnableDocking(panel, true);
 };
 ```
 
 **InitializeControlOnLoadEventArgs Properties:**
-- `Control` - Existing control (null if doesn't exist)
-- `ControlName` - Name of the control to load
-- Set `Control` property to new control instance if recreating
+- `ControlName` - Name of the control being requested during layout load
 
 ## Tab Group Events
 
@@ -420,14 +421,14 @@ this.dockingManager1.TabGroupCreated += (s, e) =>
     Console.WriteLine($"Tab group created:");
     Console.WriteLine($"  Current group: {e.CurrentTabGroup}");
     Console.WriteLine($"  Previous group: {e.PreviousTabGroup}");
-    Console.WriteLine($"  Total groups: {e.TabGroups?.Count ?? 0}");
+    Console.WriteLine($"  Total groups: {e.TabGroups?.Length ?? 0}");
 };
 ```
 
 **TabGroupCreatedEventArgs Properties:**
 - `CurrentTabGroup` - The newly created tab group
 - `PreviousTabGroup` - The previous tab group
-- `TabGroups` - Collection of all tab groups
+- `TabGroups` - Array of all tab groups
 - `TargetItem` - The control that was tabbed
 
 
@@ -454,7 +455,7 @@ This documentation focuses on individual API us
 - Ensure DockingManager is properly initialized
 
 **Cannot cancel operation:**
-- Use *Changing/*ing events, not *Changed/*ed events
+- Use Changinging events, not Changed events
 - Set `e.Cancel = true` or `e.Handled = true` depending on event
 - Some operations cannot be cancelled programmatically
 

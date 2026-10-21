@@ -43,7 +43,7 @@ checkBoxAdv1.DrawFocusRectangle = false;
 CheckBoxAdv cleanCheckBox = new CheckBoxAdv();
 cleanCheckBox.Text = "Clean Design";
 cleanCheckBox.DrawFocusRectangle = false;
-cleanCheckBox.FlatStyle = FlatStyle.Flat;
+this.checkBoxAdv1.Style = CheckBoxAdvStyle.Default;
 ```
 
 ## Automatic Height
@@ -272,7 +272,7 @@ checkBoxAdv1.BorderColor = Color.Black;
 
 // Raised 3D border
 checkBoxAdv2.BorderStyle = BorderStyle.Fixed3D;
-checkBoxAdv2.Border3DStyle = Border3DStyle.Rais
+checkBoxAdv2.Border3DStyle = Border3DStyle.Raised;
 ### HotBorderColor Property
 
 Change border color when mouse hovers over the control:

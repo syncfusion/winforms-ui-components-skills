@@ -37,8 +37,8 @@ Retrieve a single card name or all card names in the layout:
 // Get the name of a specific card
 string cardName = this.cardLayout1.GetCardName(this.panel1);
 
-// Get all card names as array
-string[] allCardNames = this.cardLayout1.GetCardNames();
+// Get all card names as an ArrayList
+ArrayList allCardNames = this.cardLayout1.GetCardNames();
 
 // Get a control by its card name
 Control cardControl = this.cardLayout1.GetComponentFromName("WelcomePage");
@@ -48,8 +48,8 @@ Control cardControl = this.cardLayout1.GetComponentFromName("WelcomePage");
 ' Get the name of a specific card
 Dim cardName As String = Me.cardLayout1.GetCardName(Me.panel1)
 
-' Get all card names as array
-Dim allCardNames As String() = Me.cardLayout1.GetCardNames()
+' Get all card names as an ArrayList
+Dim allCardNames As ArrayList = Me.cardLayout1.GetCardNames()
 
 ' Get a control by its card name
 Dim cardControl As Control = Me.cardLayout1.GetComponentFromName("WelcomePage")
@@ -84,7 +84,7 @@ Me.cardLayout1.SetCardName(newCard, newCardName)
 | Method | Returns | Description |
 |--------|---------|-------------|
 | `GetCardName(Control)` | string | Returns the name of the specified card |
-| `GetCardNames()` | string[] | Returns an array of all card names |
+| `GetCardNames()` | ArrayList | Returns an ArrayList containing all card names |
 | `GetComponentFromName(string)` | Control | Returns the control associated with the given card name |
 | `GetNewCardName()` | string | Generates a new unique card name |
 | `SetCardName(Control, string)` | void | Assigns a name to the specified card |
@@ -102,17 +102,15 @@ int nextIndex = this.cardLayout1.NextCardIndex;
 // Get the index of the previous card
 int previousIndex = this.cardLayout1.PreviousCardIndex;
 
+// Get all card names and find the current card position
+ArrayList cardNames = this.cardLayout1.GetCardNames();
+int currentIndex = cardNames.IndexOf(this.cardLayout1.SelectedCard);
+
 // Example: disable Next button if at last card
-if (nextIndex == -1)
-{
-    nextButton.Enabled = false;
-}
+nextButton.Enabled = currentIndex >= 0 && currentIndex < cardNames.Count - 1;
 
 // Example: disable Previous button if at first card
-if (previousIndex == -1)
-{
-    previousButton.Enabled = false;
-}
+previousButton.Enabled = currentIndex > 0;
 ```
 
 ```vb
@@ -122,26 +120,29 @@ Dim nextIndex As Integer = Me.cardLayout1.NextCardIndex
 ' Get the index of the previous card
 Dim previousIndex As Integer = Me.cardLayout1.PreviousCardIndex
 
+Dim cardNames As ArrayList = Me.cardLayout1.GetCardNames()
+Dim currentIndex As Integer = cardNames.IndexOf(Me.cardLayout1.SelectedCard)
+
 ' Example: disable Next button if at last card
-If nextIndex = -1 Then
-    nextButton.Enabled = False
-End If
+nextButton.Enabled = currentIndex >= 0 AndAlso currentIndex < cardNames.Count - 1
 
 ' Example: disable Previous button if at first card
-If previousIndex = -1 Then
-    previousButton.Enabled = False
-End If
+previousButton.Enabled = currentIndex > 0
 ```
 
 ### Using Index Values
 
-The index values return -1 when there is no next or previous card:
+NextCardIndex and PreviousCardIndex wrap around. Use GetCardNames() and SelectedCard for non-circular navigation.
 
 ```csharp
 private void NavigateNext()
 {
-    // Check if next card exists
-    if (this.cardLayout1.NextCardIndex >= 0)
+    ArrayList cardNames = this.cardLayout1.GetCardNames();
+    int currentIndex =
+        cardNames.IndexOf(this.cardLayout1.SelectedCard);
+
+    if (currentIndex >= 0 &&
+        currentIndex < cardNames.Count - 1)
     {
         this.cardLayout1.Next();
     }
@@ -153,8 +154,11 @@ private void NavigateNext()
 
 private void NavigatePrevious()
 {
-    // Check if previous card exists
-    if (this.cardLayout1.PreviousCardIndex >= 0)
+    ArrayList cardNames = this.cardLayout1.GetCardNames();
+    int currentIndex =
+        cardNames.IndexOf(this.cardLayout1.SelectedCard);
+
+    if (currentIndex > 0)
     {
         this.cardLayout1.Previous();
     }
@@ -167,8 +171,16 @@ private void NavigatePrevious()
 
 ```vb
 Private Sub NavigateNext()
-    ' Check if next card exists
-    If Me.cardLayout1.NextCardIndex >= 0 Then
+    Dim cardNames As ArrayList =
+        Me.cardLayout1.GetCardNames()
+
+    Dim currentIndex As Integer =
+        cardNames.IndexOf(Me.cardLayout1.SelectedCard)
+
+    ' Navigate only if the current card is not the last card
+    If currentIndex >= 0 AndAlso
+       currentIndex < cardNames.Count - 1 Then
+
         Me.cardLayout1.Next()
     Else
         MessageBox.Show("Already at the last card.")
@@ -176,8 +188,14 @@ Private Sub NavigateNext()
 End Sub
 
 Private Sub NavigatePrevious()
-    ' Check if previous card exists
-    If Me.cardLayout1.PreviousCardIndex >= 0 Then
+    Dim cardNames As ArrayList =
+        Me.cardLayout1.GetCardNames()
+
+    Dim currentIndex As Integer =
+        cardNames.IndexOf(Me.cardLayout1.SelectedCard)
+
+    ' Navigate only if the current card is not the first card
+    If currentIndex > 0 Then
         Me.cardLayout1.Previous()
     Else
         MessageBox.Show("Already at the first card.")

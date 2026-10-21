@@ -187,7 +187,6 @@ public partial class BasicSerializationForm : Form
         this.Text = "MDI with Save/Load";
 
         tabbedMDI = new TabbedMDIManager();
-        this.Controls.Add(tabbedMDI);
         tabbedMDI.AttachToMdiContainer(this);
         tabbedMDI.ThemesEnabled = true;
 

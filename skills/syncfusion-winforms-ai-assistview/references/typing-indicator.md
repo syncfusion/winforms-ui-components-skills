@@ -16,7 +16,7 @@ Display the typing indicator when:
 - Waiting for AI/API responses
 - Processing complex computations
 - Fetching data from external services
-- Any operation that takes >500ms
+- Any operation that takes more than a few hundred milliseconds
 - Simulating human-like conversation pacing
 
 ## Key Properties
@@ -29,9 +29,7 @@ Controls the visibility of the typing indicator:
 public bool ShowTypingIndicator { get; set; }
 ```
 
-**Usage:**
-- Set to `true` before starting async operation
-- Set to `false` after operation completes
+Set to `true` before starting an async operation and to `false` after it completes.
 
 ### TypingIndicator
 
@@ -41,9 +39,9 @@ The `TypingIndicator` object provides configuration options:
 public TypingIndicator TypingIndicator { get; set; }
 ```
 
-**Properties:**
-- `Author`: The author shown with the indicator (typically the bot)
-- `DisplayText`: The text shown next to the indicator (e.g., "Typing", "Thinking")
+**Configurable sub-properties:**
+- `Author`: The `Author` object shown with the indicator (typically the bot), including `Name` and `AvatarImage`
+- `DisplayText`: The text shown next to the indicator (e.g., "Typing", "Thinking", "Generating response...")
 
 ## Basic Implementation
 
@@ -101,373 +99,79 @@ public class ViewModel : INotifyPropertyChanged
 }
 ```
 
-### Step 2: Bind and Configure in Form
+### Step 2: Configure and Bind in the Form
 
 ```csharp
 public partial class Form1 : Form
 {
     ViewModel viewModel;
-    
+
     public Form1()
     {
         InitializeComponent();
         viewModel = new ViewModel();
-        
+
         SfAIAssistView sfAIAssistView1 = new SfAIAssistView();
+        sfAIAssistView1.Location = new System.Drawing.Point(41, 40);
+        sfAIAssistView1.Size = new System.Drawing.Size(818, 457);
         sfAIAssistView1.Dock = DockStyle.Fill;
         this.Controls.Add(sfAIAssistView1);
-        
-        // Bind messages
+
+        // Bind messages and typing indicator
         sfAIAssistView1.DataBindings.Add("Messages", viewModel, "Chats", 
             true, DataSourceUpdateMode.OnPropertyChanged);
-        
-        // Bind typing indicator
         sfAIAssistView1.DataBindings.Add("ShowTypingIndicator", viewModel, 
             "ShowTypingIndicator", true, DataSourceUpdateMode.OnPropertyChanged);
-        
-        // Set current user
+        sfAIAssistView1.DataBindings.Add("Suggestions", viewModel, "Suggestion", 
+            true, DataSourceUpdateMode.OnPropertyChanged);
         viewModel.CurrentUser = sfAIAssistView1.User;
-        
-        // Configure typing indicator appearance
-        sfAIAssistView1.TypingIndicator.Author = new Author 
+
+        // Configure the typing indicator appearance
+        sfAIAssistView1.TypingIndicator.Author = new Author() 
         { 
             Name = "Bot", 
-            AvatarImage = Image.FromFile(@"Assets\AI_Assist.png") 
+            AvatarImage = Image.FromFile(@"Asset\AI_Assist.png") 
         };
         sfAIAssistView1.TypingIndicator.DisplayText = "Typing";
     }
 }
 ```
 
-## Using the Typing Indicator
-
-### Pattern 1: Simple Async Operation
+### Step 3: Use in Async AI Flow
 
 ```csharp
-private async void ProcessUserMessage(string userText)
+// Example: In the CollectionChanged handler for Chats
+private async void Chats_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
 {
-    // Show typing indicator
-    viewModel.ShowTypingIndicator = true;
-    
-    try
+    if (e.NewItems == null || e.NewItems.Count == 0) return;
+    var item = e.NewItems[0] as TextMessage;
+    if (item == null) return;
+    if (item.Author?.Name != CurrentUser?.Name) return;
+
+    // Show the typing indicator while processing
+    ShowTypingIndicator = true;
+
+    // Simulate AI response generation
+    string response = await GetAIResponse(item.Text);
+
+    // Add the bot response
+    Chats.Add(new TextMessage
     {
-        // Simulate AI processing
-        await Task.Delay(2000);
-        string response = GenerateResponse(userText);
-        
-        // Add bot response
-        viewModel.Chats.Add(new TextMessage
-        {
-            Author = new Author { Name = "Bot" },
-            DateTime = DateTime.Now,
-            Text = response
-        });
-    }
-    finally
-    {
-        // Always hide indicator, even if error occurs
-        viewModel.ShowTypingIndicator = false;
-    }
-}
-```
+        Author = new Author { Name = "Bot", AvatarImage = Image.FromFile(@"Asset\AI_Assist.png") },
+        DateTime = DateTime.Now,
+        Text = response
+    });
 
-### Pattern 2: With PromptRequest Event
-
-```csharp
-private async void AIAssistView_PromptRequest(object sender, PromptRequestEventArgs e)
-{
-    var userMessage = e.Message as TextMessage;
-    if (userMessage == null) return;
-    
-    // Show typing indicator
-    viewModel.ShowTypingIndicator = true;
-    
-    try
-    {
-        // Call AI service
-        var response = await GetAIResponse(userMessage.Text);
-        
-        // Add response
-        viewModel.Chats.Add(new TextMessage
-        {
-            Author = new Author { Name = "Bot", AvatarImage = botAvatar },
-            Text = response,
-            DateTime = DateTime.Now
-        });
-    }
-    catch (Exception ex)
-    {
-        // Handle error
-        viewModel.Chats.Add(new TextMessage
-        {
-            Author = new Author { Name = "Bot" },
-            Text = "Sorry, I encountered an error. Please try again.",
-            DateTime = DateTime.Now
-        });
-    }
-    finally
-    {
-        // Hide indicator
-        viewModel.ShowTypingIndicator = false;
-    }
-}
-```
-
-### Pattern 3: With OpenAI Integration
-
-```csharp
-public class ViewModel : INotifyPropertyChanged
-{
-    private bool showTypingIndicator;
-    private AIAssistChatService service;
-    
-    public ViewModel()
-    {
-        this.Chats = new ObservableCollection<object>();
-        this.CurrentUser = new Author { Name = "User" };
-        this.Chats.CollectionChanged += Chats_CollectionChanged;
-        
-        service = new AIAssistChatService();
-        service.Initialize();
-    }
-    
-    private async void Chats_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
-    {
-        if (e.Action != NotifyCollectionChangedAction.Add) return;
-        
-        var item = e.NewItems?[0] as TextMessage;
-        if (item == null || item.Author.Name != CurrentUser.Name) return;
-        
-        // Show typing indicator
-        ShowTypingIndicator = true;
-        
-        try
-        {
-            // Get AI response
-            await service.NonStreamingChat(item.Text);
-            
-            // Add bot response
-            Chats.Add(new TextMessage
-            {
-                Author = new Author { Name = "Bot", AvatarImage = botImage },
-                DateTime = DateTime.Now,
-                Text = service.Response
-            });
-        }
-        finally
-        {
-            // Hide typing indicator
-            ShowTypingIndicator = false;
-        }
-    }
-    
-    public bool ShowTypingIndicator
-    {
-        get => showTypingIndicator;
-        set
-        {
-            showTypingIndicator = value;
-            RaisePropertyChanged(nameof(ShowTypingIndicator));
-        }
-    }
-}
-```
-
-## Customizing Appearance
-
-### Custom Display Text
-
-Change the text shown next to the indicator:
-
-```csharp
-// Different display texts
-sfAIAssistView1.TypingIndicator.DisplayText = "Thinking...";
-sfAIAssistView1.TypingIndicator.DisplayText = "Processing...";
-sfAIAssistView1.TypingIndicator.DisplayText = "Generating response...";
-sfAIAssistView1.TypingIndicator.DisplayText = "AI is typing";
-```
-
-### Custom Author with Avatar
-
-Provide a custom author with an avatar image:
-
-```csharp
-sfAIAssistView1.TypingIndicator.Author = new Author
-{
-    Name = "AI Assistant",
-    AvatarImage = Image.FromFile(@"Assets\bot-avatar.png")
-};
-```
-
-### Loading Avatar from Resources
-
-```csharp
-// From embedded resource
-sfAIAssistView1.TypingIndicator.Author = new Author
-{
-    Name = "Bot",
-    AvatarImage = Properties.Resources.BotAvatar
-};
-```
-
-## Best Practices
-
-### Always Use Try-Finally
-
-Ensure the indicator is hidden even if errors occur:
-
-```csharp
-viewModel.ShowTypingIndicator = true;
-try
-{
-    await LongRunningOperation();
-}
-finally
-{
-    viewModel.ShowTypingIndicator = false;
-}
-```
-
-### Minimum Display Time
-
-For very fast operations, consider a minimum display time:
-
-```csharp
-private async Task ShowIndicatorWithMinimumTime(Func<Task<string>> operation)
-{
-    viewModel.ShowTypingIndicator = true;
-    
-    var operationTask = operation();
-    var delayTask = Task.Delay(500); // Minimum 500ms
-    
-    await Task.WhenAll(operationTask, delayTask);
-    
-    viewModel.ShowTypingIndicator = false;
-    return await operationTask;
-}
-```
-
-### Don't Stack Indicators
-
-Only show one typing indicator at a time:
-
-```csharp
-// Bad - multiple sequential operations
-viewModel.ShowTypingIndicator = true;
-await Operation1();
-viewModel.ShowTypingIndicator = false;
-
-viewModel.ShowTypingIndicator = true;
-await Operation2();
-viewModel.ShowTypingIndicator = false;
-
-// Good - single indicator for entire flow
-viewModel.ShowTypingIndicator = true;
-try
-{
-    await Operation1();
-    await Operation2();
-}
-finally
-{
-    viewModel.ShowTypingIndicator = false;
-}
-```
-
-## Complete Example
-
-```csharp
-using System;
-using System.ComponentModel;
-using System.Collections.ObjectModel;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using Syncfusion.WinForms.AIAssistView;
-
-public partial class Form1 : Form
-{
-    ViewModel viewModel;
-    SfAIAssistView sfAIAssistView1;
-    
-    public Form1()
-    {
-        InitializeComponent();
-        viewModel = new ViewModel();
-        
-        sfAIAssistView1 = new SfAIAssistView();
-        sfAIAssistView1.Dock = DockStyle.Fill;
-        this.Controls.Add(sfAIAssistView1);
-        
-        // Bind properties
-        sfAIAssistView1.DataBindings.Add("Messages", viewModel, "Chats", 
-            true, DataSourceUpdateMode.OnPropertyChanged);
-        sfAIAssistView1.DataBindings.Add("ShowTypingIndicator", viewModel, 
-            "ShowTypingIndicator", true, DataSourceUpdateMode.OnPropertyChanged);
-        
-        viewModel.CurrentUser = sfAIAssistView1.User;
-        
-        // Configure typing indicator
-        sfAIAssistView1.TypingIndicator.Author = new Author 
-        { 
-            Name = "AI Bot", 
-            AvatarImage = Image.FromFile(@"Assets\bot.png") 
-        };
-        sfAIAssistView1.TypingIndicator.DisplayText = "Thinking...";
-        
-        // Handle prompt
-        sfAIAssistView1.PromptRequest += AIAssistView_PromptRequest;
-    }
-    
-    private async void AIAssistView_PromptRequest(object sender, PromptRequestEventArgs e)
-    {
-        var userMessage = e.Message as TextMessage;
-        if (userMessage == null) return;
-        
-        viewModel.ShowTypingIndicator = true;
-        
-        try
-        {
-            // Simulate AI processing
-            await Task.Delay(2000);
-            
-            string response = $"You said: {userMessage.Text}";
-            
-            viewModel.Chats.Add(new TextMessage
-            {
-                Author = new Author { Name = "AI Bot" },
-                Text = response,
-                DateTime = DateTime.Now
-            });
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Error: {ex.Message}");
-        }
-        finally
-        {
-            viewModel.ShowTypingIndicator = false;
-        }
-    }
+    // Hide the typing indicator
+    ShowTypingIndicator = false;
 }
 ```
 
 ## Troubleshooting
 
-**Indicator not showing:**
-- Verify `ShowTypingIndicator = true` is set before async operation
-- Check data binding is established correctly
-- Ensure RaisePropertyChanged is called
-
-**Indicator doesn't hide:**
-- Always use try-finally to ensure hiding
-- Check for exceptions that prevent reaching the hide statement
-- Verify async/await is used correctly
-
-**Indicator appears but no animation:**
-- The animation is built-in; verify the control is visible
-- Check if theme or styling is interfering
-
-**Wrong author shown:**
-- Configure `TypingIndicator.Author` property
-- Ensure avatar image path is correct
-- Verify Author object is created properly
+| Issue | Possible Cause | Resolution |
+|-------|----------------|------------|
+| The indicator never appears | `ShowTypingIndicator` is not bound, or the bound property is not set to `true` | Ensure `ShowTypingIndicator = true` is set in the `ViewModel` and the property is bound |
+| `FileNotFoundException` for avatar image | The bot avatar image is missing from the project or path is incorrect | Add the image file to the project's `Asset` folder, or update the path |
+| The indicator shows the wrong avatar/name | `TypingIndicator.Author` is not set | Assign an `Author` to `TypingIndicator.Author` before the control is shown |
+| Indicator flickers or never hides | `ShowTypingIndicator = false` is not called after the async operation | Ensure the property is set to `false` in a finally block or after the await completes |

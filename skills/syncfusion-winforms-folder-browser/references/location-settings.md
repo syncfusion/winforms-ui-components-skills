@@ -22,7 +22,7 @@ The `StartLocation` property determines the root folder where browsing begins. T
 |--------|-------------|
 | `MyComputer` | Starts at "My Computer" root |
 | `MyDocuments` | Starts at the user's My Documents folder |
-| `MyNetwork` | Starts at "My Network Places" |
+| `NetworkNeighborhood ` | Starts at the root of the network namespace |
 | `RecycleBin` | Starts at the Recycle Bin |
 | `CustomStartLocation` | Starts at a custom folder path (requires CustomStartLocation property) |
 
@@ -38,7 +38,7 @@ folderBrowser.StartLocation = FolderBrowserFolder.MyComputer;
 folderBrowser.StartLocation = FolderBrowserFolder.MyDocuments;
 
 // Start from My Network Places
-folderBrowser.StartLocation = FolderBrowserFolder.MyNetwork;
+folderBrowser.StartLocation = FolderBrowserFolder.NetworkNeighborhood;
 ```
 
 ## CustomStartLocation Property
@@ -207,7 +207,7 @@ private void BrowseUserFolder()
 private void BrowseNetwork()
 {
     FolderBrowser folderBrowser = new FolderBrowser();
-    folderBrowser.StartLocation = FolderBrowserFolder.MyNetwork;
+    folderBrowser.StartLocation = FolderBrowserFolder.NetworkNeighborhood;
     folderBrowser.Description = "Select a network folder";
     
     if (folderBrowser.ShowDialog() == DialogResult.OK)

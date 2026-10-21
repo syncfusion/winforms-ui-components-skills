@@ -180,26 +180,36 @@ Implement `IChartSeriesModel` or `IEditableChartSeriesModel` for advanced scenar
 public class CustomSeriesModel : IChartSeriesModel
 {
     private double[] yValues;
-    
+
     public int Count => yValues.Length;
-    
+
+    public event EventHandler Changed;
+
     public CustomSeriesModel(double[] data)
     {
         yValues = data;
     }
-    
-    public ChartPoint GetPoint(int index)
+
+    public double GetX(int index)
     {
-        return new ChartPoint(index, yValues[index]);
+        return index;
     }
-    
-    // Implement other IChartSeriesModel members...
+
+    public double GetY(int index)
+    {
+        return yValues[index];
+    }
+
+    public bool GetEmpty(int index)
+    {
+        return false;
+    }
 }
 
 // Usage
 CustomSeriesModel model = new CustomSeriesModel(new double[] { 10, 20, 30, 40 });
 ChartSeries series = new ChartSeries("Custom");
-series.SeriesModelImpl = model;
+series.SeriesModel = model;
 chartControl1.Series.Add(series);
 ```
 

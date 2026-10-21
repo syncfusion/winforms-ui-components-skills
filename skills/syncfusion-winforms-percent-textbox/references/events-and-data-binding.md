@@ -119,9 +119,9 @@ Fires when the `BindableValue` property changes (decimal format 0-1, supports nu
 ```csharp
 percentTextBox1.BindableValueChanged += (sender, e) =>
 {
-    if (percentTextBox1.BindableValue.HasValue)
+    if (percentTextBox1.BindableValue != null)
     {
-        double decimalValue = percentTextBox1.BindableValue.Value;
+        double decimalValue = Convert.ToDouble(percentTextBox1.BindableValue);
         Console.WriteLine($"New decimal: {decimalValue}");
     }
 };

@@ -53,7 +53,6 @@ percentTextBox1.DefaultValue = 25;  // Initial value: 25%
 percentTextBox1.MinValue = 0;      // Minimum: 0%
 percentTextBox1.MaxValue = 100;    // Maximum: 100%
 percentTextBox1.MinValue = -100;   // Allow negative: -100%
-percentTextBox1.EnforceMinMaxDuringValidating = true;  // Enforce bounds (default: true)
 ```
 
 **Methods:** `ResetMinValue()`, `ResetMaxValue()`
@@ -143,7 +142,7 @@ percentTextBox1.ResetMaxValue();  // Reset MaxValue to default
 | Set/get percentage | `percentTextBox1.PercentValue = 50;` |
 | Set/get decimal | `percentTextBox1.DoubleValue = 0.5;` |
 | Data binding | `control.DataBindings.Add("BindablePercentValue", ds, "Field");` |
-| Limit to 0-100 | `MinValue = 0; MaxValue = 100; EnforceMinMaxDuringValidating = true;` |
+| Limit to 0-100 | `MinValue = 0; MaxValue = 100;` |
 | Allow negative | `MinValue = -100; NegativeInputPendingOnSelectAll = true;` |
 | Allow null | `AllowNull = true; NullString = "Not set";` |
 | Decimal places | `PercentDecimalDigits = 2;` |
@@ -166,7 +165,6 @@ percentTextBox1.ResetMaxValue();  // Reset MaxValue to default
 | DefaultValue | double | 0 | Initial default value |
 | MinValue | double | -1e308 | Minimum bound |
 | MaxValue | double | 1e308 | Maximum bound |
-| EnforceMinMaxDuringValidating | bool | true | Enforce bounds |
 | AllowNull | bool | false | Allow empty values |
 | NullString | string | "" | Display text when null |
 | PercentDecimalDigits | int | 2 | Decimal places |

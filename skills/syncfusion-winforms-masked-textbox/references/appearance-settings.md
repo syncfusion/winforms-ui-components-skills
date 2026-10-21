@@ -82,22 +82,6 @@ maskedEditBox.BackColor = Color.LightGray;
 maskedEditBox.BackColor = Color.FromArgb(245, 245, 245);  // Off-white
 ```
 
-### DisabledForeColor
-
-Sets text color when control is disabled.
-
-```csharp
-maskedEditBox.DisabledForeColor = Color.Gray;
-```
-
-### DisabledBackColor
-
-Sets background color when control is disabled.
-
-```csharp
-maskedEditBox.DisabledBackColor = Color.LightGray;
-```
-
 ### Example: Themed Input Field
 
 ```csharp
@@ -184,7 +168,7 @@ maskedEditBox.ReadOnly = true;
 ```csharp
 // Confirm phone number display
 maskedEditBox.Mask = "(###) ###-####";
-maskedEditBox.Value = "5551234567";
+maskedEditBox.Text = "5551234567";
 maskedEditBox.ReadOnly = true;
 // User can see and copy, but not change
 ```
@@ -324,7 +308,7 @@ private void ConfigurePhoneInput()
     
     // Mask and data
     phoneField.Mask = "(###) ###-####";
-    phoneField.InputMode = InputModes.IgnoreSeparators;
+    phoneField.InputMode = MaskedInputMode.Normal;
     
     // Appearance
     phoneField.BackColor = Color.White;
@@ -358,7 +342,7 @@ private void ConfigureReadOnlyDisplay()
     displayField.Border3DStyle = Border3DStyle.Flat;
     
     // Data
-    displayField.Value = "5551234567";
+    displayField.Text = "5551234567";
     
     this.Controls.Add(displayField);
 }
@@ -404,5 +388,5 @@ private void SetResponsiveFont()
 3. **Standard sizes** - Use 10-11pt fonts for standard inputs, 12pt for emphasis
 4. **Borders** - Use Sunken for input, Flat for modern designs
 5. **Readability** - Don't use light text on light backgrounds or dark on dark
-6. **Disabled state** - Always configure DisabledForeColor and DisabledBackColor for clarity
+6. **Disabled state** - Use `Enabled = false` to disable the control; rely on its inherited theming or the parent form's `EnabledStyles` for the disabled look instead of custom colors
 7. **Test readability** - Verify appearance works for colorblind users (avoid red/green only)

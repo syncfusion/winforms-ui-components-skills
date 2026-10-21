@@ -8,7 +8,7 @@
 - [ComboBoxBarItem - Selection Lists](#comboboxbaritem---selection-lists)
 - [StaticBarItem - Label Items](#staticbaritem---label-items)
 - [TextBoxBarItem - Text Input](#textboxbaritem---text-input)
-- [ToolBarListBarItem - Customization](#toolbarlistbaritem---customization)
+- [ToolbarListBarItem - Customization](#toolbarlistbaritem---customization)
 - [Common Properties](#common-properties)
 
 ---
@@ -26,10 +26,10 @@ The fundamental item type representing a clickable menu or toolbar button.
 ```csharp
 BarItem newItem = new BarItem();
 newItem.Text = "&New";
-newItem.Category = "File";
+newItem.CategoryIndex = 0;  // index into mainFrameBarManager1.Categories
 
 // Add event handler
-newItem.ItemClick += (sender, args) =>
+newItem.Click += (sender, args) =>
 {
     CreateNewDocument();
 };
@@ -46,12 +46,12 @@ fileBar.Items.Add(newItem);
 | **Shortcut** | Shortcut | Keyboard shortcut (Ctrl+N, etc.) |
 | **Checked** | bool | Whether item is checked (shows checkmark) |
 | **Enabled** | bool | Whether item is clickable |
-| **Category** | string | For organizing in customization UI |
+| **CategoryIndex** | int | Index into MainFrameBarManager.Categories for customization UI |
 
 ### Events
 
 ```csharp
-newItem.ItemClick += (sender, args) => { };  // Fired when clicked
+newItem.Click += (sender, args) => { };        // Fired when clicked
 newItem.ItemSelected += (sender, args) => { }; // Fired when highlighted
 ```
 
@@ -125,7 +125,7 @@ mainFrameBarManager1.Items.AddRange(new BarItem[]
 | **Items** | BarItemCollection | Child items |
 | **Checked** | bool | Show checkmark |
 | **Enabled** | bool | Enable/disable entire submenu |
-| **Category** | string | For organizing in customization UI |
+| **CategoryIndex** | int | Index into MainFrameBarManager.Categories for customization UI |
 
 ## DropDownBarItem - Custom Popups
 
@@ -156,21 +156,10 @@ mainFrameBarManager1.Bars[0].Items.Add(colorItem);
 ### With Event Handling
 
 ```csharp
-// Handle color selection
-colorPicker.SelectedColorChanged += (sender, args) =>
+// Handle a click inside the color picker popup
+colorPicker.Click += (sender, args) =>
 {
     MessageBox.Show($"Selected color: {colorPicker.SelectedColor}");
-};
-
-// Handle popup opening/closing
-colorItem.PopupItemShow += (sender, args) => 
-{ 
-    // Popup about to show
-};
-
-colorItem.PopupItemHide += (sender, args) => 
-{ 
-    // Popup about to hide
 };
 ```
 
@@ -200,8 +189,8 @@ fontSizeItem.ChoiceList.AddRange(new string[]
     "8pt", "10pt", "12pt", "14pt", "16pt", "18pt", "20pt", "24pt", "28pt", "32pt" 
 });
 
-// Set default selection
-fontSizeItem.SelectedIndex = 2;  // 12pt
+// Set default selected text (ComboBoxBarItem tracks the active value via TextBoxValue)
+fontSizeItem.TextBoxValue = "12pt";
 
 mainFrameBarManager1.Items.Add(fontSizeItem);
 mainFrameBarManager1.Bars[0].Items.Add(fontSizeItem);
@@ -210,11 +199,10 @@ mainFrameBarManager1.Bars[0].Items.Add(fontSizeItem);
 ### Event Handling
 
 ```csharp
-// Handle selection change
-fontSizeItem.SelectedIndexChanged += (sender, args) =>
+// Handle selection / text change
+fontSizeItem.TextBoxValueChange += (sender, args) =>
 {
-    string selectedSize = fontSizeItem.ChoiceList[fontSizeItem.SelectedIndex];
-    ApplyFontSize(selectedSize);
+    ApplyFontSize(fontSizeItem.TextBoxValue);
 };
 ```
 
@@ -231,9 +219,8 @@ fontSizeItem.SelectedIndexChanged += (sender, args) =>
 | Property | Type | Description |
 |----------|------|-------------|
 | **ChoiceList** | StringCollection | Available options |
-| **SelectedIndex** | int | Currently selected index (-1 if none) |
+| **TextBoxValue** | string | Current text in combo (drives the selected value) |
 | **Text** | string | Display label |
-| **TextBoxValue** | string | Current text in combo |
 | **DropDownStyle** | ComboBoxStyle | Dropdown vs. simple combo |
 | **Enabled** | bool | Enable/disable item |
 
@@ -281,7 +268,7 @@ fileMenu.Items.Add(exitItem);
 | Property | Type | Description |
 |----------|------|-------------|
 | **Text** | string | Display text ("-" creates separator) |
-| **Category** | string | For organizing in customization UI |
+| **CategoryIndex** | int | Index into MainFrameBarManager.Categories for customization UI |
 
 ## TextBoxBarItem - Text Input
 
@@ -303,7 +290,7 @@ mainFrameBarManager1.Bars[0].Items.Add(searchItem);
 
 ```csharp
 // Handle text changes
-searchItem.TextBoxValueChanged += (sender, args) =>
+searchItem.TextBoxValueChange += (sender, args) =>
 {
     string searchText = searchItem.TextBoxValue;
     PerformSearch(searchText);
@@ -344,7 +331,7 @@ Displays toolbar customization options in menu, allowing end-users to show/hide 
 
 ```csharp
 // Create toolbar list item
-ToolBarListBarItem toolbarListItem = new ToolBarListBarItem();
+ToolbarListBarItem toolbarListItem = new ToolbarListBarItem();
 toolbarListItem.BarName = "ToolbarsMenu";
 toolbarListItem.Text = "&Toolbars";
 
@@ -358,7 +345,7 @@ mainFrameBarManager1.Bars[0].Items.Add(toolbarListItem);
 |----------|------|-------------|
 | **BarName** | string | Identifier for toolbar list |
 | **Text** | string | Display text |
-| **Category** | string | For organizing in customization UI |
+| **CategoryIndex** | int | Index into MainFrameBarManager.Categories for customization UI |
 
 When clicked, displays all available toolbars as checkable sub-menu items. Users can toggle toolbar visibility.
 
@@ -371,7 +358,7 @@ All BarItem types inherit common properties:
 | Property | Type | Description |
 |----------|------|-------------|
 | **Text** | string | Display text; & for mnemonics |
-| **Category** | string | For organizing in customization UI |
+| **CategoryIndex** | int | Index into MainFrameBarManager.Categories for customization UI |
 | **Enabled** | bool | Whether item is interactive |
 | **Tooltip** | SuperToolTip | Associated tooltip |
 | **ShowTooltip** | bool | Display tooltip on hover |

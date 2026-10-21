@@ -43,9 +43,9 @@ The `FlowLayoutConstraints` type defines constraint properties for a single cont
 ```csharp
 var constraints = new FlowLayoutConstraints(
     active: true,                          // Include in layout
-    hAlign: HorzFlowAlign.Justify,         // Horizontal alignment
-    vAlign: VertFlowAlign.Center,          // Vertical alignment
-    newLine: false,                        // Force new row/column
+    halign: HorzFlowAlign.Justify,         // Horizontal alignment
+    valign: VertFlowAlign.Center,          // Vertical alignment
+    newline: false,                        // Force new row/column
     proportionalColWidth: false,           // Vertical mode: use proportional width
     proportionalRowHeight: false           // Horizontal mode: use proportional height
 );
@@ -58,9 +58,9 @@ flowLayout1.SetConstraints(controlName, constraints);
 | Parameter | Type | Purpose |
 |-----------|------|---------|
 | `active` | bool | Whether control participates in layout |
-| `hAlign` | HorzFlowAlign | Horizontal alignment: Left, Right, Center, Justify |
-| `vAlign` | VertFlowAlign | Vertical alignment: Top, Bottom, Center, Justify |
-| `newLine` | bool | Force this control to start a new row/column |
+| `halign` | HorzFlowAlign | Horizontal alignment: Left, Right, Center, Justify |
+| `valign` | VertFlowAlign | Vertical alignment: Top, Bottom, Center, Justify |
+| `newline` | bool | Force this control to start a new row/column |
 | `proportionalColWidth` | bool | (Vertical mode) Use proportional column width |
 | `proportionalRowHeight` | bool | (Horizontal mode) Use proportional row height |
 
@@ -137,9 +137,9 @@ The `Active` property determines whether a control participates in the layout:
 ```csharp
 var constraints = new FlowLayoutConstraints(
     active: true,   // Participates in layout
-    hAlign: HorzFlowAlign.Left,
-    vAlign: VertFlowAlign.Top,
-    newLine: false,
+    halign: HorzFlowAlign.Left,
+    valign: VertFlowAlign.Top,
+    newline: false,
     proportionalColWidth: false,
     proportionalRowHeight: false
 );
@@ -154,9 +154,11 @@ Excludes a control from layout without removing it from the form. Use for condit
 // Show/hide control based on condition
 var constraints = new FlowLayoutConstraints(
     active: userEnabled,  // Dynamic visibility
-    hAlign: HorzFlowAlign.Left,
-    vAlign: VertFlowAlign.Top,
-    newLine: false, false, false);
+    halign: HorzFlowAlign.Left,
+    valign: VertFlowAlign.Top,
+    newline: false, 
+    proportionalColWidth: false,
+    proportionalRowHeight: false);
 flowLayout1.SetConstraints(advancedPanel, constraints);
 ```
 
@@ -167,9 +169,9 @@ The `NewLine` property forces a control to start a new row (horizontal mode) or 
 ```csharp
 var constraints = new FlowLayoutConstraints(
     active: true,
-    hAlign: HorzFlowAlign.Left,
-    vAlign: VertFlowAlign.Top,
-    newLine: true,   // Force new row/column
+    halign: HorzFlowAlign.Left,
+    valign: VertFlowAlign.Top,
+    newline: true,   // Force new row/column
     proportionalColWidth: false,
     proportionalRowHeight: false
 );
@@ -228,9 +230,9 @@ In horizontal layout, controls in a row normally have fixed height. Enable `Prop
 ```csharp
 var constraints = new FlowLayoutConstraints(
     active: true,
-    hAlign: HorzFlowAlign.Left,
-    vAlign: VertFlowAlign.Center,
-    newLine: false,
+    halign: HorzFlowAlign.Left,
+    valign: VertFlowAlign.Center,
+    newline: false,
     proportionalColWidth: false,
     proportionalRowHeight: true   // Stretch vertically
 );
@@ -246,9 +248,9 @@ In vertical layout, controls in a column normally have fixed width. Enable `Prop
 ```csharp
 var constraints = new FlowLayoutConstraints(
     active: true,
-    hAlign: HorzFlowAlign.Center,
-    vAlign: VertFlowAlign.Top,
-    newLine: false,
+    halign: HorzFlowAlign.Center,
+    valign: VertFlowAlign.Top,
+    newline: false,
     proportionalColWidth: true,   // Stretch horizontally
     proportionalRowHeight: false
 );

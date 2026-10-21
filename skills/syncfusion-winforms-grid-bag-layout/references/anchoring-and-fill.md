@@ -232,28 +232,28 @@ new Insets(10, 0, 10, 0)
 new Insets(2, 4, 2, 4)  // top, left, bottom, right
 ```
 
-## IPadX and IPadY Properties
+## ipadX and ipadY Properties
 
 **Purpose:** Adds to the control's **declared preferred size** when calculating layout dimensions.
 
-**Default Value:** Null (or 0)
+**Default Value:** 0
 
 **Valid Range:** 0 or positive integer (pixels)
 
 ### How IPad Works
 
-- IPadX: Added to preferred width (left + right padding)
-- IPadY: Added to preferred height (top + bottom padding)
+- ipadX: Added to preferred width (left + right padding)
+- ipadY: Added to preferred height (top + bottom padding)
 
-Example: If a button is 80 pixels wide and IPadX = 10:
+Example: If a button is 80 pixels wide and ipadX = 10:
 - Preferred width for layout = 80 + 10 = 90 pixels
 
 ### IPad vs Insets Difference
 
 | Property | Effect | Visual Result |
 |----------|--------|---------------|
-| **Insets** | Padding around control | Space between control and cell edge |
-| **IPad** | Increases cell size | Control stays smaller in a larger cell |
+| **insets** | Padding around control | Space between control and cell edge |
+| **ipadX/ipadY** | Increases cell size | Control stays smaller in a larger cell |
 
 ### IPad Example
 
@@ -270,7 +270,7 @@ this.Controls.Add(btn2);
 // Standard layout
 layout.SetConstraints(btn1, new GridBagConstraints(0, 0, 1, 1, 1, 1, AnchorTypes.Center, FillType.Both, new Insets(0, 0, 0, 0), 0, 0, false));
 
-// With IPadX = 20 and IPadY = 10
+// With ipadX = 20 and ipadY = 10
 layout.SetConstraints(btn2, new GridBagConstraints(1, 0, 1, 1, 1, 1, AnchorTypes.Center, FillType.Both, new Insets(0, 0, 0, 0), 20, 10, false));
 ```
 

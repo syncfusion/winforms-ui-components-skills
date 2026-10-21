@@ -158,7 +158,6 @@ sfToolTip1.SetToolTipInfo(this.button1, toolTipInfo);
 ```csharp
 ToolTipInfo toolTipInfo = new ToolTipInfo();
 toolTipInfo.BorderColor = Color.DarkGray;
-toolTipInfo.BorderThickness = 2;
 
 ToolTipItem toolTipItem = new ToolTipItem();
 toolTipItem.Text = "Important Information";
@@ -248,7 +247,6 @@ sfToolTip1.SetToolTipInfo(this.button1, toolTipInfo);
 | `ToolTipStyle` | ToolTipStyle | Rectangle (default) or Balloon style |
 | `BeakBackColor` | Color | Background color of balloon beak |
 | `BorderColor` | Color | Border color of tooltip |
-| `BorderThickness` | int | Border thickness in pixels |
 | `MinWidth` | int | Minimum tooltip width |
 | `MaxWidth` | int | Maximum tooltip width |
 | `RightToLeft` | RightToLeft | RTL layout support |

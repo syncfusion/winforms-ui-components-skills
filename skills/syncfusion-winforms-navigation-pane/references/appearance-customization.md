@@ -561,23 +561,30 @@ this.groupBar1.AnimatedSelection = true;
 - User preference (accessibility)
 - Very fast item switching
 
-### Animate Collapse
+### Collapse and Expand Behavior
 
-Animate the collapse/expand of the navigation pane:
+Control collapse/expand behavior of the navigation pane:
 
 ```csharp
-// Enable collapse animation
-this.groupBar1.AnimateCollapse = true;
+// Allow items to collapse
+this.groupBar1.AllowCollapse = true;
+
+// Control collapsed state
+this.groupBar1.Collapsed = false;
+
+// Set width when collapsed
+this.groupBar1.CollapsedWidth = 30;
 ```
 
-### Complete Animation Example
+### Animated Selection
+
+Enable smooth animation when selecting items:
 
 ```csharp
 private void SetupAnimations()
 {
-    // Enable all animations
+    // Enable animated selection
     this.groupBar1.AnimatedSelection = true;
-    this.groupBar1.AnimateCollapse = true;
     
     // Toggle animations based on user preference
     CheckBox chkAnimations = new CheckBox
@@ -591,7 +598,6 @@ private void SetupAnimations()
     {
         bool enabled = chkAnimations.Checked;
         this.groupBar1.AnimatedSelection = enabled;
-        this.groupBar1.AnimateCollapse = enabled;
         Console.WriteLine($"Animations {(enabled ? "enabled" : "disabled")}");
     };
     

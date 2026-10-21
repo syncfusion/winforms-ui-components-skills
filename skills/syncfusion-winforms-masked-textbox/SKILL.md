@@ -38,9 +38,9 @@ Use this control when you need to:
 
 ### Core Features
 
-- **Multiple Modes:** ClipMode (strip separators), InputMode (include separators), UsageMode (programmatic)
+- **Multiple Modes:** ClipMode (strip separators), InputMode (input behavior), UsageMode (numeric-only entry)
 - **Appearance Control:** Borders, fonts, colors, display options
-- **Data Handling:** Separate Text (with masks) and Value (mask characters only)
+- **Data Handling:** Separate Text (with masks) and ClipText (mask characters only)
 - **Separators:** Date, decimal, thousand, time separators for regional formats
 - **Events:** Input validation, completion, and interaction events
 
@@ -65,14 +65,14 @@ Read the references below based on your implementation needs:
 ### Behavior Modes
 📄 **Read:** [references/behavior-modes.md](references/behavior-modes.md)
 - ClipMode: Output format control
-- InputMode: User input behavior
-- UsageMode: Programmatic usage
+- InputMode: User input behavior (MaskedInputMode enum)
+- UsageMode: Programmatic usage (MaskedUsageMode enum)
 - Selecting the right mode for your use case
 
-### Text and Value Handling
+### Text and ClipText Handling
 📄 **Read:** [references/text-and-value-handling.md](references/text-and-value-handling.md)
 - Text property (includes mask literals)
-- Value property (mask characters only)
+- ClipText property (mask characters only, respects ClipMode)
 - DataGroups configuration
 - Separator settings (Date, Decimal, Thousand, Time)
 - Input validation patterns
@@ -108,8 +108,8 @@ phoneInput.Placeholder = "(123) 456-7890";
 this.Controls.Add(phoneInput);
 
 // Access entered value
-string phoneValue = phoneInput.Value;  // Without mask characters: "1234567890"
-string phoneText = phoneInput.Text;    // With mask: "(123) 456-7890"
+string phoneValue = phoneInput.ClipText;  // Without mask characters: "1234567890"
+string phoneText = phoneInput.Text;       // With mask: "(123) 456-7890"
 ```
 
 ## Common Patterns
@@ -147,9 +147,10 @@ maskedEditBox.Mask = "#####-####";
 |----------|---------|---------|
 | `Mask` | Defines the input format pattern | `"(###) ###-####"` |
 | `Text` | Gets/sets text including mask literals | `"(123) 456-7890"` |
-| `Value` | Gets/sets text without mask characters | `"1234567890"` |
+| `ClipText` | Gets text without mask characters (respects ClipMode) | `"1234567890"` |
 | `ClipMode` | Controls output format when mask is removed | `ClipModes.IncludeLiterals` |
-| `InputMode` | Controls user input behavior | `InputModes.IgnoreSeparators` |
+| `InputMode` | Controls user input behavior (uses `MaskedInputMode` enum) | `MaskedInputMode.Normal` |
+| `UsageMode` | Controls numeric-only entry (uses `MaskedUsageMode` enum) | `MaskedUsageMode.Normal` |
 | `Border3DStyle` | Border appearance | `Border3DStyle.Raised` |
 | `Font` | Font properties (name, size, style) | `new Font("Arial", 10)` |
 | `ForeColor` | Text color | `Color.Black` |

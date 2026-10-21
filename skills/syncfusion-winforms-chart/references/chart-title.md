@@ -46,12 +46,12 @@ chartControl1.Titles.Add(subTitle);
 
 ```csharp
 title.BackColor = Color.LightGray;
-title.Border.Color = Color.Black;
+title.Border.ForeColor = Color.Black;
 title.Border.Width = 1;
 ```
 
 ## Margins
 
 ```csharp
-title.Margin = new System.Windows.Forms.Padding(10);
+title.Margin = 4;
 ```

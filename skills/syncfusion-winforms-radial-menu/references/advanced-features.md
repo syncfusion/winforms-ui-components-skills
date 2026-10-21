@@ -61,9 +61,10 @@ This page now contains compact, copy-ready advanced patterns for C# and VB.
 
 private bool IsTouchEnabled()
 {
-    // Check if device supports touch input
-    return (SystemInformation.TabletPC || 
-            System.Windows.Input.TouchDevice.RegisterEvents());
+    // Check if device supports touch / stylus input
+    // PenWindows returns true when Microsoft Windows for Pen Computing
+    // extensions are installed (i.e. a stylus or touch digitizer is present).
+    return SystemInformation.PenWindows;
 }
 ```
 

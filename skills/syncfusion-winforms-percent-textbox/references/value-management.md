@@ -18,8 +18,8 @@ PercentTextBox provides four different ways to get/set values, each suited for d
 |----------|-------|----------|-----------|
 | `PercentValue` | 0-100+ | Direct percentage | double |
 | `DoubleValue` | 0-1+ | Decimal representation | double |
-| `BindableValue` | 0-1+ | Nullable decimal binding | double? |
-| `BindablePercentValue` | 0-100+ | Nullable percent binding | double? |
+| `BindableValue` | 0-1+ | Decimal value for data binding | object |
+| `BindablePercentValue` | 0-100+ | Percentage value for data binding | object |
 
 ## PercentValue Property
 
@@ -91,7 +91,8 @@ Console.WriteLine($"At {percentFraction * 100}%: ${result}");
 
 ## BindableValue Property
 
-**Purpose:** Get/set the value as a nullable decimal (0-1) for data binding scenarios.
+**Purpose:** Get/set the decimal value through an object-typed property for data binding scenarios. 
+Check or convert the returned object before using it as a numeric value.
 
 ### Setting BindableValue
 
@@ -106,11 +107,11 @@ percentTextBox1.BindableValue = null;
 ### Getting BindableValue
 
 ```csharp
-double? bindableValue = percentTextBox1.BindableValue;
+object bindableValue = percentTextBox1.BindableValue;
 
-if (bindableValue.HasValue)
+if (bindableValue != null && double.TryParse(bindableValue.ToString(), out double numericValue))
 {
-    Console.WriteLine($"Value: {bindableValue.Value}");
+    Console.WriteLine($"Value: {numericValue}");
 }
 else
 {
@@ -135,7 +136,7 @@ percentTextBox1.DataBindings.Add("BindableValue", model, "TaxRate");
 
 ## BindablePercentValue Property
 
-**Purpose:** Get/set the value as a nullable percentage (0-100) for data binding scenarios.
+**Purpose:** Get/set the percentage value through an object-typed property for data binding scenarios. Check or convert the returned object before using it as a numeric value.
 
 ### Setting BindablePercentValue
 
@@ -150,11 +151,11 @@ percentTextBox1.BindablePercentValue = null;
 ### Getting BindablePercentValue
 
 ```csharp
-double? percentValue = percentTextBox1.BindablePercentValue;
+object percentValue = percentTextBox1.BindablePercentValue;
 
-if (percentValue.HasValue)
+if (percentValue != null && double.TryParse(percentValue.ToString(), out double numericPercent))
 {
-    Console.WriteLine($"Percentage: {percentValue.Value}%");
+    Console.WriteLine($"Percentage: {numericPercent}%");
 }
 else
 {
@@ -184,9 +185,11 @@ percentTextBox1.DataBindings.Add("BindablePercentValue", data, "CommissionPercen
 percentTextBox1.AllowNull = true;
 percentTextBox1.BindablePercentValueChanged += (sender, e) =>
 {
-    if (percentTextBox1.BindablePercentValue.HasValue)
+    object value = percentTextBox1.BindablePercentValue;
+
+    if (value != null && double.TryParse(value.ToString(), out double numericPercent))
     {
-        Console.WriteLine($"Value: {percentTextBox1.BindablePercentValue}%");
+        Console.WriteLine($"Value: {numericPercent}%");
     }
     else
     {
@@ -309,11 +312,13 @@ double asPercent = percentTextBox1.PercentValue;  // 40
 // Same value, different access patterns:
 percentTextBox1.PercentValue = 50;
 
-// All of these return the same value:
-double p = percentTextBox1.PercentValue;              // 50
-double d = percentTextBox1.DoubleValue;               // 0.5
-double? bp = percentTextBox1.BindablePercentValue;    // 50
-double? bd = percentTextBox1.BindableValue;           // 0.5
+// Numeric properties return double values.
+double percent = percentTextBox1.PercentValue; // 50
+double decimalValue = percentTextBox1.DoubleValue; // 0.5
+
+// Bindable properties return object values.
+object bindablePercent = percentTextBox1.BindablePercentValue;
+object bindableDecimal = percentTextBox1.BindableValue;
 ```
 
 ---

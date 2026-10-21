@@ -188,8 +188,8 @@ this.dockingManager1.SetCaptionVisibility(panel1, false);
 
 ```csharp
 // Set caption label alignment
-this.dockingManager1.DockLabelAlignment = DockLabelAlignment.Left;    // Default
-// Or: Center, Right
+this.dockingManager1.DockLabelAlignment = DockLabelAlignmentStyle.Default; // Default
+// Or: Left, Center, Right
 ```
 
 ## Tab Customization
@@ -360,10 +360,11 @@ this.dockingManager1.PaintBorders = false;
 ### Host Form Client Border
 
 ```csharp
-// Border style for main form client area
-this.dockingManager1.HostFormClientBorder = 
-    Syncfusion.Windows.Forms.Tools.FormBorderStyle.Sunken; // Default
-// Or: None, Raised, Etched
+// Show client border around the host form
+this.dockingManager1.HostFormClientBorder = true;
+
+// Hide client border
+this.dockingManager1.HostFormClientBorder = false;
 ```
 
 ## Splitter Customization
@@ -397,9 +398,7 @@ this.dockingManager1.DragProviderStyle = DragProviderStyle.VS2012;
 - `VS2010` - Visual Studio 2010 drag hints
 - `VS2012` - Visual Studio 2012 drag hints
 - `Whidbey` - Whidbey drag style
-- `Office2007` - Office 2007 drag hints
 - `Office2016Colorful` - Office 2016 colorful drag hints
-- `Office2016White` - Office 2016 white drag hints
 - `Office2016DarkGray` - Office 2016 dark gray drag hints
 - `Office2016Black` - Office 2016 black drag hints
 
@@ -407,11 +406,11 @@ this.dockingManager1.DragProviderStyle = DragProviderStyle.VS2012;
 ## Right-to-Left Support
 
 ```csharp
-// Enable right-to-left layout
-this.dockingManager1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+// Enable right-to-left layout on the host form
+this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
 
-// Disable RTL
-this.dockingManager1.RightToLeft = System.Windows.Forms.RightToLeft.No;
+// Disable right-to-left layout
+this.RightToLeft = System.Windows.Forms.RightToLeft.No;
 ```
 
 

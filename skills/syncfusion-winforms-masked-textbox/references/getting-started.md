@@ -129,8 +129,8 @@ public class MainForm : Form
 
     private void SubmitButton_Click(object sender, EventArgs e)
     {
-        // Get value without mask characters
-        string phoneValue = phoneInput.Value;
+        // Get value without mask characters using ClipText
+        string phoneValue = phoneInput.ClipText;
         resultLabel.Text = $"Phone: {phoneInput.Text}\nValue (no mask): {phoneValue}";
     }
 
@@ -146,9 +146,10 @@ public class MainForm : Form
 ## Key Points
 
 - **Mask property:** Always set this before adding data; without it, MaskedEditBox behaves like a standard TextBox
-- **Text vs Value:** 
+- **Text vs ClipText:** 
   - `Text` includes mask literals: `(123) 456-7890`
-  - `Value` contains only input characters: `1234567890`
+  - `ClipText` contains only input characters (respects ClipMode): `1234567890`
+  - `FormattedText` returns the formatted value with mask
 - **Namespace:** Always include `using Syncfusion.Windows.Forms.Tools;` at the top of your class
 - **Designer vs Code:** Both approaches are equivalent; choose based on your workflow preference
 

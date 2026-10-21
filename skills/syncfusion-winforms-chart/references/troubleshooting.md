@@ -69,7 +69,7 @@ chartControl1.PrimaryYAxis.RangeType = ChartAxisRangeType.Auto;
 ```csharp
 // Add margin to range
 yAxis.RangeType = ChartAxisRangeType.Set;
-yAxis.Range = new MinMaxInfo(minValue - 10, maxValue + 10);
+yAxis.Range = new MinMaxInfo(minValue - 10, maxValue + 10, 10);
 ```
 
 ## Design-Time Issues

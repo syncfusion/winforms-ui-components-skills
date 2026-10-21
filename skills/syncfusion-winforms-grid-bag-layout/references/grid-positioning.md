@@ -11,10 +11,10 @@ GridBagLayout arranges controls in a **virtual grid** of rows and columns. Unlik
 
 ### How the Virtual Grid Works
 
-The grid dimensions are determined by analyzing the GridPostX, GridPostY, CellSpanX, and CellSpanY values of all child controls:
+The grid dimensions are determined by analyzing the GridPosX, GridPosY, CellSpanX, and CellSpanY values of all child controls:
 
-1. **Grid Width** = Maximum (GridPostX + CellSpanX) among all controls
-2. **Grid Height** = Maximum (GridPostY + CellSpanY) among all controls
+1. **Grid Width** = Maximum (GridPosX + CellSpanX) among all controls
+2. **Grid Height** = Maximum (GridPosY + CellSpanY) among all controls
 
 **Example:** If you have controls at positions (0,0), (1,0), and (0,1), the virtual grid is 2×2:
 
@@ -24,7 +24,7 @@ Row 0:  [A]  [B]
 Row 1:  [C]
 ```
 
-## GridPostX Property
+## GridPosX Property
 
 **Purpose:** Specifies which **column** a control's layout begins at.
 
@@ -54,7 +54,7 @@ layout.SetConstraints(btn3, new GridBagConstraints(2, 0, 1, 1, 1, 1, AnchorTypes
 
 **Result:** Three buttons arranged horizontally in columns 0, 1, and 2.
 
-## GridPostY Property
+## GridPosY Property
 
 **Purpose:** Specifies which **row** a control's layout begins at.
 
@@ -86,7 +86,7 @@ layout.SetConstraints(btn3, new GridBagConstraints(0, 2, 1, 1, 1, 1, AnchorTypes
 
 ## Combined Positioning: 2D Grid
 
-The most common scenario combines both GridPostX and GridPostY to create a 2D grid:
+The most common scenario combines both GridPosX and GridPosY to create a 2D grid:
 
 ```csharp
 GridBagLayout layout = new GridBagLayout();
@@ -139,7 +139,7 @@ layout.SetConstraints(btn2, new GridBagConstraints(0, 0, 1, 1, 1, 1, AnchorTypes
 
 In this case, both buttons occupy cell (0,0). The control added to the form first appears underneath, and the control added later appears on top.
 
-**Important:** Overlapping is usually undesirable. Use unique GridPostX and GridPostY values unless intentionally creating layered controls.
+**Important:** Overlapping is usually undesirable. Use unique GridPosX and GridPosY values unless intentionally creating layered controls.
 
 ## Grid Dimensioning
 
@@ -206,8 +206,8 @@ Result: A 3×3 grid of equal-sized buttons.
 
 ## Summary
 
-- Use **GridPostX** to set column position (0-based)
-- Use **GridPostY** to set row position (0-based)
+- Use **GridPosX** to set column position (0-based)
+- Use **GridPosY** to set row position (0-based)
 - Grid dimensions are calculated from constraint values
 - Multiple controls can share a cell (overlapping)
 - Grid coordinates are fundamental; other properties build on positioning

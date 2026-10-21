@@ -11,7 +11,7 @@ Each mode serves a different purpose:
 
 ## ClipMode
 
-ClipMode controls **what characters are included** when you retrieve the text or value from the control.
+ClipMode controls **what characters are included** when you retrieve the text or ClipText from the control.
 
 ### ClipModes Options
 
@@ -28,8 +28,8 @@ maskedEditBox.Mask = "(###) ###-####";
 maskedEditBox.ClipMode = ClipModes.IncludeLiterals;
 
 // User enters: 1234567890
-maskedEditBox.Text;   // Result: "(123) 456-7890"
-maskedEditBox.Value;  // Result: "(123) 456-7890"
+maskedEditBox.Text;       // Result: "(123) 456-7890"
+maskedEditBox.ClipText;   // Result: "(123) 456-7890"
 ```
 
 **ExcludeLiterals:**
@@ -38,8 +38,8 @@ maskedEditBox.Mask = "(###) ###-####";
 maskedEditBox.ClipMode = ClipModes.ExcludeLiterals;
 
 // User enters: 1234567890
-maskedEditBox.Text;   // Result: "1234567890"
-maskedEditBox.Value;  // Result: "1234567890"
+maskedEditBox.Text;       // Result: "1234567890"
+maskedEditBox.ClipText;   // Result: "1234567890"
 ```
 
 ### When to Use Each
@@ -57,103 +57,88 @@ maskedEditBox.Value;  // Result: "1234567890"
 
 ## InputMode
 
-InputMode controls **how users interact** with the mask during data entry.
+`InputMode` specifies the text input mode for the mask. The property type is `MaskedInputMode`, which supports the values `Normal` and `OvertypeOnly`.
 
-### InputModes Options
+### MaskedInputMode Options
 
 | Option | Behavior |
 |--------|----------|
-| `IgnoreSeparators` | User input doesn't include literal separators; control auto-fills them |
-| `IncludeSeparators` | User must type literal separators as part of input |
+| `Normal` | Default mode; user input doesn't need to include literal separators because the control auto-handles them |
+| `OvertypeOnly` | Strict overtype mode where every keystroke replaces the character at the caret position |
 
 ### InputMode Examples
 
-**IgnoreSeparators (Recommended):**
+**Normal (Recommended):**
 ```csharp
 maskedEditBox.Mask = "(###) ###-####";
-maskedEditBox.InputMode = InputModes.IgnoreSeparators;
+maskedEditBox.InputMode = MaskedInputMode.Normal;
 
 // User types only digits: 1234567890
 // Display automatically becomes: (123) 456-7890
 ```
 
-**IncludeSeparators:**
+**OvertypeOnly:**
 ```csharp
 maskedEditBox.Mask = "(###) ###-####";
-maskedEditBox.InputMode = InputModes.IncludeSeparators;
+maskedEditBox.InputMode = MaskedInputMode.OvertypeOnly;
 
-// User must type: (1234567890) including parentheses and dashes
-// This is more complex and error-prone
+// User input overtypes the current position; separators are still driven by the mask
+// This mode is best when an overtype interaction is required
 ```
 
 ### When to Use Each
 
-**Use IgnoreSeparators when:**
+**Use Normal when:**
 - You want user experience to be simple (only type data)
 - The control automatically handles formatting
 - Most general-purpose scenarios (phone, SSN, credit card)
 
-**Use IncludeSeparators when:**
-- You need users to understand the exact format
-- Educational contexts where format learning is important
-- Specialized data entry where format is critical
+**Use OvertypeOnly when:**
+- You need an explicit overtype (insert/replace) input behavior
+- The mask should overwrite the character at the caret position on every keystroke
+- Specialized data entry where overtype semantics are required
 
 ## UsageMode
 
-UsageMode determines the **primary purpose** of the masked input. This affects how validation and data handling work internally.
+UsageMode determines the **primary purpose** of the masked input. The property is `UsageMode` and its enum type is `MaskedUsageMode` in the Syncfusion API, which supports two values: `Normal` and `Numeric`.
 
-### UsageModes Options
+### MaskedUsageMode Options
 
 | Option | Purpose | Best For |
 |--------|---------|----------|
-| `Visual` | Format is primarily for display | Phone numbers, formatted IDs, addresses |
-| `Data` | Format represents actual data structure | Financial amounts, data codes |
-| `Strict` | Enforce complete/valid input only | Validation-critical data entry |
+| `Normal` | Standard usage; the mask is treated as visual formatting and partial input is accepted like displayed | Phone numbers, formatted IDs, general entry |
+| `Numeric` | Restricts entry to numeric values only and treats the mask as a strict numeric template | Validation-critical numeric entry such as credit card or medical IDs |
 
 ### UsageMode Examples
 
-**Visual Mode (Default):**
+**Normal Mode (Default):**
 ```csharp
 maskedEditBox.Mask = "(###) ###-####";
-maskedEditBox.UsageMode = UsageModes.Visual;
+maskedEditBox.UsageMode = MaskedUsageMode.Normal;
 
-// Allows partial input: "(123)"
+// Standard usage; allows partial input such as "(123)"
 // Treats formatting as visual guidance
 ```
 
-**Data Mode:**
+**Numeric Mode:**
 ```csharp
-maskedEditBox.Mask = "###-##-####";  // SSN
-maskedEditBox.UsageMode = UsageModes.Data;
+maskedEditBox.Mask = "###-##-####";  // SSN-style
+maskedEditBox.UsageMode = MaskedUsageMode.Numeric;
 
-// Partial input accepted
-// Useful when data has inherent structure
-```
-
-**Strict Mode:**
-```csharp
-maskedEditBox.Mask = "(###) ###-####";
-maskedEditBox.UsageMode = UsageModes.Strict;
-
-// Requires complete input before accepting
-// All mask positions must be filled
+// Restricts entry to numeric input
+// Useful when strict numeric validation is required
 ```
 
 ### When to Use Each
 
-**Use Visual when:**
+**Use Normal when:**
 - Format is mainly for UI consistency
 - Partial entries are acceptable
 - Examples: phone numbers, formatted IDs, postal codes
 
-**Use Data when:**
-- Format represents actual data structure
-- Partial entries have meaning
-- Examples: structured codes, hierarchical identifiers
-
-**Use Strict when:**
-- Complete, valid data is mandatory
-- Partial input is invalid
+**Use Numeric when:**
+- Complete numeric input is mandatory
+- Partial input is invalid for the field
 - Examples: credit card numbers, medical IDs, transaction codes
 
 ## Combining Modes
@@ -164,9 +149,9 @@ Modes work together to create the desired behavior:
 
 ```csharp
 maskedEditBox.Mask = "(###) ###-####";
-maskedEditBox.InputMode = InputModes.IgnoreSeparators;   // User types only digits
-maskedEditBox.ClipMode = ClipModes.IncludeLiterals;     // Display with formatting
-maskedEditBox.UsageMode = UsageModes.Visual;            // Allow partial input
+maskedEditBox.InputMode = MaskedInputMode.Normal;          // User types only digits; auto-fills separators
+maskedEditBox.ClipMode = ClipModes.IncludeLiterals;        // Display with formatting
+maskedEditBox.UsageMode = MaskedUsageMode.Normal;          // Allow partial input
 
 // Result: User types "1234567890", sees "(123) 456-7890", retrieves formatted text
 ```
@@ -175,9 +160,9 @@ maskedEditBox.UsageMode = UsageModes.Visual;            // Allow partial input
 
 ```csharp
 maskedEditBox.Mask = "(###) ###-####";
-maskedEditBox.InputMode = InputModes.IgnoreSeparators;   // Easy user input
-maskedEditBox.ClipMode = ClipModes.ExcludeLiterals;     // Store only digits
-maskedEditBox.UsageMode = UsageModes.Data;              // Treat as data
+maskedEditBox.InputMode = MaskedInputMode.Normal;          // Easy user input
+maskedEditBox.ClipMode = ClipModes.ExcludeLiterals;        // Store only digits
+maskedEditBox.UsageMode = MaskedUsageMode.Normal;          // Standard usage
 
 // Result: User types "1234567890", database stores "1234567890" (no formatting)
 ```
@@ -186,35 +171,34 @@ maskedEditBox.UsageMode = UsageModes.Data;              // Treat as data
 
 ```csharp
 maskedEditBox.Mask = "####-####-####-####";
-maskedEditBox.InputMode = InputModes.IgnoreSeparators;   // User types digits
-maskedEditBox.ClipMode = ClipModes.ExcludeLiterals;     // Store digits only
-maskedEditBox.UsageMode = UsageModes.Strict;            // Require all 16 digits
+maskedEditBox.InputMode = MaskedInputMode.Normal;          // User types digits
+maskedEditBox.ClipMode = ClipModes.ExcludeLiterals;        // Store digits only
+maskedEditBox.UsageMode = MaskedUsageMode.Numeric;         // Restrict to numeric entry
 
-// Result: User must enter complete 16-digit number; partial input rejected
+// Result: User must enter the complete 16-digit number; non-digits rejected
 ```
 
 ## Mode Selection Guide
 
 **Question 1: How should user input work?**
-- Answer: Only digits → `InputMode = IgnoreSeparators`
-- Answer: Include separators → `InputMode = IncludeSeparators`
+- Answer: Standard, auto-handled literals → `InputMode = MaskedInputMode.Normal`
+- Answer: Overtype-only behavior → `InputMode = MaskedInputMode.OvertypeOnly`
 
 **Question 2: What should be stored/returned?**
 - Answer: With formatting → `ClipMode = IncludeLiterals`
 - Answer: Digits/letters only → `ClipMode = ExcludeLiterals`
 
 **Question 3: What is the primary purpose?**
-- Answer: Visual formatting → `UsageMode = Visual`
-- Answer: Structured data → `UsageMode = Data`
-- Answer: Strict validation → `UsageMode = Strict`
+- Answer: General display/entry → `UsageMode = MaskedUsageMode.Normal`
+- Answer: Strict numeric validation → `UsageMode = MaskedUsageMode.Numeric`
 
 ## Default Behavior
 
 If you don't explicitly set modes, MaskedEditBox uses:
 ```csharp
-maskedEditBox.InputMode = InputModes.IgnoreSeparators;
+maskedEditBox.InputMode = MaskedInputMode.Normal;
 maskedEditBox.ClipMode = ClipModes.IncludeLiterals;
-maskedEditBox.UsageMode = UsageModes.Visual;
+maskedEditBox.UsageMode = MaskedUsageMode.Normal;
 ```
 
 This provides a balance between user-friendliness and reasonable formatting.
@@ -227,9 +211,9 @@ Mode changes are allowed at runtime:
 ```csharp
 void UpdateInputMode(string dataFormat)
 {
-    maskedEditBox.InputMode = dataFormat == "UserFriendly" 
-        ? InputModes.IgnoreSeparators 
-        : InputModes.IncludeSeparators;
+    maskedEditBox.InputMode = dataFormat == "UserFriendly"
+        ? MaskedInputMode.Normal
+        : MaskedInputMode.OvertypeOnly;
 }
 ```
 

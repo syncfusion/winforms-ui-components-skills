@@ -49,10 +49,44 @@ buttonEdit.ButtonClicked += (s, e) =>
 
 ### Using Button Index
 
+
+```csharp
+ButtonEditChildButton btn1 = new ButtonEditChildButton() { Text = "First" };
+ButtonEditChildButton btn2 = new ButtonEditChildButton() { Text = "Second" };
+
+buttonEdit.Buttons.Add(btn1);
+buttonEdit.Buttons.Add(btn2);
+
+buttonEdit.ButtonClicked += (s, e) => 
+{
+    // Determine button index by reference comparison
+    if (e.ClickedButton == btn1)
+    {
+        // First button clicked (index 0)
+        MessageBox.Show("First button clicked");
+    }
+    else if (e.ClickedButton == btn2)
+    {
+        // Second button clicked (index 1)
+        MessageBox.Show("Second button clicked");
+    }
+};
+```
+
+**Alternative: Loop through collection to find index**
+
 ```csharp
 buttonEdit.ButtonClicked += (s, e) => 
 {
-    int buttonIndex = buttonEdit.Buttons.IndexOf(e.ClickedButton);
+    int buttonIndex = -1;
+    for (int i = 0; i < buttonEdit.Buttons.Count; i++)
+    {
+        if (buttonEdit.Buttons[i] == e.ClickedButton)
+        {
+            buttonIndex = i;
+            break;
+        }
+    }
     
     switch (buttonIndex)
     {
@@ -91,7 +125,7 @@ buttonEdit.BorderSidesChanged += (s, e) =>
 };
 
 // Trigger the event
-buttonEdit.BorderSides = BorderSides.All;
+buttonEdit.BorderSides = Border3DSide.All;
 ```
 
 ### Complete Border Event Example

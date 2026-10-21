@@ -135,7 +135,7 @@ private void LoadMenuItemsByPermissions(UserPermissions permissions)
 private void AddMenuItem(string text, Image icon)
 {
     DrawerMenuItem item = new DrawerMenuItem();
-    item.Text = text;
+    item.ItemText = text;
     item.Image = icon;
     item.TextImageRelation = TextImageRelation.ImageBeforeText;
     navigationDrawer1.Items.Add(item);
@@ -150,7 +150,7 @@ private void UpdateMenuVisibility(ApplicationState state)
 {
     foreach (var item in navigationDrawer1.Items.OfType<DrawerMenuItem>())
     {
-        switch (item.Text)
+        switch (item.ItemText)
         {
             case "Offline Mode":
                 item.Visible = !state.IsOnline;

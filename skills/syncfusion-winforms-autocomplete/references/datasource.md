@@ -119,7 +119,6 @@ dt.Rows.Add("Brazil", "BR");
 dt.Rows.Add("Canada", "CA");
 
 autoComplete1.DataSource = dt;
-autoComplete1.DisplayMember = "Name";
 ```
 
 ## Best Practices

@@ -45,7 +45,7 @@ Starting with v16.2.0.x, a valid Syncfusion license key is required:
 
 ```csharp
 // Register license key at application startup
-Syncfusion.Licensing.SyncfusionLicensing.RegisterLicense("YOUR_LICENSE_KEY");
+Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("YOUR_LICENSE_KEY");
 ```
 
 For trial versions, visit [Licensing Overview](https://help.syncfusion.com/common/essential-studio/licensing/overview) to obtain a temporary key.

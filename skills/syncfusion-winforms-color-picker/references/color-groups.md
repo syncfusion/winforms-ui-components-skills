@@ -118,7 +118,7 @@ Create custom groups to organize domain-specific colors (brand colors, palette p
 
 ```csharp
 // Create custom group
-ColorUIAdvGroup customGroup = new ColorUIAdvGroup();
+ColorUIAdvGroup customGroup = new ColorUIAdvGroup(colorPickerUIAdv1,ColorUIAdvGroups.CustomColors,false);
 customGroup.Name = "Brand Colors";
 customGroup.HeaderHeight = 25;
 
@@ -144,7 +144,7 @@ Add color items to groups using the Items collection.
 
 ```csharp
 // Create color group
-ColorUIAdvGroup customGroup = new ColorUIAdvGroup();
+ColorUIAdvGroup customGroup = new ColorUIAdvGroup(colorPickerUIAdv1,ColorUIAdvGroups.CustomColors,false);
 customGroup.Name = "Custom User Colors";
 
 // Create color item
@@ -177,7 +177,7 @@ Sub-items provide color variations (lighter/darker tints) for each base color.
 ### Enabling Sub-Items
 
 ```csharp
-ColorUIAdvGroup group = new ColorUIAdvGroup();
+ColorUIAdvGroup group = new ColorUIAdvGroup(colorPickerUIAdv1,ColorUIAdvGroups.CustomColors,false);
 group.Name = "Colors with Variations";
 
 // Enable sub-item display
@@ -247,7 +247,7 @@ Customize group headers for better organization and visual hierarchy.
 ### Header Properties
 
 ```csharp
-ColorUIAdvGroup group = new ColorUIAdvGroup();
+ColorUIAdvGroup group = new ColorUIAdvGroup(colorPickerUIAdv1,ColorUIAdvGroups.CustomColors,false);
 
 // Set header text
 group.Name = "Custom Color Collection";
@@ -304,7 +304,7 @@ colorPickerUIAdv1.TextAlign = ContentAlignment.BottomLeft;
 ```csharp
 private void CreateBrandColorPalette()
 {
-    ColorUIAdvGroup brandGroup = new ColorUIAdvGroup();
+    ColorUIAdvGroup brandGroup = new ColorUIAdvGroup(colorPickerUIAdv1,ColorUIAdvGroups.CustomColors,false);
     brandGroup.Name = "Brand Colors";
     brandGroup.HeaderHeight = 28;
     brandGroup.IsSubItemsVisible = true;
@@ -349,7 +349,7 @@ private void CreateBrandColorPalette()
 ```csharp
 private void CreateWebSafeColorGroup()
 {
-    ColorUIAdvGroup webSafeGroup = new ColorUIAdvGroup();
+    ColorUIAdvGroup webSafeGroup = new ColorUIAdvGroup(colorPickerUIAdv1,ColorUIAdvGroups.CustomColors,false);
     webSafeGroup.Name = "Web-Safe Colors";
     webSafeGroup.HeaderHeight = 25;
     webSafeGroup.IsSubItemsVisible = false;
@@ -385,7 +385,7 @@ private void CreateWebSafeColorGroup()
 ```csharp
 private void CreateStatusColorGroup()
 {
-    ColorUIAdvGroup statusGroup = new ColorUIAdvGroup();
+    ColorUIAdvGroup statusGroup = new ColorUIAdvGroup(colorPickerUIAdv1,ColorUIAdvGroups.CustomColors,false);
     statusGroup.Name = "Status Colors";
     statusGroup.HeaderHeight = 25;
     statusGroup.IsSubItemsVisible = true;

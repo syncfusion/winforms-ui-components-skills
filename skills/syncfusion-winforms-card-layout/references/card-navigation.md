@@ -43,10 +43,10 @@ private void DisplayCard(string cardName)
     try
     {
         // Get all available card names
-        string[] availableCards = this.cardLayout1.GetCardNames();
+        ArrayList availableCards = this.cardLayout1.GetCardNames();
         
         // Check if requested card exists
-        if (System.Array.IndexOf(availableCards, cardName) >= 0)
+        if (availableCards.Contains(cardName))
         {
             this.cardLayout1.SelectedCard = cardName;
         }
@@ -270,9 +270,9 @@ public class WizardForm : Form
         nextButton.Enabled = (this.cardLayout1.NextCardIndex >= 0);
 
         // Update step indicator
-        string[] cardNames = this.cardLayout1.GetCardNames();
-        int currentIndex = System.Array.IndexOf(cardNames, this.cardLayout1.SelectedCard);
-        stepLabel.Text = string.Format("Step {0} of {1}", currentIndex + 1, cardNames.Length);
+        ArrayList cardNames = this.cardLayout1.GetCardNames();
+        int currentIndex = cardNames.IndexOf(this.cardLayout1.SelectedCard);
+        stepLabel.Text = string.Format("Step {0} of {1}", currentIndex + 1, cardNames.Count);
     }
 
     private void NextButton_Click(object sender, EventArgs e)

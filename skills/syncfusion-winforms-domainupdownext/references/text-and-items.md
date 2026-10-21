@@ -146,13 +146,16 @@ private void Form_Load(object sender, EventArgs e)
     domainUpDownExt1.Items.Add("Third");
     
     // Handle the SelectedItemChanged event
-    domainUpDownExt1.SelectedIndexChanged += DomainUpDownExt1_SelectedIndexChanged;
+    domainUpDownExt1.SelectedItemChanged += DomainUpDownExt1_SelectedItemChanged;
 }
 
-private void DomainUpDownExt1_SelectedIndexChanged(object sender, EventArgs e)
+private void DomainUpDownExt1_SelectedItemChanged(object sender, EventArgs e)
 {
+    if (domainUpDownExt1.SelectedItem != null)
+    {
     string selected = domainUpDownExt1.SelectedItem.ToString();
     MessageBox.Show("Selected: " + selected);
+    }
 }
 ```
 
