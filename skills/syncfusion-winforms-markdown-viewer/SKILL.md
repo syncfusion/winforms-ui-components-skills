@@ -4,7 +4,7 @@ description: Implement the Syncfusion WinForms Markdown Viewer (SfMarkdownViewer
 compatibility: Windows Forms (.NET or .NET Framework), Microsoft Edge WebView2 Runtime, Microsoft.Web.WebView2 1.0.4370.26, network access for remote Markdown and Mermaid diagrams
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Syncfusion WinForms Markdown Viewer

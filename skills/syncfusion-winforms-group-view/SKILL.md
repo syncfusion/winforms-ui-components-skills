@@ -4,7 +4,7 @@ description: Guide for implementing Syncfusion GroupView control in Windows Form
 
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing GroupView Control

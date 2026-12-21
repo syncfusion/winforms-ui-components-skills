@@ -3,7 +3,7 @@ name: syncfusion-winforms-ribbon
 description: Guide for creating Office-style ribbon interfaces in Windows Forms applications. Use when building ribbon controls with tabs, groups, buttons, backstage views, quick access toolbars, and simplified layouts. Covers Office 2007/2010/2013/2016 style ribbon menus, ribbon customization, backstage implementation, QAT configuration, and modern UI patterns in WinForms applications.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Syncfusion WinForms RibbonControlAdv
